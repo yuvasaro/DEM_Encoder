@@ -22,16 +22,16 @@ module tree_encoder(clk, reset, bin_in, therm_out);
     // Cumulative offset = 2**col - 1 + row
     for (i = k; i > 0; i = i - 1) begin : gen_sw_blocks
       for (j = 0; j < 2**(k-i); j = j + 1) begin : gen_rows
-	localparam in_ind = 2**(k-i) - 1 + j;
+        localparam in_ind = 2**(k-i) - 1 + j;
         localparam top_ind = in_ind*2+1;
         localparam bot_ind = in_ind*2+2;	
 	
         switching_block #(.k(k)) switching_block_inst(
           .clk(clk),
-	  .reset(reset),
-	  .x_in( x[(in_ind+1)*(k+2)-1 : in_ind*(k+2)] ),
-	  .x_out_top( x[(top_ind+1)*(k+2)-1 : top_ind*(k+2)] ),
-	  .x_out_bot( x[(bot_ind+1)*(k+2)-1 : bot_ind*(k+2)] )
+          .reset(reset),
+          .x_in( x[(in_ind+1)*(k+2)-1 : in_ind*(k+2)] ),
+          .x_out_top( x[(top_ind+1)*(k+2)-1 : top_ind*(k+2)] ),
+          .x_out_bot( x[(bot_ind+1)*(k+2)-1 : bot_ind*(k+2)] )
         );
       end 
     end

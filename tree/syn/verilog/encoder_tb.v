@@ -1,0 +1,46 @@
+// DEM Encoder Testbench
+`timescale 1ns / 1ps
+
+module encoder_tb;
+
+  parameter k = 3; // default: 9-level encoder (0-8)
+  parameter T = 10; // clock period (ns)
+
+  reg clk;
+  reg reset;
+  reg [k:0] bin_in;
+  wire [2**k-1:0] therm_out;
+
+  tree_encoder tree_encoder_inst(
+    .clk(clk),
+    .reset(reset),
+    .bin_in(bin_in),
+    .therm_out(therm_out)
+  );
+
+  initial clk = 0;
+  always #(T/2) clk = ~clk;
+
+  integer i;
+
+  initial begin
+    $dumpfile("encoder_tb.vcd");
+    $dumpvars(0, encoder_tb);
+
+    reset = 1;
+    bin_in = 0;
+
+    #(T*2) reset = 0; // reset after 2 clock cycles
+
+    // Wait 5 clock cycles
+    repeat (5) @(posedge clk);
+
+    for (i = 1; i <= 8; i = i + 1) begin
+      bin_in = i;
+      repeat (5) @(posedge clk);
+    end
+
+    $finish;
+  end
+
+endmodule

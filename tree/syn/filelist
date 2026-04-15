@@ -1,0 +1,4 @@
+verilog/encoder_tb.v
+verilog/sequencing_logic.v
+verilog/switching_block.v
+verilog/tree_encoder.v

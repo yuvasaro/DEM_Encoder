@@ -4,7 +4,7 @@
 module encoder_tb;
 
   parameter lvl = 9; // default: 9-level encoder (0-8)
-  parameter k = $clog2(lvl-1);  
+  parameter k = $clog2(lvl-1); // log2 of #bits in thermometer output 
   parameter T = 10; // clock period (ns)
 
   reg clk;

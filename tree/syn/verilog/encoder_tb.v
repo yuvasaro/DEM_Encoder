@@ -3,7 +3,8 @@
 
 module encoder_tb;
 
-  parameter k = 3; // default: 9-level encoder (0-8)
+  parameter lvl = 9; // default: 9-level encoder (0-8)
+  parameter k = $clog2(lvl-1);  
   parameter T = 10; // clock period (ns)
 
   reg clk;

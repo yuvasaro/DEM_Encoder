@@ -63,4 +63,7 @@ if __name__ == "__main__":
         print("Error: num_levels must be 2^k + 1 (e.g. 9, 17, 33, 65, ...)")
         sys.exit(1)
 
-    print(generate_dwa_encoder(levels))
+    with open("dwa_encoder.v", "w") as f:
+        f.write(generate_dwa_encoder(levels) + "\n")
+
+    print(f"Generated dwa_encoder.v for {levels}-level encoder (k={int(math.log2(width))})")

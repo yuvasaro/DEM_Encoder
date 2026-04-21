@@ -2,12 +2,10 @@
 
 module dwa_encoder(clk, reset, therm_in, therm_out);
 
-  parameter k = 3; // default: 9-level encoder (0-8)
-
   input clk;
   input reset;
-  input [2**k-1:0] therm_in;
-  output [2**k-1:0] therm_out;
+  input [7:0] therm_in;
+  output [7:0] therm_out;
 
   wire [3:0] ones_count;
   reg [2:0] shift;
@@ -18,7 +16,7 @@ module dwa_encoder(clk, reset, therm_in, therm_out);
                     + therm_in[4] + therm_in[5]
                     + therm_in[6] + therm_in[7];
 
-  assign therm_out = (therm_in << shift) | (therm_in >> 2**k-shift);
+  assign therm_out = (therm_in << shift) | (therm_in >> 8-shift);
     
   always @(posedge clk) begin
     if (reset) shift <= 0;

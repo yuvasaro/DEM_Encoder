@@ -8,14 +8,14 @@ def generate_switching_block(default_k):
     lines.append("")
     lines.append("module switching_block(clk, reset, x_in, x_out_top, x_out_bot);")
     lines.append("")
-    lines.append(f"  parameter k = {default_k}; // layer level: input is k+2 bits, output is k+1 bits")
+    lines.append(f"  parameter k = {default_k}; // column number: input is k+1 bits, output is k bits")
     lines.append("")
     lines.append("  input clk;")
     lines.append("  input reset;")
-    lines.append("  input [k+1:0] x_in;")
+    lines.append("  input [k:0] x_in;")
     lines.append("")
-    lines.append("  output [k:0] x_out_top;")
-    lines.append("  output [k:0] x_out_bot;")
+    lines.append("  output [k-1:0] x_out_top;")
+    lines.append("  output [k-1:0] x_out_bot;")
     lines.append("")
     lines.append("  wire odd;")
     lines.append("  wire q;")
@@ -28,8 +28,8 @@ def generate_switching_block(default_k):
     lines.append("  assign lsb_top = odd ? q : x_in[1];")
     lines.append("  assign lsb_bot = odd ? q_b : x_in[1];")
     lines.append("")
-    lines.append("  assign x_out_top = {x_in[k+1:2], lsb_top};")
-    lines.append("  assign x_out_bot = {x_in[k+1:2], lsb_bot};")
+    lines.append("  assign x_out_top = {x_in[k:2], lsb_top};")
+    lines.append("  assign x_out_bot = {x_in[k:2], lsb_bot};")
     lines.append("")
     lines.append("  sequencing_logic sequencing_logic_inst(")
     lines.append("    .clk(clk),")
@@ -58,17 +58,20 @@ def generate_tree_encoder(levels):
     lines.append(f"  output [{width - 1}:0] therm_out;")
     lines.append("")
 
-    # Wire declarations grouped by layer (outermost to innermost)
+    # Wire declarations grouped by layer (outermost to innermost).
+    # Each layer l block outputs l bits [l-1:0]
     for l in range(k, 0, -1):
         n_blocks = 2 ** (k - l)
-        out_msb = l  # output is l+1 bits: [l:0]
-        lines.append(f"  // Layer {l} outputs ({l + 1} bits each)")
+        out_msb = l - 1  # output is l bits: [l-1:0]
+        lines.append(f"  // Layer {l} outputs ({l} bits each)")
         for j in range(n_blocks):
             r = n_blocks - j  # row number: top = highest
             lines.append(f"  wire [{out_msb}:0] s{l}_{r}_top, s{l}_{r}_bot;")
         lines.append("")
 
-    # Instantiations grouped by layer
+    # Instantiations grouped by layer.
+    # Root block uses .k(k-1) because bin_in is already extra-LSB encoded (k+1 bits)
+    # Every other layer follows: layer l uses .k(l-1).
     for l in range(k, 0, -1):
         n_blocks = 2 ** (k - l)
         lines.append(f"  // Layer {l}")
@@ -76,8 +79,8 @@ def generate_tree_encoder(levels):
             r = n_blocks - j  # row number
 
             if l == k:
-                # Root block: input is {bin_in, 1'b0}
-                x_in = "{bin_in, 1'b0}"
+                # Root block: bin_in is already in extra-LSB format
+                x_in = "bin_in"
             else:
                 parent_n = 2 ** (k - (l + 1))
                 parent_j = j // 2
@@ -96,14 +99,14 @@ def generate_tree_encoder(levels):
             lines.append(f"  );")
             lines.append("")
 
-    # Assign therm_out from layer-1 outputs (each 2-bit output XORed for 1 therm bit)
+    # Layer-1 outputs are now 1 bit each, so therm_out is a direct assignment.
     lines.append("  // Assign therm_out to outputs of rightmost switching blocks")
     n_leaf_blocks = 2 ** (k - 1)
     for j in range(n_leaf_blocks):
         r = n_leaf_blocks - j
         base = 2 * j
-        lines.append(f"  assign therm_out[{base}] = s1_{r}_top[1] ^ s1_{r}_top[0];")
-        lines.append(f"  assign therm_out[{base + 1}] = s1_{r}_bot[1] ^ s1_{r}_bot[0];")
+        lines.append(f"  assign therm_out[{base}] = s1_{r}_top;")
+        lines.append(f"  assign therm_out[{base + 1}] = s1_{r}_bot;")
 
     lines.append("")
     lines.append("endmodule")

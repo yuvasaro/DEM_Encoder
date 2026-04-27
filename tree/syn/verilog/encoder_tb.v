@@ -4,12 +4,13 @@
 module encoder_tb;
 
   parameter lvl = 9; // default: 9-level encoder (0-8)
-  parameter k = $clog2(lvl-1); // log2 of #bits in thermometer output 
+  parameter k = $clog2(lvl - 1); // log2 of #bits in thermometer output 
   parameter T = 10; // clock period (ns)
 
   reg clk;
   reg reset;
   reg [k:0] bin_in;
+  wire [k:0] extra_lsb_in;
   wire [2**k-1:0] therm_out;
 
   tree_encoder tree_encoder_inst(
@@ -19,6 +20,20 @@ module encoder_tb;
     .therm_out(therm_out)
   );
 
+  // Convert binary to extra lsb input
+  function [k:0] bin_to_extra_lsb;
+    input [k:0] bin_in;
+    begin
+      if (bin_in[k])  // bin_in == 2**k: can't fit in k bits, so borrow: (2**k-1) + extra bit
+        bin_to_extra_lsb = {k{1'b1}, 1'b1};
+      else            // bin_in < 2**k: pack into upper k bits, extra LSB = 0
+        bin_to_extra_lsb = {bin_in[k-1:0], 1'b0};
+    end
+  endfunction
+
+  assign extra_lsb_in = bin_to_extra_lsb(bin_in);
+
+  // Clock is always running
   initial clk = 0;
   always #(T/2) clk = ~clk;
 

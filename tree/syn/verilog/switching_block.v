@@ -22,8 +22,15 @@ module switching_block(clk, reset, x_in, x_out_top, x_out_bot);
   assign lsb_top = odd ? q : x_in[1];
   assign lsb_bot = odd ? q_b : x_in[1];
 
-  assign x_out_top = {x_in[k:2], lsb_top};
-  assign x_out_bot = {x_in[k:2], lsb_bot};
+  generate
+    if (k == 1) begin
+      assign x_out_top = lsb_top;
+      assign x_out_bot = lsb_bot;
+    end else begin
+      assign x_out_top = {x_in[k:2], lsb_top};
+      assign x_out_bot = {x_in[k:2], lsb_bot};
+    end
+  endgenerate
 
   sequencing_logic sequencing_logic_inst(
     .clk(clk),

@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : tree_encoder
+Version: V-2023.12-SP5
+Date   : Mon Apr 27 16:56:29 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C (File: /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/liberty/logic_synth_lvf/gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C.db)
+
+Number of ports:                          103
+Number of nets:                           159
+Number of cells:                           85
+Number of combinational cells:             64
+Number of sequential cells:                 7
+Number of macros/black boxes:               0
+Number of buf/inv:                         29
+Number of references:                       7
+
+Combinational area:                 19.627200
+Buf/Inv area:                        5.595840
+Noncombinational area:               8.769600
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                    28.396800
+Total area:                 undefined
+1

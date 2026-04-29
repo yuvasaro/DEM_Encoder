@@ -1,0 +1,471 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 100
+        -transition_time
+        -capacitance
+Design : dwa_encoder
+Version: V-2023.12-SP5
+Date   : Mon Apr 27 16:29:01 2026
+****************************************
+
+Operating Conditions: TT_0P80V_0P00V_0P00V_0P00V_25C   Library: gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+Wire Load Model Mode: enclosed
+
+  Startpoint: therm_in[1]
+              (input port clocked by clk)
+  Endpoint: shift_reg_2_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[1] (in)                                  0.000     0.000      0.200 f
+  therm_in[1] (net)              5        0.003               0.000      0.200 f
+  U158/S (HDBLVT20_ADDF_V1_0P5)                     0.019     0.055      0.255 r
+  n95 (net)                      1        0.001               0.000      0.255 r
+  U159/CO (HDBLVT20_ADDF_V1_0P5)                    0.020     0.045      0.300 r
+  n128 (net)                     1        0.001               0.000      0.300 r
+  U165/S (HDBLVT20_ADDF_V1_0P5)                     0.025     0.067      0.368 f
+  n130 (net)                     3        0.002               0.000      0.368 f
+  U166/X (HDBLVT20_MAJI3_1)                         0.020     0.021      0.389 r
+  n132 (net)                     1        0.001               0.000      0.389 r
+  U105/X (HDBLVT20_EO2_V2_0P5)                      0.015     0.029      0.418 r
+  n134 (net)                     1        0.001               0.000      0.418 r
+  U97/X (HDBLVT20_EO2_V2_0P5)                       0.017     0.027      0.445 r
+  n136 (net)                     2        0.001               0.000      0.445 r
+  U92/X (HDBLVT20_NR2_MM_0P75)                      0.011     0.013      0.459 f
+  n135 (net)                     1        0.000               0.000      0.459 f
+  U89/X (HDBLVT20_AOI211_0P75)                      0.017     0.018      0.476 r
+  N46 (net)                      1        0.000               0.000      0.476 r
+  shift_reg_2_/D (HDBLVT20_FDPQ_V2_1)               0.017     0.000      0.476 r
+  data arrival time                                                      0.476
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  shift_reg_2_/CK (HDBLVT20_FDPQ_V2_1)                        0.000      1.000 r
+  library setup time                                         -0.020      0.980
+  data required time                                                     0.980
+  -------------------------------------------------------------------------------
+  data required time                                                     0.980
+  data arrival time                                                     -0.476
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.504
+
+
+  Startpoint: therm_in[2]
+              (input port clocked by clk)
+  Endpoint: therm_out[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[2] (in)                                  0.000     0.000      0.200 f
+  therm_in[2] (net)              5        0.002               0.000      0.200 f
+  U161/X (HDBLVT20_AOI2222_V2_1)                    0.043     0.044      0.244 r
+  n138 (net)                     2        0.001               0.000      0.244 r
+  U167/X (HDBLVT20_OAI32_1)                         0.019     0.023      0.266 f
+  n142 (net)                     1        0.000               0.000      0.266 f
+  U93/X (HDBLVT20_AOI21_0P75)                       0.013     0.015      0.282 r
+  n145 (net)                     1        0.001               0.000      0.282 r
+  U168/X (HDBLVT20_OAI31_1)                         0.007     0.010      0.291 f
+  therm_out[3] (net)             1        0.000               0.000      0.291 f
+  therm_out[3] (out)                                0.007     0.000      0.291 f
+  data arrival time                                                      0.291
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  output external delay                                      -0.200      0.800
+  data required time                                                     0.800
+  -------------------------------------------------------------------------------
+  data required time                                                     0.800
+  data arrival time                                                     -0.291
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.509
+
+
+  Startpoint: therm_in[2]
+              (input port clocked by clk)
+  Endpoint: therm_out[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[2] (in)                                  0.000     0.000      0.200 f
+  therm_in[2] (net)              5        0.002               0.000      0.200 f
+  U143/X (HDBLVT20_INV_0P75)                        0.015     0.011      0.211 r
+  n110 (net)                     5        0.002               0.000      0.211 r
+  U114/X (HDBLVT20_OAI222_0P75)                     0.036     0.034      0.245 f
+  n120 (net)                     2        0.001               0.000      0.245 f
+  U90/X (HDBLVT20_AOI22_0P75)                       0.014     0.023      0.268 r
+  n126 (net)                     1        0.000               0.000      0.268 r
+  U164/X (HDBLVT20_OAI211_0P5)                      0.020     0.020      0.288 f
+  therm_out[2] (net)             1        0.000               0.000      0.288 f
+  therm_out[2] (out)                                0.020     0.000      0.288 f
+  data arrival time                                                      0.288
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  output external delay                                      -0.200      0.800
+  data required time                                                     0.800
+  -------------------------------------------------------------------------------
+  data required time                                                     0.800
+  data arrival time                                                     -0.288
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.512
+
+
+  Startpoint: therm_in[3]
+              (input port clocked by clk)
+  Endpoint: therm_out[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[3] (in)                                  0.000     0.000      0.200 f
+  therm_in[3] (net)              6        0.003               0.000      0.200 f
+  U142/X (HDBLVT20_INV_0P75)                        0.014     0.009      0.209 r
+  n116 (net)                     4        0.002               0.000      0.209 r
+  U126/X (HDBLVT20_OA2BB2_0P5)                      0.026     0.021      0.231 f
+  n143 (net)                     2        0.001               0.000      0.231 f
+  U112/X (HDBLVT20_OA2BB2_0P5)                      0.016     0.027      0.257 f
+  n92 (net)                      1        0.000               0.000      0.257 f
+  U94/X (HDBLVT20_AOI22_MM_0P5)                     0.013     0.015      0.272 r
+  n93 (net)                      1        0.000               0.000      0.272 r
+  U157/X (HDBLVT20_OAI21_0P5)                       0.010     0.013      0.285 f
+  therm_out[1] (net)             1        0.000               0.000      0.285 f
+  therm_out[1] (out)                                0.010     0.000      0.285 f
+  data arrival time                                                      0.285
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  output external delay                                      -0.200      0.800
+  data required time                                                     0.800
+  -------------------------------------------------------------------------------
+  data required time                                                     0.800
+  data arrival time                                                     -0.285
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.515
+
+
+  Startpoint: therm_in[4]
+              (input port clocked by clk)
+  Endpoint: therm_out[4]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 r
+  therm_in[4] (in)                                  0.000     0.000      0.200 r
+  therm_in[4] (net)              8        0.003               0.000      0.200 r
+  U128/X (HDBLVT20_AOI22_MM_0P5)                    0.023     0.015      0.215 f
+  n127 (net)                     2        0.001               0.000      0.215 f
+  U102/X (HDBLVT20_AOI22_0P75)                      0.017     0.021      0.236 r
+  n112 (net)                     2        0.001               0.000      0.236 r
+  U99/X (HDBLVT20_OAI221_0P5)                       0.037     0.037      0.273 f
+  n114 (net)                     1        0.000               0.000      0.273 f
+  U163/X (HDBLVT20_AOAI211_0P75)                    0.013     0.010      0.283 r
+  therm_out[4] (net)             1        0.000               0.000      0.283 r
+  therm_out[4] (out)                                0.013     0.000      0.283 r
+  data arrival time                                                      0.283
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  output external delay                                      -0.200      0.800
+  data required time                                                     0.800
+  -------------------------------------------------------------------------------
+  data required time                                                     0.800
+  data arrival time                                                     -0.283
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.517
+
+
+  Startpoint: therm_in[2]
+              (input port clocked by clk)
+  Endpoint: therm_out[6]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[2] (in)                                  0.000     0.000      0.200 f
+  therm_in[2] (net)              5        0.002               0.000      0.200 f
+  U143/X (HDBLVT20_INV_0P75)                        0.015     0.011      0.211 r
+  n110 (net)                     5        0.002               0.000      0.211 r
+  U114/X (HDBLVT20_OAI222_0P75)                     0.036     0.034      0.245 f
+  n120 (net)                     2        0.001               0.000      0.245 f
+  U91/X (HDBLVT20_AOI22_MM_0P5)                     0.017     0.020      0.264 r
+  n89 (net)                      1        0.000               0.000      0.264 r
+  U156/X (HDBLVT20_OAI21_0P5)                       0.011     0.014      0.279 f
+  therm_out[6] (net)             1        0.000               0.000      0.279 f
+  therm_out[6] (out)                                0.011     0.000      0.279 f
+  data arrival time                                                      0.279
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  output external delay                                      -0.200      0.800
+  data required time                                                     0.800
+  -------------------------------------------------------------------------------
+  data required time                                                     0.800
+  data arrival time                                                     -0.279
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.521
+
+
+  Startpoint: therm_in[5]
+              (input port clocked by clk)
+  Endpoint: therm_out[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[5] (in)                                  0.000     0.000      0.200 f
+  therm_in[5] (net)              7        0.003               0.000      0.200 f
+  U135/X (HDBLVT20_NR2_MM_0P75)                     0.016     0.010      0.210 r
+  n148 (net)                     2        0.001               0.000      0.210 r
+  U152/X (HDBLVT20_AOI221_0P5)                      0.036     0.031      0.241 f
+  n91 (net)                      2        0.001               0.000      0.241 f
+  U100/X (HDBLVT20_AOI21_0P75)                      0.015     0.022      0.263 r
+  n83 (net)                      1        0.000               0.000      0.263 r
+  U155/X (HDBLVT20_OAI21_0P5)                       0.011     0.014      0.276 f
+  therm_out[5] (net)             1        0.000               0.000      0.276 f
+  therm_out[5] (out)                                0.011     0.000      0.276 f
+  data arrival time                                                      0.276
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  output external delay                                      -0.200      0.800
+  data required time                                                     0.800
+  -------------------------------------------------------------------------------
+  data required time                                                     0.800
+  data arrival time                                                     -0.276
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.524
+
+
+  Startpoint: therm_in[2]
+              (input port clocked by clk)
+  Endpoint: therm_out[0]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[2] (in)                                  0.000     0.000      0.200 f
+  therm_in[2] (net)              5        0.002               0.000      0.200 f
+  U143/X (HDBLVT20_INV_0P75)                        0.015     0.011      0.211 r
+  n110 (net)                     5        0.002               0.000      0.211 r
+  U87/X (HDBLVT20_AOI22_0P75)                       0.024     0.019      0.230 f
+  n121 (net)                     2        0.001               0.000      0.230 f
+  U106/X (HDBLVT20_OAI22_MM_0P5)                    0.016     0.018      0.247 r
+  n78 (net)                      1        0.000               0.000      0.247 r
+  U151/X (HDBLVT20_OAI21_0P5)                       0.010     0.016      0.263 f
+  therm_out[0] (net)             1        0.000               0.000      0.263 f
+  therm_out[0] (out)                                0.010     0.000      0.263 f
+  data arrival time                                                      0.263
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  output external delay                                      -0.200      0.800
+  data required time                                                     0.800
+  -------------------------------------------------------------------------------
+  data required time                                                     0.800
+  data arrival time                                                     -0.263
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.537
+
+
+  Startpoint: therm_in[2]
+              (input port clocked by clk)
+  Endpoint: therm_out[7]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[2] (in)                                  0.000     0.000      0.200 f
+  therm_in[2] (net)              5        0.002               0.000      0.200 f
+  U161/X (HDBLVT20_AOI2222_V2_1)                    0.043     0.044      0.244 r
+  n138 (net)                     2        0.001               0.000      0.244 r
+  U162/X (HDBLVT20_AOI22_0P75)                      0.014     0.015      0.258 f
+  therm_out[7] (net)             1        0.000               0.000      0.258 f
+  therm_out[7] (out)                                0.014     0.000      0.258 f
+  data arrival time                                                      0.258
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  output external delay                                      -0.200      0.800
+  data required time                                                     0.800
+  -------------------------------------------------------------------------------
+  data required time                                                     0.800
+  data arrival time                                                     -0.258
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.542
+
+
+  Startpoint: therm_in[1]
+              (input port clocked by clk)
+  Endpoint: shift_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 r
+  therm_in[1] (in)                                  0.000     0.000      0.200 r
+  therm_in[1] (net)              5        0.003               0.000      0.200 r
+  U158/S (HDBLVT20_ADDF_V1_0P5)                     0.020     0.066      0.266 f
+  n95 (net)                      1        0.001               0.000      0.266 f
+  U159/S (HDBLVT20_ADDF_V1_0P5)                     0.017     0.054      0.320 r
+  n149 (net)                     2        0.001               0.000      0.320 r
+  U160/X (HDBLVT20_AN2_1)                           0.013     0.025      0.345 r
+  n151 (net)                     3        0.002               0.000      0.345 r
+  U113/X (HDBLVT20_EO2_V2_0P5)                      0.021     0.026      0.371 r
+  n102 (net)                     2        0.001               0.000      0.371 r
+  U103/X (HDBLVT20_NR2_MM_0P75)                     0.012     0.015      0.386 f
+  n101 (net)                     1        0.000               0.000      0.386 f
+  U96/X (HDBLVT20_AOI211_0P75)                      0.017     0.018      0.404 r
+  N45 (net)                      1        0.000               0.000      0.404 r
+  shift_reg_1_/D (HDBLVT20_FDPQ_V2_1)               0.017     0.000      0.404 r
+  data arrival time                                                      0.404
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  shift_reg_1_/CK (HDBLVT20_FDPQ_V2_1)                        0.000      1.000 r
+  library setup time                                         -0.019      0.981
+  data required time                                                     0.981
+  -------------------------------------------------------------------------------
+  data required time                                                     0.981
+  data arrival time                                                     -0.404
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.577
+
+
+  Startpoint: therm_in[1]
+              (input port clocked by clk)
+  Endpoint: shift_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  dwa_encoder        ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                        Fanout       Cap     Trans      Incr       Path
+  -------------------------------------------------------------------------------
+  clock clk (rise edge)                                       0.000      0.000
+  clock network delay (ideal)                                 0.000      0.000
+  input external delay                                        0.200      0.200 f
+  therm_in[1] (in)                                  0.000     0.000      0.200 f
+  therm_in[1] (net)              5        0.003               0.000      0.200 f
+  U158/S (HDBLVT20_ADDF_V1_0P5)                     0.019     0.055      0.255 r
+  n95 (net)                      1        0.001               0.000      0.255 r
+  U159/S (HDBLVT20_ADDF_V1_0P5)                     0.017     0.062      0.317 f
+  n149 (net)                     2        0.001               0.000      0.317 f
+  U160/X (HDBLVT20_AN2_1)                           0.011     0.021      0.338 f
+  n151 (net)                     3        0.002               0.000      0.338 f
+  U169/X (HDBLVT20_NR3_0P75)                        0.015     0.017      0.355 r
+  N44 (net)                      1        0.000               0.000      0.355 r
+  shift_reg_0_/D (HDBLVT20_FDPQ_V2_1)               0.015     0.000      0.355 r
+  data arrival time                                                      0.355
+
+  clock clk (rise edge)                                       1.000      1.000
+  clock network delay (ideal)                                 0.000      1.000
+  shift_reg_0_/CK (HDBLVT20_FDPQ_V2_1)                        0.000      1.000 r
+  library setup time                                         -0.019      0.981
+  data required time                                                     0.981
+  -------------------------------------------------------------------------------
+  data required time                                                     0.981
+  data arrival time                                                     -0.355
+  -------------------------------------------------------------------------------
+  slack (MET)                                                            0.626
+
+
+1

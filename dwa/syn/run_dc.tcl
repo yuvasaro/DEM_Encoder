@@ -2,7 +2,7 @@ set top_module dwa_encoder
 set rtl_path "./verilog"
 
 # Target library
-set target_library /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdp/lvt/7.01a/liberty/logic_synth_lvf/gf22nsdllogl20hdp116a_SHIFT_D_TT_0P80V_0P80V_0P00V_0P00V_0P00V_25C.db
+set target_library /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/liberty/logic_synth_lvf/gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C.db
 
 set link_library $target_library
 set symbol_library {}
@@ -57,7 +57,7 @@ propagate_constraints
 
 current_design $top_module
 
-set_cost_property {max_transition max_fanout max_delay max_capacitance}
+# set_cost_property {max_transition max_fanout max_delay max_capacitance}
 set_fix_multiple_port_nets -all -buffer_constants
 set_fix_hold [all_clocks]
 
@@ -66,7 +66,7 @@ set_load [get_attribute "$target_library/BUFFD8/A" fanout_load] [all_outputs]
 
 # More compiler directives
 set compile_effort "high"
-set_app_var ungroup_keep_original design true
+# set_app_var ungroup_keep_original design true
 set_register_merging [get_designs $top_module] false
 set compile_seqmap_propagate_constants false
 set compile_seqmap_propagate_high_effort false

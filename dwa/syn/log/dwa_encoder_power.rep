@@ -1,0 +1,60 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : dwa_encoder
+Version: V-2023.12-SP5
+Date   : Mon Apr 27 16:29:01 2026
+****************************************
+
+
+Library(s) Used:
+
+    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C (File: /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/liberty/logic_synth_lvf/gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C.db)
+
+
+Operating Conditions: TT_0P80V_0P00V_0P00V_0P00V_25C   Library: gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+dwa_encoder            ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+
+Global Operating Voltage = 0.8  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =  17.3029 uW   (67%)
+  Net Switching Power  =   8.5164 uW   (33%)
+                         ---------
+Total Dynamic Power    =  25.8193 uW  (100%)
+
+Cell Leakage Power     =  87.6327 nW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network  7.5173e-03            0.0000            0.0000        7.5173e-03  (  29.02%)  i
+register       1.4173e-03        1.4017e-03           11.4934        2.8305e-03  (  10.93%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational  8.3683e-03        7.1147e-03           76.1393        1.5559e-02  (  60.06%)
+--------------------------------------------------------------------------------------------------
+Total          1.7303e-02 mW     8.5164e-03 mW        87.6327 nW     2.5907e-02 mW
+1

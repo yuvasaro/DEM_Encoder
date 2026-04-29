@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : dwa_encoder
+Version: V-2023.12-SP5
+Date   : Mon Apr 27 16:29:01 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C (File: /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/liberty/logic_synth_lvf/gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C.db)
+
+Number of ports:                           18
+Number of nets:                           101
+Number of cells:                           88
+Number of combinational cells:             85
+Number of sequential cells:                 3
+Number of macros/black boxes:               0
+Number of buf/inv:                         13
+Number of references:                      34
+
+Combinational area:                 33.073920
+Buf/Inv area:                        2.171520
+Noncombinational area:               3.758400
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                    36.832320
+Total area:                 undefined
+1

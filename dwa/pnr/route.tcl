@@ -11,7 +11,7 @@ setNanoRouteMode -quiet -drouteStartIteration default
 routeDesign
 
 # RC extraction for optimization
-setExtractRCMode -engine postRoute -effortLevel low
+setExtractRCMode -engine postRoute
 extractRC
 
 # Post-route timing optimization

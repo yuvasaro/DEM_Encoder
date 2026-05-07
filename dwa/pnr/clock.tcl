@@ -1,7 +1,7 @@
 # Clock tree synthesis
 set_ccopt_property -update_io_latency false
 create_ccopt_clock_tree_spec -file constraints/$design.ccopt
-ccopt_design
+clock_opt_design
 
 # Use actual clock network
 set_propagated_clock [all_clocks]

@@ -72,6 +72,11 @@ set compile_effort "high"
 set_register_merging [get_designs $top_module] false
 set compile_seqmap_propagate_constants false
 set compile_seqmap_propagate_high_effort false
+set_clock_gating_style \
+  -minimum_bitwidth 1 \
+  -positive_edge_logic integrated \
+  -negative_edge_logic integrated \
+  -control_point before
 
 foreach_in_collection design [get_designs "*"] {
   current_design $design
@@ -82,7 +87,7 @@ current_design $top_module
 # Compile
 # Source user compile options
 # ungroup -flatten -all
-compile_ultra -no_autoungroup -timing_high_effort_script -exact_map
+compile_ultra -no_autoungroup -timing_high_effort_script -exact_map -gate_clock
 
 # Write out design - hierarchical
 current_design $top_module
@@ -95,6 +100,7 @@ write -format verilog -hier -output [format "%s%s" $top_module .out.v]
 redirect [format "%s%s" log/ $top_module _area.rep] {report_area}
 redirect -append [format "%s%s%s" log/ $top_module _area.rep] {report_reference}
 redirect [format "%s%s%s" log/ $top_module _power.rep] {report_power}
+redirect [format "%s%s%s" log/ $top_module _clock_gating.rep] {report_clock_gating}
 redirect [format "%s%s%s" log/ $top_module _timing.rep] {report_timing -path full -max_paths 100 -nets -transition_time -capacitance -significant_digits 3 -nosplit}
 
 set in_file [open log/$top_module\_area.rep]

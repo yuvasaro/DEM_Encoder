@@ -1,41 +1,52 @@
 [*]
-[*] GTKWave Analyzer v3.3.118 (w)1999-2023 BSI
-[*] Fri Apr 17 23:39:48 2026
+[*] GTKWave Analyzer v3.3.118
 [*]
-[dumpfile] "/home/linux/ieng6/students/994/ysaravanan/ispg/DEM_Encoder/dwa/syn/encoder_tb.vcd"
-[dumpfile_mtime] "Fri Apr 17 23:37:45 2026"
-[dumpfile_size] 3277
-[savefile] "/home/linux/ieng6/students/994/ysaravanan/ispg/DEM_Encoder/dwa/syn/encoder_tb.gtkw"
+[dumpfile] "encoder_tb.vcd"
+[savefile] "encoder_tb.gtkw"
 [timestart] 0
 [size] 1908 893
 [pos] -1 -1
-*-16.261276 65000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-16.261276 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] encoder_tb.
+[treeopen] encoder_tb.dwa_encoder_inst.
 [sst_width] 229
 [signals_width] 440
 [sst_expanded] 1
 [sst_vpaned_height] 405
-@200
--Therm input, therm output
-@28
+@201
+-Stimulus and thermometer output
+@22
+encoder_tb.bin_in[3:0]
 encoder_tb.therm_in[7:0]
 encoder_tb.therm_out[7:0]
 @200
 -
--TB signals
+-Testbench control
 @28
 encoder_tb.clk
+encoder_tb.reset
 @420
 encoder_tb.i
-@28
-encoder_tb.reset
 @200
 -
--DWA encoder signals
+-DWA accumulator and popcount
 @22
 encoder_tb.dwa_encoder_inst.ones_count[3:0]
+encoder_tb.dwa_encoder_inst.shift_inc[2:0]
 @28
 encoder_tb.dwa_encoder_inst.shift[2:0]
+@22
+encoder_tb.dwa_encoder_inst.count_l0_0[1:0]
+encoder_tb.dwa_encoder_inst.count_l0_1[1:0]
+encoder_tb.dwa_encoder_inst.count_l0_2[1:0]
+encoder_tb.dwa_encoder_inst.count_l0_3[1:0]
+encoder_tb.dwa_encoder_inst.count_l1_0[2:0]
+encoder_tb.dwa_encoder_inst.count_l1_1[2:0]
+encoder_tb.dwa_encoder_inst.count_l2_0[3:0]
+@200
+-
+-DWA encoder ports
+@22
 encoder_tb.dwa_encoder_inst.therm_in[7:0]
 encoder_tb.dwa_encoder_inst.therm_out[7:0]
 [pattern_trace] 1

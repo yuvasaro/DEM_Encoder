@@ -123,6 +123,12 @@ def generate_tree_encoder(levels):
 def generate_testbench(levels):
     k = int(math.log2(levels - 1))
     width = levels - 1
+    block_names = []
+    for l in range(k, 0, -1):
+        n_blocks = 2 ** (k - l)
+        for j in range(n_blocks):
+            r = n_blocks - j
+            block_names.append((l, r, j))
 
     lines = []
     lines.append("// DEM Encoder Testbench")
@@ -139,6 +145,12 @@ def generate_testbench(levels):
     lines.append(f"  reg [{k}:0] bin_value;")
     lines.append(f"  wire [{k}:0] bin_in;")
     lines.append(f"  wire [{width - 1}:0] therm_out;")
+    lines.append(f"  wire [{width - 1}:0] expected_therm_out;")
+    for l, r, _ in block_names:
+        lines.append(f"  reg ref_s{l}_{r}_q;")
+        lines.append(f"  wire ref_s{l}_{r}_odd;")
+        lines.append(f"  wire [{l - 1}:0] ref_s{l}_{r}_top;")
+        lines.append(f"  wire [{l - 1}:0] ref_s{l}_{r}_bot;")
     lines.append("")
     lines.append("  tree_encoder tree_encoder_inst(")
     lines.append("    .clk(clk),")
@@ -169,10 +181,58 @@ def generate_testbench(levels):
     lines.append("")
     lines.append("  assign bin_in = bin_to_extra_lsb(bin_value);")
     lines.append("")
+    lines.append("  // Behavioral reference model for the generated tree.")
+    for l, r, j in block_names:
+        if l == k:
+            x_in = "bin_in"
+        else:
+            parent_n = 2 ** (k - (l + 1))
+            parent_j = j // 2
+            parent_r = parent_n - parent_j
+            if j % 2 == 0:
+                x_in = f"ref_s{l + 1}_{parent_r}_top"
+            else:
+                x_in = f"ref_s{l + 1}_{parent_r}_bot"
+
+        lsb_top = f"(ref_s{l}_{r}_odd ? ref_s{l}_{r}_q : {x_in}[1])"
+        lsb_bot = f"(ref_s{l}_{r}_odd ? !ref_s{l}_{r}_q : {x_in}[1])"
+        lines.append(f"  assign ref_s{l}_{r}_odd = {x_in}[1] ^ {x_in}[0];")
+        if l == 1:
+            lines.append(f"  assign ref_s{l}_{r}_top = {lsb_top};")
+            lines.append(f"  assign ref_s{l}_{r}_bot = {lsb_bot};")
+        else:
+            lines.append(f"  assign ref_s{l}_{r}_top = {{{x_in}[{l}:2], {lsb_top}}};")
+            lines.append(f"  assign ref_s{l}_{r}_bot = {{{x_in}[{l}:2], {lsb_bot}}};")
+
+    n_leaf_blocks = 2 ** (k - 1)
+    for j in range(n_leaf_blocks):
+        r = n_leaf_blocks - j
+        base = 2 * j
+        lines.append(f"  assign expected_therm_out[{base}] = ref_s1_{r}_top;")
+        lines.append(f"  assign expected_therm_out[{base + 1}] = ref_s1_{r}_bot;")
+    lines.append("")
     lines.append("  initial clk = 0;")
     lines.append("  always #(T/2) clk = ~clk;")
     lines.append("")
     lines.append("  integer i;")
+    lines.append("")
+    lines.append("  always @(posedge clk) begin")
+    lines.append("    if (reset) begin")
+    for l, r, _ in block_names:
+        lines.append(f"      ref_s{l}_{r}_q <= 0;")
+    lines.append("    end else begin")
+    for l, r, _ in block_names:
+        lines.append(f"      if (ref_s{l}_{r}_odd) ref_s{l}_{r}_q <= !ref_s{l}_{r}_q;")
+    lines.append("    end")
+    lines.append("  end")
+    lines.append("")
+    lines.append("  always @(negedge clk) begin")
+    lines.append("    if (!reset && therm_out !== expected_therm_out) begin")
+    lines.append("      $display(\"ERROR: input=%0d bin_in=%b expected=%b actual=%b\",")
+    lines.append("               bin_value, bin_in, expected_therm_out, therm_out);")
+    lines.append("      $finish;")
+    lines.append("    end")
+    lines.append("  end")
     lines.append("")
     lines.append("  initial begin")
     lines.append("    $dumpfile(\"encoder_tb.vcd\");")
@@ -180,6 +240,8 @@ def generate_testbench(levels):
     lines.append("")
     lines.append("    reset = 1;")
     lines.append("    bin_value = 0;")
+    for l, r, _ in block_names:
+        lines.append(f"    ref_s{l}_{r}_q = 0;")
     lines.append("")
     lines.append("    #(T*2) reset = 0;")
     lines.append("    repeat (5) @(posedge clk);")
@@ -187,8 +249,9 @@ def generate_testbench(levels):
     lines.append(f"    for (i = 0; i <= {width}; i = i + 1) begin")
     lines.append("      bin_value = i;")
     lines.append("      #1;")
-    lines.append("      if (count_ones(therm_out) !== i) begin")
-    lines.append("        $display(\"ERROR: input=%0d therm_out=%b ones=%0d\", i, therm_out, count_ones(therm_out));")
+    lines.append("      if (therm_out !== expected_therm_out) begin")
+    lines.append("        $display(\"ERROR: input=%0d bin_in=%b expected=%b actual=%b\",")
+    lines.append("                 i, bin_in, expected_therm_out, therm_out);")
     lines.append("        $finish;")
     lines.append("      end")
     lines.append("      repeat (5) @(posedge clk);")

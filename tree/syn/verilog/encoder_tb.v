@@ -3,15 +3,15 @@
 
 module encoder_tb;
 
-  parameter lvl = 9; // default: 9-level encoder (0-8)
-  parameter k = $clog2(lvl - 1); // log2 of #bits in thermometer output 
-  parameter T = 10; // clock period (ns)
+  parameter lvl = 9;
+  parameter k = 3;
+  parameter T = 10;
 
   reg clk;
   reg reset;
-  reg [k:0] bin_in;
-  wire [k:0] extra_lsb_in;
-  wire [2**k-1:0] therm_out;
+  reg [3:0] bin_value;
+  wire [3:0] bin_in;
+  wire [7:0] therm_out;
 
   tree_encoder tree_encoder_inst(
     .clk(clk),
@@ -20,20 +20,28 @@ module encoder_tb;
     .therm_out(therm_out)
   );
 
-  // Convert binary to extra lsb input
   function [k:0] bin_to_extra_lsb;
-    input [k:0] bin_in;
+    input [k:0] bin;
     begin
-      if (bin_in[k])  // bin_in == 2**k: can't fit in k bits, so borrow: (2**k-1) + extra bit
-        bin_to_extra_lsb = {k{1'b1}, 1'b1};
-      else            // bin_in < 2**k: pack into upper k bits, extra LSB = 0
-        bin_to_extra_lsb = {bin_in[k-1:0], 1'b0};
+      if (bin[k])
+        bin_to_extra_lsb = {{k{1'b1}}, 1'b1};
+      else
+        bin_to_extra_lsb = {bin[k-1:0], 1'b0};
     end
   endfunction
 
-  assign extra_lsb_in = bin_to_extra_lsb(bin_in);
+  function [3:0] count_ones;
+    input [7:0] value;
+    integer j;
+    begin
+      count_ones = 0;
+      for (j = 0; j < 8; j = j + 1)
+        count_ones = count_ones + value[j];
+    end
+  endfunction
 
-  // Clock is always running
+  assign bin_in = bin_to_extra_lsb(bin_value);
+
   initial clk = 0;
   always #(T/2) clk = ~clk;
 
@@ -44,18 +52,22 @@ module encoder_tb;
     $dumpvars(0, encoder_tb);
 
     reset = 1;
-    bin_in = 0;
+    bin_value = 0;
 
-    #(T*2) reset = 0; // reset after 2 clock cycles
-
-    // Wait 5 clock cycles
+    #(T*2) reset = 0;
     repeat (5) @(posedge clk);
 
-    for (i = 1; i <= 8; i = i + 1) begin
-      bin_in = i;
+    for (i = 0; i <= 8; i = i + 1) begin
+      bin_value = i;
+      #1;
+      if (count_ones(therm_out) !== i) begin
+        $display("ERROR: input=%0d therm_out=%b ones=%0d", i, therm_out, count_ones(therm_out));
+        $finish;
+      end
       repeat (5) @(posedge clk);
     end
 
+    $display("PASS: tested all %0d tree encoder levels", lvl);
     $finish;
   end
 

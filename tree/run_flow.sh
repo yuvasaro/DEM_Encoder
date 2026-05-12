@@ -44,6 +44,7 @@ run_pnr() {
   require_cmd "$INNOVUS_CMD"
   (
     cd "$PNR_DIR"
+    rm -f innovus.cmd* innovus.log*
     "$INNOVUS_CMD" -no_gui -files innovus.tcl | tee "${DESIGN}_innovus.log"
   )
 }

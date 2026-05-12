@@ -129,3 +129,4 @@ if { [sizeof_collection $unmapped_designs] != 0 } {
 sh date
 sh uptime
 echo "run_dc.tcl completed successfully"
+exit

@@ -127,44 +127,25 @@ print_post_route_summary() {
   print_result_section "Post-route"
   if [[ -f "$summary_report" ]]; then
     awk '
-      function last_number(    i, token, value) {
-        value = ""
-        for (i = 1; i <= NF; i++) {
-          token = $i
-          gsub(/,/, "", token)
-          gsub(/[^0-9.eE+-]/, "", token)
-          if (token ~ /^[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?$/) value = token
-        }
+      function value_after_colon(text,    value) {
+        value = text
+        sub(/^.*:[[:space:]]*/, "", value)
+        sub(/[[:space:]].*$/, "", value)
         return value
       }
-      {
-        line = tolower($0)
-        value = last_number()
-      }
-      line ~ /cell[[:space:]]+type/ && line ~ /instance[[:space:]]+count/ && line ~ /area/ {
-        in_area_table = 1
-        next
-      }
-      in_area_table && NF == 0 {
-        in_area_table = 0
-      }
-      in_area_table && value != "" {
-        if (line ~ /^total/) total_area = value
-        else table_area += value
-      }
-      value != "" && line ~ /area/ && line !~ /cell[[:space:]]+type/ {
-        if (line ~ /total/) total_area = value
-        else if (line ~ /(standard|std).*cell/) std_area = value
-        else if (line ~ /core/) core_area = value
-        else if (area == "") area = value
-      }
+      /Total area of Standard cells:/ && $0 !~ /Subtracting/ { std = value_after_colon($0) }
+      /Total area of Standard cells\(Subtracting Physical Cells\):/ { std_no_phys = value_after_colon($0) }
+      /Total area of Core:/ { core = value_after_colon($0) }
+      /Total area of Chip:/ { chip = value_after_colon($0) }
+      /Effective Utilization:/ { util = value_after_colon($0) }
       END {
-        if (total_area != "") print "Area: " total_area " um^2"
-        else if (table_area > 0) print "Area: " table_area " um^2"
-        else if (std_area != "") print "Area: " std_area " um^2"
-        else if (core_area != "") print "Area: " core_area " um^2"
-        else if (area != "") print "Area: " area " um^2"
-        else print "Area: see " ARGV[1]
+        if (std != "") print "Area:"
+        if (std != "") print "  Standard cells: " std " um^2"
+        if (std_no_phys != "") print "  Standard cells (no physical): " std_no_phys " um^2"
+        if (core != "") print "  Core: " core " um^2"
+        if (chip != "") print "  Chip: " chip " um^2"
+        if (util != "") print "  Utilization: " util
+        if (std == "" && core == "" && chip == "") print "Area: see " ARGV[1]
       }
     ' "$summary_report" | tee -a "$RESULTS_FILE"
   else
@@ -173,44 +154,23 @@ print_post_route_summary() {
 
   if [[ -f "$power_report" ]]; then
     awk '
-      function last_number(    i, token, value) {
-        value = ""
-        for (i = 1; i <= NF; i++) {
-          token = $i
-          gsub(/,/, "", token)
-          gsub(/[^0-9.eE+-]/, "", token)
-          if (token ~ /^[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?$/) value = token
-        }
+      function value_after_colon(text,    value) {
+        value = text
+        sub(/^.*:[[:space:]]*/, "", value)
+        sub(/[[:space:]].*$/, "", value)
         return value
       }
-      function trimmed(text) {
-        sub(/^[[:space:]]+/, "", text)
-        sub(/[[:space:]]+$/, "", text)
-        return text
-      }
-      {
-        line = tolower($0)
-        value = last_number()
-      }
-      line ~ /total[[:space:]]+power/ && value == "" {
-        in_power_table = 1
-        next
-      }
-      in_power_table && NF == 0 {
-        in_power_table = 0
-      }
-      in_power_table && value != "" && total == "" {
-        total = trimmed($0)
-      }
-      value != "" && line ~ /total/ && line ~ /power/ {
-        total = trimmed($0)
-      }
-      value != "" && $1 == "Total" {
-        total = trimmed($0)
-      }
+      /^Total Internal Power:/ { internal = value_after_colon($0) }
+      /^Total Switching Power:/ { switching = value_after_colon($0) }
+      /^Total Leakage Power:/ { leakage = value_after_colon($0) }
+      /^Total Power:/ { total = value_after_colon($0) }
       END {
-        if (total != "") print "Power: " total
-        else print "Power: see " ARGV[1]
+        if (total != "") print "Power:"
+        if (internal != "") print "  Internal: " internal
+        if (switching != "") print "  Switching: " switching
+        if (leakage != "") print "  Leakage: " leakage
+        if (total != "") print "  Total: " total
+        if (total == "") print "Power: see " ARGV[1]
       }
     ' "$power_report" | tee -a "$RESULTS_FILE"
   else

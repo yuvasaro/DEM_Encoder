@@ -1,11 +1,10 @@
 // Tree DEM Encoder Top Level
 
-module tree_encoder(clk, reset, bin_in, therm_out);
+module tree_encoder(clk, bin_in, therm_out);
 
   parameter k = 3; // default: 9-level encoder (0-8)
 
   input clk;
-  input reset;
   input [k:0] bin_in;
   output [2**k-1:0] therm_out;
 
@@ -28,7 +27,6 @@ module tree_encoder(clk, reset, bin_in, therm_out);
 	
         switching_block #(.k(k)) switching_block_inst(
           .clk(clk),
-          .reset(reset),
           .x_in( x[(in_ind+1)*(k+2)-1 : in_ind*(k+2)] ),
           .x_out_top( x[(top_ind+1)*(k+2)-1 : top_ind*(k+2)] ),
           .x_out_bot( x[(bot_ind+1)*(k+2)-1 : bot_ind*(k+2)] )

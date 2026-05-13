@@ -1,11 +1,10 @@
 // Medium-Speed Switching Block
 
-module switching_block(clk, reset, x_in, x_out_top, x_out_bot);
+module switching_block(clk, x_in, x_out_top, x_out_bot);
 
   parameter k = 3; // default: outermost switching block for 9-level DEM encoder
 
   input clk;
-  input reset;
   input [k+1:0] x_in; // k-bit value with (k+1)th bit as second LSB
 
   output [k+1:0] x_out_top;
@@ -27,7 +26,6 @@ module switching_block(clk, reset, x_in, x_out_top, x_out_bot);
 
   sequencing_logic sequencing_logic_inst(
     .clk(clk),
-    .reset(reset),
     .odd(odd),
     .q(q),
     .q_b(q_b)

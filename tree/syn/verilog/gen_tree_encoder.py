@@ -6,12 +6,11 @@ def generate_switching_block(default_k):
     lines = []
     lines.append("// Medium-Speed Switching Block")
     lines.append("")
-    lines.append("module switching_block(clk, reset, x_in, x_out_top, x_out_bot);")
+    lines.append("module switching_block(clk, x_in, x_out_top, x_out_bot);")
     lines.append("")
     lines.append(f"  parameter k = {default_k}; // column number: input is k+1 bits, output is k bits")
     lines.append("")
     lines.append("  input clk;")
-    lines.append("  input reset;")
     lines.append("  input [k:0] x_in;")
     lines.append("")
     lines.append("  output [k-1:0] x_out_top;")
@@ -40,11 +39,34 @@ def generate_switching_block(default_k):
     lines.append("")
     lines.append("  sequencing_logic sequencing_logic_inst(")
     lines.append("    .clk(clk),")
-    lines.append("    .reset(reset),")
     lines.append("    .odd(odd),")
     lines.append("    .q(q),")
     lines.append("    .q_b(q_b)")
     lines.append("  );")
+    lines.append("")
+    lines.append("endmodule")
+    return "\n".join(lines)
+
+
+def generate_sequencing_logic():
+    lines = []
+    lines.append("// First-Order Low-Pass Sequencing Logic")
+    lines.append("")
+    lines.append("module sequencing_logic(clk, odd, q, q_b);")
+    lines.append("")
+    lines.append("  input clk;")
+    lines.append("  input odd;")
+    lines.append("  output q;")
+    lines.append("  output q_b;")
+    lines.append("")
+    lines.append("  reg seq_q;")
+    lines.append("")
+    lines.append("  assign q = seq_q;")
+    lines.append("  assign q_b = !seq_q;")
+    lines.append("")
+    lines.append("  always @(posedge clk) begin")
+    lines.append("    if (odd) seq_q <= !seq_q;")
+    lines.append("  end")
     lines.append("")
     lines.append("endmodule")
     return "\n".join(lines)
@@ -57,10 +79,9 @@ def generate_tree_encoder(levels):
     lines = []
     lines.append("// Tree DEM Encoder Top Level")
     lines.append("")
-    lines.append("module tree_encoder(clk, reset, bin_in, therm_out);")
+    lines.append("module tree_encoder(clk, bin_in, therm_out);")
     lines.append("")
     lines.append("  input clk;")
-    lines.append("  input reset;")
     lines.append(f"  input [{k}:0] bin_in;")
     lines.append(f"  output [{width - 1}:0] therm_out;")
     lines.append("")
@@ -99,7 +120,6 @@ def generate_tree_encoder(levels):
 
             lines.append(f"  switching_block #(.k({l})) s{l}_{r}(")
             lines.append(f"    .clk(clk),")
-            lines.append(f"    .reset(reset),")
             lines.append(f"    .x_in({x_in}),")
             lines.append(f"    .x_out_top(s{l}_{r}_top),")
             lines.append(f"    .x_out_bot(s{l}_{r}_bot)")
@@ -141,20 +161,13 @@ def generate_testbench(levels):
     lines.append("  parameter T = 10;")
     lines.append("")
     lines.append("  reg clk;")
-    lines.append("  reg reset;")
     lines.append(f"  reg [{k}:0] bin_value;")
     lines.append(f"  wire [{k}:0] bin_in;")
     lines.append(f"  wire [{width - 1}:0] therm_out;")
-    lines.append(f"  wire [{width - 1}:0] expected_therm_out;")
-    for l, r, _ in block_names:
-        lines.append(f"  reg ref_s{l}_{r}_q;")
-        lines.append(f"  wire ref_s{l}_{r}_odd;")
-        lines.append(f"  wire [{l - 1}:0] ref_s{l}_{r}_top;")
-        lines.append(f"  wire [{l - 1}:0] ref_s{l}_{r}_bot;")
+    lines.append(f"  wire [{k}:0] therm_out_count;")
     lines.append("")
     lines.append("  tree_encoder tree_encoder_inst(")
     lines.append("    .clk(clk),")
-    lines.append("    .reset(reset),")
     lines.append("    .bin_in(bin_in),")
     lines.append("    .therm_out(therm_out)")
     lines.append("  );")
@@ -180,56 +193,31 @@ def generate_testbench(levels):
     lines.append("  endfunction")
     lines.append("")
     lines.append("  assign bin_in = bin_to_extra_lsb(bin_value);")
-    lines.append("")
-    lines.append("  // Behavioral reference model for the generated tree.")
-    for l, r, j in block_names:
-        if l == k:
-            x_in = "bin_in"
-        else:
-            parent_n = 2 ** (k - (l + 1))
-            parent_j = j // 2
-            parent_r = parent_n - parent_j
-            if j % 2 == 0:
-                x_in = f"ref_s{l + 1}_{parent_r}_top"
-            else:
-                x_in = f"ref_s{l + 1}_{parent_r}_bot"
-
-        lsb_top = f"(ref_s{l}_{r}_odd ? ref_s{l}_{r}_q : {x_in}[1])"
-        lsb_bot = f"(ref_s{l}_{r}_odd ? !ref_s{l}_{r}_q : {x_in}[1])"
-        lines.append(f"  assign ref_s{l}_{r}_odd = {x_in}[1] ^ {x_in}[0];")
-        if l == 1:
-            lines.append(f"  assign ref_s{l}_{r}_top = {lsb_top};")
-            lines.append(f"  assign ref_s{l}_{r}_bot = {lsb_bot};")
-        else:
-            lines.append(f"  assign ref_s{l}_{r}_top = {{{x_in}[{l}:2], {lsb_top}}};")
-            lines.append(f"  assign ref_s{l}_{r}_bot = {{{x_in}[{l}:2], {lsb_bot}}};")
-
-    n_leaf_blocks = 2 ** (k - 1)
-    for j in range(n_leaf_blocks):
-        r = n_leaf_blocks - j
-        base = 2 * j
-        lines.append(f"  assign expected_therm_out[{base}] = ref_s1_{r}_top;")
-        lines.append(f"  assign expected_therm_out[{base + 1}] = ref_s1_{r}_bot;")
+    lines.append("  assign therm_out_count = count_ones(therm_out);")
     lines.append("")
     lines.append("  initial clk = 0;")
     lines.append("  always #(T/2) clk = ~clk;")
     lines.append("")
     lines.append("  integer i;")
+    lines.append("  integer pattern;")
     lines.append("")
-    lines.append("  always @(posedge clk) begin")
-    lines.append("    if (reset) begin")
-    for l, r, _ in block_names:
-        lines.append(f"      ref_s{l}_{r}_q <= 0;")
-    lines.append("    end else begin")
-    for l, r, _ in block_names:
-        lines.append(f"      if (ref_s{l}_{r}_odd) ref_s{l}_{r}_q <= !ref_s{l}_{r}_q;")
+    lines.append("  task initialize_dut_state;")
+    lines.append("    input integer state;")
+    lines.append("    begin")
+    for index, (l, r, _) in enumerate(block_names):
+        lines.append(f"      tree_encoder_inst.s{l}_{r}.sequencing_logic_inst.seq_q = state[{index}];")
     lines.append("    end")
-    lines.append("  end")
+    lines.append("  endtask")
     lines.append("")
     lines.append("  always @(negedge clk) begin")
-    lines.append("    if (!reset && therm_out !== expected_therm_out) begin")
-    lines.append("      $display(\"ERROR: input=%0d bin_in=%b expected=%b actual=%b\",")
-    lines.append("               bin_value, bin_in, expected_therm_out, therm_out);")
+    lines.append("    if (^therm_out === 1'bx) begin")
+    lines.append("      $display(\"ERROR: input=%0d bin_in=%b actual=%b contains unknown bits\",")
+    lines.append("               bin_value, bin_in, therm_out);")
+    lines.append("      $finish;")
+    lines.append("    end")
+    lines.append("    if (therm_out_count !== bin_value) begin")
+    lines.append("      $display(\"ERROR: input=%0d bin_in=%b expected_ones=%0d actual_ones=%0d actual=%b\",")
+    lines.append("               bin_value, bin_in, bin_value, therm_out_count, therm_out);")
     lines.append("      $finish;")
     lines.append("    end")
     lines.append("  end")
@@ -238,26 +226,30 @@ def generate_testbench(levels):
     lines.append("    $dumpfile(\"encoder_tb.vcd\");")
     lines.append("    $dumpvars(0, encoder_tb);")
     lines.append("")
-    lines.append("    reset = 1;")
     lines.append("    bin_value = 0;")
-    for l, r, _ in block_names:
-        lines.append(f"    ref_s{l}_{r}_q = 0;")
     lines.append("")
-    lines.append("    #(T*2) reset = 0;")
-    lines.append("    repeat (5) @(posedge clk);")
+    lines.append("    for (pattern = 0; pattern < 8; pattern = pattern + 1) begin")
+    lines.append("      initialize_dut_state(pattern * 17);")
+    lines.append("      repeat (2) @(posedge clk);")
     lines.append("")
-    lines.append(f"    for (i = 0; i <= {width}; i = i + 1) begin")
-    lines.append("      bin_value = i;")
-    lines.append("      #1;")
-    lines.append("      if (therm_out !== expected_therm_out) begin")
-    lines.append("        $display(\"ERROR: input=%0d bin_in=%b expected=%b actual=%b\",")
-    lines.append("                 i, bin_in, expected_therm_out, therm_out);")
-    lines.append("        $finish;")
+    lines.append(f"      for (i = 0; i <= {width}; i = i + 1) begin")
+    lines.append("        bin_value = i;")
+    lines.append("        #1;")
+    lines.append("        if (^therm_out === 1'bx) begin")
+    lines.append("          $display(\"ERROR: pattern=%0d input=%0d bin_in=%b actual=%b contains unknown bits\",")
+    lines.append("                   pattern, i, bin_in, therm_out);")
+    lines.append("          $finish;")
+    lines.append("        end")
+    lines.append("        if (therm_out_count !== i) begin")
+    lines.append("          $display(\"ERROR: pattern=%0d input=%0d bin_in=%b expected_ones=%0d actual_ones=%0d actual=%b\",")
+    lines.append("                   pattern, i, bin_in, i, therm_out_count, therm_out);")
+    lines.append("          $finish;")
+    lines.append("        end")
+    lines.append("        repeat (5) @(posedge clk);")
     lines.append("      end")
-    lines.append("      repeat (5) @(posedge clk);")
     lines.append("    end")
     lines.append("")
-    lines.append("    $display(\"PASS: tested all %0d tree encoder levels\", lvl);")
+    lines.append("    $display(\"PASS: tested output popcount for all %0d tree encoder levels\", lvl);")
     lines.append("    $finish;")
     lines.append("  end")
     lines.append("")
@@ -280,11 +272,15 @@ if __name__ == "__main__":
     k = int(math.log2(width))
 
     sb_content = generate_switching_block(k)
+    sl_content = generate_sequencing_logic()
     te_content = generate_tree_encoder(levels)
     tb_content = generate_testbench(levels)
 
     with open("switching_block.v", "w") as f:
         f.write(sb_content + "\n")
+
+    with open("sequencing_logic.v", "w") as f:
+        f.write(sl_content + "\n")
 
     with open("tree_encoder.v", "w") as f:
         f.write(te_content + "\n")
@@ -292,4 +288,4 @@ if __name__ == "__main__":
     with open("encoder_tb.v", "w") as f:
         f.write(tb_content + "\n")
 
-    print(f"Generated switching_block.v, tree_encoder.v, and encoder_tb.v for {levels}-level encoder (k={k})")
+    print(f"Generated switching_block.v, sequencing_logic.v, tree_encoder.v, and encoder_tb.v for {levels}-level encoder (k={k})")

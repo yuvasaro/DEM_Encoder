@@ -55,18 +55,16 @@ print_area_summary() {
 
   print_section "Synthesis area"
   awk '
-    /^Reference[[:space:]]+Library[[:space:]]+Unit Area/ { in_refs = 1; next }
-    in_refs && /^-+$/ { next }
-    in_refs && /^Total[[:space:]]+[0-9]+[[:space:]]+references/ {
-      printf "Total area: %s\n", $NF
-      next
-    }
-    in_refs && NF >= 5 && $1 !~ /^\*/ {
-      attrs = ""
-      if (NF > 5) {
-        for (i = 6; i <= NF; i++) attrs = attrs (i == 6 ? "" : " ") $i
-      }
-      printf "  %-32s count=%-6s unit=%-12s total=%-12s %s\n", $1, $(NF-2), $(NF-3), $(NF-1), attrs
+    /Combinational area:/ { comb = $3 }
+    /Noncombinational area:/ { seq = $3 }
+    /Total cell area:/ { area_total = $4 }
+    /^Total[[:space:]]+[0-9]+[[:space:]]+references/ { ref_total = $NF }
+    END {
+      total = (area_total != "" ? area_total : ref_total)
+      if (total != "") printf "Total: %s\n", total
+      if (seq != "") printf "  Sequential: %s\n", seq
+      if (comb != "") printf "  Combinational: %s\n", comb
+      if (seq == "" && comb == "") print "  Sequential/combinational split unavailable in area report"
     }
   ' "$area_report"
 }
@@ -78,16 +76,25 @@ print_power_summary() {
   print_section "Synthesis power"
   awk '
     /Total Dynamic Power/ {
-      printf "Total dynamic power: %s %s\n", $(NF-2), $(NF-1)
+      dyn = $(NF-2) " " $(NF-1)
     }
     /Cell Leakage Power/ {
-      printf "Cell leakage power: %s %s\n", $(NF-1), $NF
+      leak = $(NF-1) " " $NF
     }
     /^Power Group[[:space:]]+Power/ { in_groups = 1; next }
     in_groups && /^-+$/ { next }
     in_groups && /^Total[[:space:]]/ { in_groups = 0; next }
-    in_groups && NF >= 5 {
-      printf "  %-15s internal=%-14s switching=%-14s leakage=%-14s total=%s\n", $1, $2, $3, $4, $5
+    in_groups && ($1 == "register" || $1 == "sequential") {
+      seq += $5
+    }
+    in_groups && $1 == "combinational" {
+      comb = $5
+    }
+    END {
+      if (dyn != "") printf "Dynamic: %s\n", dyn
+      if (leak != "") printf "Leakage: %s\n", leak
+      printf "  Sequential: %.6g mW\n", seq
+      if (comb != "") printf "  Combinational: %s mW\n", comb
     }
   ' "$power_report"
 }
@@ -97,32 +104,33 @@ print_post_route_summary() {
   local power_report="$PNR_DIR/${DESIGN}.post_route.power.rpt"
   local summary_report="$PNR_DIR/${DESIGN}.post_route.summary.rpt"
 
-  print_section "Post-route reports"
+  print_section "Post-route"
   if [[ -f "$summary_report" ]]; then
-    echo "Summary report: $summary_report"
     awk '
-      BEGIN { printed = 0 }
-      tolower($0) ~ /(^|[[:space:]])(core|standard|std|cell|design|total).*area/ {
-        print "  " $0
-        printed = 1
+      tolower($0) ~ /(core|standard|std|cell|design|total).*area/ && area == "" {
+        area = $0
       }
       END {
-        if (!printed) print "  Area details: see summary report"
+        if (area != "") print "Area: " area
+        else print "Area: see " ARGV[1]
       }
     ' "$summary_report"
   else
-    echo "Summary report not found: $summary_report"
+    echo "Area: summary report not found"
   fi
 
   if [[ -f "$power_report" ]]; then
-    echo "Power report: $power_report"
     awk '
-      /Total.*Power|Internal.*Power|Switching.*Power|Leakage.*Power|Net.*Power/ {
-        print "  " $0
+      /Total.*Power/ && total == "" {
+        total = $0
+      }
+      END {
+        if (total != "") print "Power: " total
+        else print "Power: see " ARGV[1]
       }
     ' "$power_report"
   else
-    echo "Power report not found: $power_report"
+    echo "Power: report not found"
   fi
 
   require_file "$timing_report"

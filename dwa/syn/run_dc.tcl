@@ -95,7 +95,7 @@ change_names -rules verilog -hierarchy
 write -format verilog -hier -output [format "%s%s" $top_module .out.v]
 
 # Write Reports
-redirect [format "%s%s" log/ $top_module _area.rep] {report_area}
+redirect [format "%s%s%s" log/ $top_module _area.rep] {report_area -nosplit}
 redirect -append [format "%s%s%s" log/ $top_module _area.rep] {report_reference}
 redirect [format "%s%s%s" log/ $top_module _power.rep] {report_power}
 redirect [format "%s%s%s" log/ $top_module _clock_gating.rep] {report_clock_gating}

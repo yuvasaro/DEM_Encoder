@@ -9,7 +9,7 @@ Report : timing
         -capacitance
 Design : tree_encoder
 Version: V-2023.12-SP5
-Date   : Mon Apr 27 16:56:29 2026
+Date   : Wed May 13 11:21:49 2026
 ****************************************
 
 Operating Conditions: TT_0P80V_0P00V_0P00V_0P00V_25C   Library: gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
@@ -37,34 +37,34 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                     2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
   s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.024     0.023      0.223 r
-  s3_1/odd (net)                      4        0.002               0.000      0.223 r
-  s3_1/U7/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.235 f
-  s3_1/n1 (net)                       1        0.000               0.000      0.235 f
-  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.022      0.256 r
-  s3_1/x_out_bot[0] (net)             2        0.002               0.000      0.256 r
-  s3_1/x_out_bot[0] (switching_block_k3)                           0.000      0.256 r
-  s3_1_bot[0] (net)                            0.002               0.000      0.256 r
-  s2_1/x_in[0] (switching_block_k2_0)                              0.000      0.256 r
-  s2_1/x_in[0] (net)                           0.002               0.000      0.256 r
-  s2_1/U5/X (HDBLVT20_EO2_V2_1)                          0.024     0.031      0.287 r
-  s2_1/odd (net)                      4        0.002               0.000      0.287 r
-  s2_1/U3/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.299 f
-  s2_1/n2 (net)                       1        0.000               0.000      0.299 f
-  s2_1/U7/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.320 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.025     0.024      0.224 r
+  s3_1/odd (net)                      4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                             0.009     0.010      0.234 f
+  s3_1/n1 (net)                       1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)             2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                           0.000      0.255 r
+  s3_1_bot[0] (net)                            0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                              0.000      0.255 r
+  s2_1/x_in[0] (net)                           0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                          0.025     0.031      0.286 r
+  s2_1/odd (net)                      4        0.002               0.000      0.286 r
+  s2_1/U4/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.299 f
+  s2_1/n1 (net)                       1        0.000               0.000      0.299 f
+  s2_1/U6/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.320 r
   s2_1/x_out_bot[0] (net)             2        0.001               0.000      0.320 r
   s2_1/x_out_bot[0] (switching_block_k2_0)                         0.000      0.320 r
   s2_1_bot[0] (net)                            0.001               0.000      0.320 r
   s1_1/x_in[0] (switching_block_k1_0)                              0.000      0.320 r
   s1_1/x_in[0] (net)                           0.001               0.000      0.320 r
-  s1_1/U3/X (HDBLVT20_EO2_V2_1)                          0.023     0.030      0.350 r
-  s1_1/odd (net)                      4        0.002               0.000      0.350 r
-  s1_1/U5/X (HDBLVT20_AO21B_0P75)                        0.006     0.022      0.372 r
-  s1_1/x_out_top[0] (net)             1        0.000               0.000      0.372 r
-  s1_1/x_out_top[0] (switching_block_k1_0)                         0.000      0.372 r
-  therm_out[6] (net)                           0.000               0.000      0.372 r
-  therm_out[6] (out)                                     0.006     0.000      0.372 r
-  data arrival time                                                           0.372
+  s1_1/U3/X (HDBLVT20_EO2_V2_1)                          0.025     0.031      0.351 r
+  s1_1/odd (net)                      4        0.002               0.000      0.351 r
+  s1_1/U5/X (HDBLVT20_AO21B_0P75)                        0.006     0.022      0.373 r
+  s1_1/x_out_top[0] (net)             1        0.000               0.000      0.373 r
+  s1_1/x_out_top[0] (switching_block_k1_0)                         0.000      0.373 r
+  therm_out[6] (net)                           0.000               0.000      0.373 r
+  therm_out[6] (out)                                     0.006     0.000      0.373 r
+  data arrival time                                                           0.373
 
   clock clk (rise edge)                                            1.000      1.000
   clock network delay (ideal)                                      0.000      1.000
@@ -72,9 +72,9 @@ Wire Load Model Mode: enclosed
   data required time                                                          0.800
   ------------------------------------------------------------------------------------
   data required time                                                          0.800
-  data arrival time                                                          -0.372
+  data arrival time                                                          -0.373
   ------------------------------------------------------------------------------------
-  slack (MET)                                                                 0.428
+  slack (MET)                                                                 0.427
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -99,36 +99,36 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                     2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
   s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.024     0.023      0.223 r
-  s3_1/odd (net)                      4        0.002               0.000      0.223 r
-  s3_1/U7/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.235 f
-  s3_1/n1 (net)                       1        0.000               0.000      0.235 f
-  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.022      0.256 r
-  s3_1/x_out_bot[0] (net)             2        0.002               0.000      0.256 r
-  s3_1/x_out_bot[0] (switching_block_k3)                           0.000      0.256 r
-  s3_1_bot[0] (net)                            0.002               0.000      0.256 r
-  s2_1/x_in[0] (switching_block_k2_0)                              0.000      0.256 r
-  s2_1/x_in[0] (net)                           0.002               0.000      0.256 r
-  s2_1/U5/X (HDBLVT20_EO2_V2_1)                          0.024     0.031      0.287 r
-  s2_1/odd (net)                      4        0.002               0.000      0.287 r
-  s2_1/U3/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.299 f
-  s2_1/n2 (net)                       1        0.000               0.000      0.299 f
-  s2_1/U7/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.320 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.025     0.024      0.224 r
+  s3_1/odd (net)                      4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                             0.009     0.010      0.234 f
+  s3_1/n1 (net)                       1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)             2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                           0.000      0.255 r
+  s3_1_bot[0] (net)                            0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                              0.000      0.255 r
+  s2_1/x_in[0] (net)                           0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                          0.025     0.031      0.286 r
+  s2_1/odd (net)                      4        0.002               0.000      0.286 r
+  s2_1/U4/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.299 f
+  s2_1/n1 (net)                       1        0.000               0.000      0.299 f
+  s2_1/U6/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.320 r
   s2_1/x_out_bot[0] (net)             2        0.001               0.000      0.320 r
   s2_1/x_out_bot[0] (switching_block_k2_0)                         0.000      0.320 r
   s2_1_bot[0] (net)                            0.001               0.000      0.320 r
   s1_1/x_in[0] (switching_block_k1_0)                              0.000      0.320 r
   s1_1/x_in[0] (net)                           0.001               0.000      0.320 r
-  s1_1/U3/X (HDBLVT20_EO2_V2_1)                          0.023     0.030      0.350 r
-  s1_1/odd (net)                      4        0.002               0.000      0.350 r
-  s1_1/U1/X (HDBLVT20_INV_0P75)                          0.009     0.011      0.362 f
-  s1_1/n1 (net)                       1        0.000               0.000      0.362 f
-  s1_1/U4/X (HDBLVT20_OAI21_0P5)                         0.006     0.010      0.371 r
-  s1_1/x_out_bot[0] (net)             1        0.000               0.000      0.371 r
-  s1_1/x_out_bot[0] (switching_block_k1_0)                         0.000      0.371 r
-  therm_out[7] (net)                           0.000               0.000      0.371 r
-  therm_out[7] (out)                                     0.006     0.000      0.371 r
-  data arrival time                                                           0.371
+  s1_1/U3/X (HDBLVT20_EO2_V2_1)                          0.025     0.031      0.351 r
+  s1_1/odd (net)                      4        0.002               0.000      0.351 r
+  s1_1/U1/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.363 f
+  s1_1/n1 (net)                       1        0.000               0.000      0.363 f
+  s1_1/U4/X (HDBLVT20_OAI21_0P5)                         0.006     0.010      0.373 r
+  s1_1/x_out_bot[0] (net)             1        0.000               0.000      0.373 r
+  s1_1/x_out_bot[0] (switching_block_k1_0)                         0.000      0.373 r
+  therm_out[7] (net)                           0.000               0.000      0.373 r
+  therm_out[7] (out)                                     0.006     0.000      0.373 r
+  data arrival time                                                           0.373
 
   clock clk (rise edge)                                            1.000      1.000
   clock network delay (ideal)                                      0.000      1.000
@@ -136,69 +136,9 @@ Wire Load Model Mode: enclosed
   data required time                                                          0.800
   ------------------------------------------------------------------------------------
   data required time                                                          0.800
-  data arrival time                                                          -0.371
+  data arrival time                                                          -0.373
   ------------------------------------------------------------------------------------
-  slack (MET)                                                                 0.429
-
-
-  Startpoint: bin_in[1] (input port clocked by clk)
-  Endpoint: therm_out[4]
-            (output port clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-  switching_block_k2_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-  switching_block_k1_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                             Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------
-  clock clk (rise edge)                                            0.000      0.000
-  clock network delay (ideal)                                      0.000      0.000
-  input external delay                                             0.200      0.200 r
-  bin_in[1] (in)                                         0.000     0.000      0.200 r
-  bin_in[1] (net)                     2        0.001               0.000      0.200 r
-  s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
-  s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.024     0.023      0.223 r
-  s3_1/odd (net)                      4        0.002               0.000      0.223 r
-  s3_1/U7/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.235 f
-  s3_1/n1 (net)                       1        0.000               0.000      0.235 f
-  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.022      0.256 r
-  s3_1/x_out_bot[0] (net)             2        0.002               0.000      0.256 r
-  s3_1/x_out_bot[0] (switching_block_k3)                           0.000      0.256 r
-  s3_1_bot[0] (net)                            0.002               0.000      0.256 r
-  s2_1/x_in[0] (switching_block_k2_0)                              0.000      0.256 r
-  s2_1/x_in[0] (net)                           0.002               0.000      0.256 r
-  s2_1/U5/X (HDBLVT20_EO2_V2_1)                          0.024     0.031      0.287 r
-  s2_1/odd (net)                      4        0.002               0.000      0.287 r
-  s2_1/U6/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.313 r
-  s2_1/x_out_top[0] (net)             2        0.002               0.000      0.313 r
-  s2_1/x_out_top[0] (switching_block_k2_0)                         0.000      0.313 r
-  s2_1_top[0] (net)                            0.002               0.000      0.313 r
-  s1_2/x_in[0] (switching_block_k1_1)                              0.000      0.313 r
-  s1_2/x_in[0] (net)                           0.002               0.000      0.313 r
-  s1_2/U2/X (HDBLVT20_EO2_V2_1)                          0.023     0.027      0.340 r
-  s1_2/odd (net)                      4        0.002               0.000      0.340 r
-  s1_2/U5/X (HDBLVT20_AO21B_0P75)                        0.006     0.022      0.362 r
-  s1_2/x_out_top[0] (net)             1        0.000               0.000      0.362 r
-  s1_2/x_out_top[0] (switching_block_k1_1)                         0.000      0.362 r
-  therm_out[4] (net)                           0.000               0.000      0.362 r
-  therm_out[4] (out)                                     0.006     0.000      0.362 r
-  data arrival time                                                           0.362
-
-  clock clk (rise edge)                                            1.000      1.000
-  clock network delay (ideal)                                      0.000      1.000
-  output external delay                                           -0.200      0.800
-  data required time                                                          0.800
-  ------------------------------------------------------------------------------------
-  data required time                                                          0.800
-  data arrival time                                                          -0.362
-  ------------------------------------------------------------------------------------
-  slack (MET)                                                                 0.438
+  slack (MET)                                                                 0.427
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -223,32 +163,32 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                     2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
   s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.024     0.023      0.223 r
-  s3_1/odd (net)                      4        0.002               0.000      0.223 r
-  s3_1/U9/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.249 r
-  s3_1/x_out_top[0] (net)             2        0.002               0.000      0.249 r
-  s3_1/x_out_top[0] (switching_block_k3)                           0.000      0.249 r
-  s3_1_top[0] (net)                            0.002               0.000      0.249 r
-  s2_2/x_in[0] (switching_block_k2_1)                              0.000      0.249 r
-  s2_2/x_in[0] (net)                           0.002               0.000      0.249 r
-  s2_2/U4/X (HDBLVT20_EO2_V2_1)                          0.024     0.027      0.277 r
-  s2_2/odd (net)                      4        0.002               0.000      0.277 r
-  s2_2/U2/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.289 f
-  s2_2/n2 (net)                       1        0.000               0.000      0.289 f
-  s2_2/U7/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.310 r
-  s2_2/x_out_bot[0] (net)             2        0.001               0.000      0.310 r
-  s2_2/x_out_bot[0] (switching_block_k2_1)                         0.000      0.310 r
-  s2_2_bot[0] (net)                            0.001               0.000      0.310 r
-  s1_3/x_in[0] (switching_block_k1_2)                              0.000      0.310 r
-  s1_3/x_in[0] (net)                           0.001               0.000      0.310 r
-  s1_3/U3/X (HDBLVT20_EO2_V2_1)                          0.023     0.030      0.340 r
-  s1_3/odd (net)                      4        0.002               0.000      0.340 r
-  s1_3/U5/X (HDBLVT20_AO21B_0P75)                        0.006     0.022      0.362 r
-  s1_3/x_out_top[0] (net)             1        0.000               0.000      0.362 r
-  s1_3/x_out_top[0] (switching_block_k1_2)                         0.000      0.362 r
-  therm_out[2] (net)                           0.000               0.000      0.362 r
-  therm_out[2] (out)                                     0.006     0.000      0.362 r
-  data arrival time                                                           0.362
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.025     0.024      0.224 r
+  s3_1/odd (net)                      4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                           0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)             2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                           0.000      0.251 r
+  s3_1_top[0] (net)                            0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                              0.000      0.251 r
+  s2_2/x_in[0] (net)                           0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                          0.025     0.028      0.278 r
+  s2_2/odd (net)                      4        0.002               0.000      0.278 r
+  s2_2/U2/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.291 f
+  s2_2/n1 (net)                       1        0.000               0.000      0.291 f
+  s2_2/U6/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.312 r
+  s2_2/x_out_bot[0] (net)             2        0.001               0.000      0.312 r
+  s2_2/x_out_bot[0] (switching_block_k2_1)                         0.000      0.312 r
+  s2_2_bot[0] (net)                            0.001               0.000      0.312 r
+  s1_3/x_in[0] (switching_block_k1_2)                              0.000      0.312 r
+  s1_3/x_in[0] (net)                           0.001               0.000      0.312 r
+  s1_3/U3/X (HDBLVT20_EO2_V2_1)                          0.025     0.031      0.343 r
+  s1_3/odd (net)                      4        0.002               0.000      0.343 r
+  s1_3/U5/X (HDBLVT20_AO21B_0P75)                        0.006     0.022      0.365 r
+  s1_3/x_out_top[0] (net)             1        0.000               0.000      0.365 r
+  s1_3/x_out_top[0] (switching_block_k1_2)                         0.000      0.365 r
+  therm_out[2] (net)                           0.000               0.000      0.365 r
+  therm_out[2] (out)                                     0.006     0.000      0.365 r
+  data arrival time                                                           0.365
 
   clock clk (rise edge)                                            1.000      1.000
   clock network delay (ideal)                                      0.000      1.000
@@ -256,71 +196,9 @@ Wire Load Model Mode: enclosed
   data required time                                                          0.800
   ------------------------------------------------------------------------------------
   data required time                                                          0.800
-  data arrival time                                                          -0.362
+  data arrival time                                                          -0.365
   ------------------------------------------------------------------------------------
-  slack (MET)                                                                 0.438
-
-
-  Startpoint: bin_in[1] (input port clocked by clk)
-  Endpoint: therm_out[5]
-            (output port clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-  switching_block_k2_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-  switching_block_k1_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                             Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------
-  clock clk (rise edge)                                            0.000      0.000
-  clock network delay (ideal)                                      0.000      0.000
-  input external delay                                             0.200      0.200 r
-  bin_in[1] (in)                                         0.000     0.000      0.200 r
-  bin_in[1] (net)                     2        0.001               0.000      0.200 r
-  s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
-  s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.024     0.023      0.223 r
-  s3_1/odd (net)                      4        0.002               0.000      0.223 r
-  s3_1/U7/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.235 f
-  s3_1/n1 (net)                       1        0.000               0.000      0.235 f
-  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.022      0.256 r
-  s3_1/x_out_bot[0] (net)             2        0.002               0.000      0.256 r
-  s3_1/x_out_bot[0] (switching_block_k3)                           0.000      0.256 r
-  s3_1_bot[0] (net)                            0.002               0.000      0.256 r
-  s2_1/x_in[0] (switching_block_k2_0)                              0.000      0.256 r
-  s2_1/x_in[0] (net)                           0.002               0.000      0.256 r
-  s2_1/U5/X (HDBLVT20_EO2_V2_1)                          0.024     0.031      0.287 r
-  s2_1/odd (net)                      4        0.002               0.000      0.287 r
-  s2_1/U6/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.313 r
-  s2_1/x_out_top[0] (net)             2        0.002               0.000      0.313 r
-  s2_1/x_out_top[0] (switching_block_k2_0)                         0.000      0.313 r
-  s2_1_top[0] (net)                            0.002               0.000      0.313 r
-  s1_2/x_in[0] (switching_block_k1_1)                              0.000      0.313 r
-  s1_2/x_in[0] (net)                           0.002               0.000      0.313 r
-  s1_2/U2/X (HDBLVT20_EO2_V2_1)                          0.023     0.027      0.340 r
-  s1_2/odd (net)                      4        0.002               0.000      0.340 r
-  s1_2/U1/X (HDBLVT20_INV_0P75)                          0.009     0.011      0.352 f
-  s1_2/n1 (net)                       1        0.000               0.000      0.352 f
-  s1_2/U4/X (HDBLVT20_OAI21_0P5)                         0.006     0.010      0.361 r
-  s1_2/x_out_bot[0] (net)             1        0.000               0.000      0.361 r
-  s1_2/x_out_bot[0] (switching_block_k1_1)                         0.000      0.361 r
-  therm_out[5] (net)                           0.000               0.000      0.361 r
-  therm_out[5] (out)                                     0.006     0.000      0.361 r
-  data arrival time                                                           0.361
-
-  clock clk (rise edge)                                            1.000      1.000
-  clock network delay (ideal)                                      0.000      1.000
-  output external delay                                           -0.200      0.800
-  data required time                                                          0.800
-  ------------------------------------------------------------------------------------
-  data required time                                                          0.800
-  data arrival time                                                          -0.361
-  ------------------------------------------------------------------------------------
-  slack (MET)                                                                 0.439
+  slack (MET)                                                                 0.435
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -345,34 +223,34 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                     2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
   s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.024     0.023      0.223 r
-  s3_1/odd (net)                      4        0.002               0.000      0.223 r
-  s3_1/U9/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.249 r
-  s3_1/x_out_top[0] (net)             2        0.002               0.000      0.249 r
-  s3_1/x_out_top[0] (switching_block_k3)                           0.000      0.249 r
-  s3_1_top[0] (net)                            0.002               0.000      0.249 r
-  s2_2/x_in[0] (switching_block_k2_1)                              0.000      0.249 r
-  s2_2/x_in[0] (net)                           0.002               0.000      0.249 r
-  s2_2/U4/X (HDBLVT20_EO2_V2_1)                          0.024     0.027      0.277 r
-  s2_2/odd (net)                      4        0.002               0.000      0.277 r
-  s2_2/U2/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.289 f
-  s2_2/n2 (net)                       1        0.000               0.000      0.289 f
-  s2_2/U7/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.310 r
-  s2_2/x_out_bot[0] (net)             2        0.001               0.000      0.310 r
-  s2_2/x_out_bot[0] (switching_block_k2_1)                         0.000      0.310 r
-  s2_2_bot[0] (net)                            0.001               0.000      0.310 r
-  s1_3/x_in[0] (switching_block_k1_2)                              0.000      0.310 r
-  s1_3/x_in[0] (net)                           0.001               0.000      0.310 r
-  s1_3/U3/X (HDBLVT20_EO2_V2_1)                          0.023     0.030      0.340 r
-  s1_3/odd (net)                      4        0.002               0.000      0.340 r
-  s1_3/U1/X (HDBLVT20_INV_0P75)                          0.009     0.011      0.351 f
-  s1_3/n1 (net)                       1        0.000               0.000      0.351 f
-  s1_3/U4/X (HDBLVT20_OAI21_0P5)                         0.006     0.010      0.361 r
-  s1_3/x_out_bot[0] (net)             1        0.000               0.000      0.361 r
-  s1_3/x_out_bot[0] (switching_block_k1_2)                         0.000      0.361 r
-  therm_out[3] (net)                           0.000               0.000      0.361 r
-  therm_out[3] (out)                                     0.006     0.000      0.361 r
-  data arrival time                                                           0.361
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.025     0.024      0.224 r
+  s3_1/odd (net)                      4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                           0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)             2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                           0.000      0.251 r
+  s3_1_top[0] (net)                            0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                              0.000      0.251 r
+  s2_2/x_in[0] (net)                           0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                          0.025     0.028      0.278 r
+  s2_2/odd (net)                      4        0.002               0.000      0.278 r
+  s2_2/U2/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.291 f
+  s2_2/n1 (net)                       1        0.000               0.000      0.291 f
+  s2_2/U6/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.312 r
+  s2_2/x_out_bot[0] (net)             2        0.001               0.000      0.312 r
+  s2_2/x_out_bot[0] (switching_block_k2_1)                         0.000      0.312 r
+  s2_2_bot[0] (net)                            0.001               0.000      0.312 r
+  s1_3/x_in[0] (switching_block_k1_2)                              0.000      0.312 r
+  s1_3/x_in[0] (net)                           0.001               0.000      0.312 r
+  s1_3/U3/X (HDBLVT20_EO2_V2_1)                          0.025     0.031      0.343 r
+  s1_3/odd (net)                      4        0.002               0.000      0.343 r
+  s1_3/U1/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.355 f
+  s1_3/n1 (net)                       1        0.000               0.000      0.355 f
+  s1_3/U4/X (HDBLVT20_OAI21_0P5)                         0.006     0.010      0.365 r
+  s1_3/x_out_bot[0] (net)             1        0.000               0.000      0.365 r
+  s1_3/x_out_bot[0] (switching_block_k1_2)                         0.000      0.365 r
+  therm_out[3] (net)                           0.000               0.000      0.365 r
+  therm_out[3] (out)                                     0.006     0.000      0.365 r
+  data arrival time                                                           0.365
 
   clock clk (rise edge)                                            1.000      1.000
   clock network delay (ideal)                                      0.000      1.000
@@ -380,9 +258,131 @@ Wire Load Model Mode: enclosed
   data required time                                                          0.800
   ------------------------------------------------------------------------------------
   data required time                                                          0.800
-  data arrival time                                                          -0.361
+  data arrival time                                                          -0.365
   ------------------------------------------------------------------------------------
-  slack (MET)                                                                 0.439
+  slack (MET)                                                                 0.435
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: therm_out[4]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k2_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k1_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                             Fanout       Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                            0.000      0.000
+  clock network delay (ideal)                                      0.000      0.000
+  input external delay                                             0.200      0.200 r
+  bin_in[1] (in)                                         0.000     0.000      0.200 r
+  bin_in[1] (net)                     2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
+  s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.025     0.024      0.224 r
+  s3_1/odd (net)                      4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                             0.009     0.010      0.234 f
+  s3_1/n1 (net)                       1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)             2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                           0.000      0.255 r
+  s3_1_bot[0] (net)                            0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                              0.000      0.255 r
+  s2_1/x_in[0] (net)                           0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                          0.025     0.031      0.286 r
+  s2_1/odd (net)                      4        0.002               0.000      0.286 r
+  s2_1/U7/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.313 r
+  s2_1/x_out_top[0] (net)             2        0.002               0.000      0.313 r
+  s2_1/x_out_top[0] (switching_block_k2_0)                         0.000      0.313 r
+  s2_1_top[0] (net)                            0.002               0.000      0.313 r
+  s1_2/x_in[0] (switching_block_k1_1)                              0.000      0.313 r
+  s1_2/x_in[0] (net)                           0.002               0.000      0.313 r
+  s1_2/U3/X (HDBLVT20_EO2_V2_1)                          0.025     0.028      0.341 r
+  s1_2/odd (net)                      4        0.002               0.000      0.341 r
+  s1_2/U5/X (HDBLVT20_AO21B_0P75)                        0.006     0.022      0.363 r
+  s1_2/x_out_top[0] (net)             1        0.000               0.000      0.363 r
+  s1_2/x_out_top[0] (switching_block_k1_1)                         0.000      0.363 r
+  therm_out[4] (net)                           0.000               0.000      0.363 r
+  therm_out[4] (out)                                     0.006     0.000      0.363 r
+  data arrival time                                                           0.363
+
+  clock clk (rise edge)                                            1.000      1.000
+  clock network delay (ideal)                                      0.000      1.000
+  output external delay                                           -0.200      0.800
+  data required time                                                          0.800
+  ------------------------------------------------------------------------------------
+  data required time                                                          0.800
+  data arrival time                                                          -0.363
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 0.437
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: therm_out[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k2_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k1_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                             Fanout       Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock clk (rise edge)                                            0.000      0.000
+  clock network delay (ideal)                                      0.000      0.000
+  input external delay                                             0.200      0.200 r
+  bin_in[1] (in)                                         0.000     0.000      0.200 r
+  bin_in[1] (net)                     2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
+  s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.025     0.024      0.224 r
+  s3_1/odd (net)                      4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                             0.009     0.010      0.234 f
+  s3_1/n1 (net)                       1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                      0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)             2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                           0.000      0.255 r
+  s3_1_bot[0] (net)                            0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                              0.000      0.255 r
+  s2_1/x_in[0] (net)                           0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                          0.025     0.031      0.286 r
+  s2_1/odd (net)                      4        0.002               0.000      0.286 r
+  s2_1/U7/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.313 r
+  s2_1/x_out_top[0] (net)             2        0.002               0.000      0.313 r
+  s2_1/x_out_top[0] (switching_block_k2_0)                         0.000      0.313 r
+  s2_1_top[0] (net)                            0.002               0.000      0.313 r
+  s1_2/x_in[0] (switching_block_k1_1)                              0.000      0.313 r
+  s1_2/x_in[0] (net)                           0.002               0.000      0.313 r
+  s1_2/U3/X (HDBLVT20_EO2_V2_1)                          0.025     0.028      0.341 r
+  s1_2/odd (net)                      4        0.002               0.000      0.341 r
+  s1_2/U2/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.353 f
+  s1_2/n1 (net)                       1        0.000               0.000      0.353 f
+  s1_2/U4/X (HDBLVT20_OAI21_0P5)                         0.006     0.010      0.363 r
+  s1_2/x_out_bot[0] (net)             1        0.000               0.000      0.363 r
+  s1_2/x_out_bot[0] (switching_block_k1_1)                         0.000      0.363 r
+  therm_out[5] (net)                           0.000               0.000      0.363 r
+  therm_out[5] (out)                                     0.006     0.000      0.363 r
+  data arrival time                                                           0.363
+
+  clock clk (rise edge)                                            1.000      1.000
+  clock network delay (ideal)                                      0.000      1.000
+  output external delay                                           -0.200      0.800
+  data required time                                                          0.800
+  ------------------------------------------------------------------------------------
+  data required time                                                          0.800
+  data arrival time                                                          -0.363
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 0.437
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -407,30 +407,30 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                     2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
   s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.024     0.023      0.223 r
-  s3_1/odd (net)                      4        0.002               0.000      0.223 r
-  s3_1/U9/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.249 r
-  s3_1/x_out_top[0] (net)             2        0.002               0.000      0.249 r
-  s3_1/x_out_top[0] (switching_block_k3)                           0.000      0.249 r
-  s3_1_top[0] (net)                            0.002               0.000      0.249 r
-  s2_2/x_in[0] (switching_block_k2_1)                              0.000      0.249 r
-  s2_2/x_in[0] (net)                           0.002               0.000      0.249 r
-  s2_2/U4/X (HDBLVT20_EO2_V2_1)                          0.024     0.027      0.277 r
-  s2_2/odd (net)                      4        0.002               0.000      0.277 r
-  s2_2/U6/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.303 r
-  s2_2/x_out_top[0] (net)             2        0.002               0.000      0.303 r
-  s2_2/x_out_top[0] (switching_block_k2_1)                         0.000      0.303 r
-  s2_2_top[0] (net)                            0.002               0.000      0.303 r
-  s1_4/x_in[0] (switching_block_k1_3)                              0.000      0.303 r
-  s1_4/x_in[0] (net)                           0.002               0.000      0.303 r
-  s1_4/U3/X (HDBLVT20_EO2_V2_1)                          0.023     0.027      0.330 r
-  s1_4/odd (net)                      4        0.002               0.000      0.330 r
-  s1_4/U5/X (HDBLVT20_AO21B_0P75)                        0.006     0.022      0.352 r
-  s1_4/x_out_top[0] (net)             1        0.000               0.000      0.352 r
-  s1_4/x_out_top[0] (switching_block_k1_3)                         0.000      0.352 r
-  therm_out[0] (net)                           0.000               0.000      0.352 r
-  therm_out[0] (out)                                     0.006     0.000      0.352 r
-  data arrival time                                                           0.352
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.025     0.024      0.224 r
+  s3_1/odd (net)                      4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                           0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)             2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                           0.000      0.251 r
+  s3_1_top[0] (net)                            0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                              0.000      0.251 r
+  s2_2/x_in[0] (net)                           0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                          0.025     0.028      0.278 r
+  s2_2/odd (net)                      4        0.002               0.000      0.278 r
+  s2_2/U7/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.305 r
+  s2_2/x_out_top[0] (net)             2        0.002               0.000      0.305 r
+  s2_2/x_out_top[0] (switching_block_k2_1)                         0.000      0.305 r
+  s2_2_top[0] (net)                            0.002               0.000      0.305 r
+  s1_4/x_in[0] (switching_block_k1_3)                              0.000      0.305 r
+  s1_4/x_in[0] (net)                           0.002               0.000      0.305 r
+  s1_4/U3/X (HDBLVT20_EO2_V2_1)                          0.025     0.028      0.333 r
+  s1_4/odd (net)                      4        0.002               0.000      0.333 r
+  s1_4/U5/X (HDBLVT20_AO21B_0P75)                        0.006     0.022      0.355 r
+  s1_4/x_out_top[0] (net)             1        0.000               0.000      0.355 r
+  s1_4/x_out_top[0] (switching_block_k1_3)                         0.000      0.355 r
+  therm_out[0] (net)                           0.000               0.000      0.355 r
+  therm_out[0] (out)                                     0.006     0.000      0.355 r
+  data arrival time                                                           0.355
 
   clock clk (rise edge)                                            1.000      1.000
   clock network delay (ideal)                                      0.000      1.000
@@ -438,9 +438,9 @@ Wire Load Model Mode: enclosed
   data required time                                                          0.800
   ------------------------------------------------------------------------------------
   data required time                                                          0.800
-  data arrival time                                                          -0.352
+  data arrival time                                                          -0.355
   ------------------------------------------------------------------------------------
-  slack (MET)                                                                 0.448
+  slack (MET)                                                                 0.445
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -465,32 +465,32 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                     2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                0.000      0.200 r
   s3_1/x_in[1] (net)                           0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.024     0.023      0.223 r
-  s3_1/odd (net)                      4        0.002               0.000      0.223 r
-  s3_1/U9/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.249 r
-  s3_1/x_out_top[0] (net)             2        0.002               0.000      0.249 r
-  s3_1/x_out_top[0] (switching_block_k3)                           0.000      0.249 r
-  s3_1_top[0] (net)                            0.002               0.000      0.249 r
-  s2_2/x_in[0] (switching_block_k2_1)                              0.000      0.249 r
-  s2_2/x_in[0] (net)                           0.002               0.000      0.249 r
-  s2_2/U4/X (HDBLVT20_EO2_V2_1)                          0.024     0.027      0.277 r
-  s2_2/odd (net)                      4        0.002               0.000      0.277 r
-  s2_2/U6/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.303 r
-  s2_2/x_out_top[0] (net)             2        0.002               0.000      0.303 r
-  s2_2/x_out_top[0] (switching_block_k2_1)                         0.000      0.303 r
-  s2_2_top[0] (net)                            0.002               0.000      0.303 r
-  s1_4/x_in[0] (switching_block_k1_3)                              0.000      0.303 r
-  s1_4/x_in[0] (net)                           0.002               0.000      0.303 r
-  s1_4/U3/X (HDBLVT20_EO2_V2_1)                          0.023     0.027      0.330 r
-  s1_4/odd (net)                      4        0.002               0.000      0.330 r
-  s1_4/U2/X (HDBLVT20_INV_0P75)                          0.009     0.011      0.341 f
-  s1_4/n1 (net)                       1        0.000               0.000      0.341 f
-  s1_4/U4/X (HDBLVT20_OAI21_0P5)                         0.006     0.010      0.351 r
-  s1_4/x_out_bot[0] (net)             1        0.000               0.000      0.351 r
-  s1_4/x_out_bot[0] (switching_block_k1_3)                         0.000      0.351 r
-  therm_out[1] (net)                           0.000               0.000      0.351 r
-  therm_out[1] (out)                                     0.006     0.000      0.351 r
-  data arrival time                                                           0.351
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                          0.025     0.024      0.224 r
+  s3_1/odd (net)                      4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                           0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)             2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                           0.000      0.251 r
+  s3_1_top[0] (net)                            0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                              0.000      0.251 r
+  s2_2/x_in[0] (net)                           0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                          0.025     0.028      0.278 r
+  s2_2/odd (net)                      4        0.002               0.000      0.278 r
+  s2_2/U7/X (HDBLVT20_AO21B_1)                           0.014     0.026      0.305 r
+  s2_2/x_out_top[0] (net)             2        0.002               0.000      0.305 r
+  s2_2/x_out_top[0] (switching_block_k2_1)                         0.000      0.305 r
+  s2_2_top[0] (net)                            0.002               0.000      0.305 r
+  s1_4/x_in[0] (switching_block_k1_3)                              0.000      0.305 r
+  s1_4/x_in[0] (net)                           0.002               0.000      0.305 r
+  s1_4/U3/X (HDBLVT20_EO2_V2_1)                          0.025     0.028      0.333 r
+  s1_4/odd (net)                      4        0.002               0.000      0.333 r
+  s1_4/U2/X (HDBLVT20_INV_0P75)                          0.010     0.012      0.345 f
+  s1_4/n1 (net)                       1        0.000               0.000      0.345 f
+  s1_4/U4/X (HDBLVT20_OAI21_0P5)                         0.006     0.010      0.354 r
+  s1_4/x_out_bot[0] (net)             1        0.000               0.000      0.354 r
+  s1_4/x_out_bot[0] (switching_block_k1_3)                         0.000      0.354 r
+  therm_out[1] (net)                           0.000               0.000      0.354 r
+  therm_out[1] (out)                                     0.006     0.000      0.354 r
+  data arrival time                                                           0.354
 
   clock clk (rise edge)                                            1.000      1.000
   clock network delay (ideal)                                      0.000      1.000
@@ -498,9 +498,9 @@ Wire Load Model Mode: enclosed
   data required time                                                          0.800
   ------------------------------------------------------------------------------------
   data required time                                                          0.800
-  data arrival time                                                          -0.351
+  data arrival time                                                          -0.354
   ------------------------------------------------------------------------------------
-  slack (MET)                                                                 0.449
+  slack (MET)                                                                 0.446
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -526,52 +526,50 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                                         2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                                    0.000      0.200 r
   s3_1/x_in[1] (net)                                               0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.024     0.023      0.223 r
-  s3_1/odd (net)                                          4        0.002               0.000      0.223 r
-  s3_1/U7/X (HDBLVT20_INV_0P75)                                              0.010     0.012      0.235 f
-  s3_1/n1 (net)                                           1        0.000               0.000      0.235 f
-  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.022      0.256 r
-  s3_1/x_out_bot[0] (net)                                 2        0.002               0.000      0.256 r
-  s3_1/x_out_bot[0] (switching_block_k3)                                               0.000      0.256 r
-  s3_1_bot[0] (net)                                                0.002               0.000      0.256 r
-  s2_1/x_in[0] (switching_block_k2_0)                                                  0.000      0.256 r
-  s2_1/x_in[0] (net)                                               0.002               0.000      0.256 r
-  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                              0.024     0.031      0.287 r
-  s2_1/odd (net)                                          4        0.002               0.000      0.287 r
-  s2_1/U3/X (HDBLVT20_INV_0P75)                                              0.010     0.012      0.299 f
-  s2_1/n2 (net)                                           1        0.000               0.000      0.299 f
-  s2_1/U7/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.021      0.320 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                          4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                                                 0.009     0.010      0.234 f
+  s3_1/n1 (net)                                           1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)                                 2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                                               0.000      0.255 r
+  s3_1_bot[0] (net)                                                0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                                                  0.000      0.255 r
+  s2_1/x_in[0] (net)                                               0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                              0.025     0.031      0.286 r
+  s2_1/odd (net)                                          4        0.002               0.000      0.286 r
+  s2_1/U4/X (HDBLVT20_INV_0P75)                                              0.010     0.012      0.299 f
+  s2_1/n1 (net)                                           1        0.000               0.000      0.299 f
+  s2_1/U6/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.021      0.320 r
   s2_1/x_out_bot[0] (net)                                 2        0.001               0.000      0.320 r
   s2_1/x_out_bot[0] (switching_block_k2_0)                                             0.000      0.320 r
   s2_1_bot[0] (net)                                                0.001               0.000      0.320 r
   s1_1/x_in[0] (switching_block_k1_0)                                                  0.000      0.320 r
   s1_1/x_in[0] (net)                                               0.001               0.000      0.320 r
-  s1_1/U3/X (HDBLVT20_EO2_V2_1)                                              0.023     0.030      0.350 r
-  s1_1/odd (net)                                          4        0.002               0.000      0.350 r
-  s1_1/sequencing_logic_inst/odd (sequencing_logic_0)                                  0.000      0.350 r
-  s1_1/sequencing_logic_inst/odd (net)                             0.002               0.000      0.350 r
-  s1_1/sequencing_logic_inst/U4/X (HDBLVT20_INV_0P75)                        0.009     0.011      0.361 f
-  s1_1/sequencing_logic_inst/n2 (net)                     1        0.000               0.000      0.361 f
-  s1_1/sequencing_logic_inst/U5/X (HDBLVT20_AOI221_0P5)                      0.018     0.022      0.383 r
-  s1_1/sequencing_logic_inst/n4 (net)                     1        0.000               0.000      0.383 r
-  s1_1/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.018     0.000      0.383 r
-  data arrival time                                                                               0.383
+  s1_1/U3/X (HDBLVT20_EO2_V2_1)                                              0.025     0.031      0.351 r
+  s1_1/odd (net)                                          4        0.002               0.000      0.351 r
+  s1_1/sequencing_logic_inst/odd (sequencing_logic_0)                                  0.000      0.351 r
+  s1_1/sequencing_logic_inst/odd (net)                             0.002               0.000      0.351 r
+  s1_1/sequencing_logic_inst/U6/X (HDBLVT20_AN3B_1)                          0.010     0.024      0.375 r
+  s1_1/sequencing_logic_inst/N5 (net)                     1        0.000               0.000      0.375 r
+  s1_1/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.010     0.000      0.375 r
+  data arrival time                                                                               0.375
 
   clock clk (rise edge)                                                                1.000      1.000
   clock network delay (ideal)                                                          0.000      1.000
   s1_1/sequencing_logic_inst/seq_q_reg/CK (HDBLVT20_FDPQB_V2_1)                        0.000      1.000 r
-  library setup time                                                                  -0.020      0.980
-  data required time                                                                              0.980
+  library setup time                                                                  -0.018      0.982
+  data required time                                                                              0.982
   --------------------------------------------------------------------------------------------------------
-  data required time                                                                              0.980
-  data arrival time                                                                              -0.383
+  data required time                                                                              0.982
+  data arrival time                                                                              -0.375
   --------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                     0.597
+  slack (MET)                                                                                     0.606
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
-  Endpoint: s1_2/sequencing_logic_inst/seq_q_reg
-            (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: s1_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch
+            (gating element for clock clk)
   Path Group: clk
   Path Type: max
 
@@ -580,57 +578,59 @@ Wire Load Model Mode: enclosed
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
   switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
   switching_block_k2_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-  switching_block_k1_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-  sequencing_logic_1 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k1_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  sequencing_logic_0 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                                 Fanout       Cap     Trans      Incr       Path
-  --------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                                0.000      0.000
-  clock network delay (ideal)                                                          0.000      0.000
-  input external delay                                                                 0.200      0.200 r
-  bin_in[1] (in)                                                             0.000     0.000      0.200 r
-  bin_in[1] (net)                                         2        0.001               0.000      0.200 r
-  s3_1/x_in[1] (switching_block_k3)                                                    0.000      0.200 r
-  s3_1/x_in[1] (net)                                               0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.024     0.023      0.223 r
-  s3_1/odd (net)                                          4        0.002               0.000      0.223 r
-  s3_1/U7/X (HDBLVT20_INV_0P75)                                              0.010     0.012      0.235 f
-  s3_1/n1 (net)                                           1        0.000               0.000      0.235 f
-  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.022      0.256 r
-  s3_1/x_out_bot[0] (net)                                 2        0.002               0.000      0.256 r
-  s3_1/x_out_bot[0] (switching_block_k3)                                               0.000      0.256 r
-  s3_1_bot[0] (net)                                                0.002               0.000      0.256 r
-  s2_1/x_in[0] (switching_block_k2_0)                                                  0.000      0.256 r
-  s2_1/x_in[0] (net)                                               0.002               0.000      0.256 r
-  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                              0.024     0.031      0.287 r
-  s2_1/odd (net)                                          4        0.002               0.000      0.287 r
-  s2_1/U6/X (HDBLVT20_AO21B_1)                                               0.014     0.026      0.313 r
-  s2_1/x_out_top[0] (net)                                 2        0.002               0.000      0.313 r
-  s2_1/x_out_top[0] (switching_block_k2_0)                                             0.000      0.313 r
-  s2_1_top[0] (net)                                                0.002               0.000      0.313 r
-  s1_2/x_in[0] (switching_block_k1_1)                                                  0.000      0.313 r
-  s1_2/x_in[0] (net)                                               0.002               0.000      0.313 r
-  s1_2/U2/X (HDBLVT20_EO2_V2_1)                                              0.023     0.027      0.340 r
-  s1_2/odd (net)                                          4        0.002               0.000      0.340 r
-  s1_2/sequencing_logic_inst/odd (sequencing_logic_1)                                  0.000      0.340 r
-  s1_2/sequencing_logic_inst/odd (net)                             0.002               0.000      0.340 r
-  s1_2/sequencing_logic_inst/U4/X (HDBLVT20_INV_0P75)                        0.009     0.011      0.351 f
-  s1_2/sequencing_logic_inst/n2 (net)                     1        0.000               0.000      0.351 f
-  s1_2/sequencing_logic_inst/U5/X (HDBLVT20_AOI221_0P5)                      0.017     0.022      0.373 r
-  s1_2/sequencing_logic_inst/n4 (net)                     1        0.000               0.000      0.373 r
-  s1_2/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.017     0.000      0.373 r
-  data arrival time                                                                               0.373
+  Point                                                                                 Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                0.000      0.000
+  clock network delay (ideal)                                                                                          0.000      0.000
+  input external delay                                                                                                 0.200      0.200 r
+  bin_in[1] (in)                                                                                             0.000     0.000      0.200 r
+  bin_in[1] (net)                                                                         2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                                                                    0.000      0.200 r
+  s3_1/x_in[1] (net)                                                                               0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                                                          4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                                                                                 0.009     0.010      0.234 f
+  s3_1/n1 (net)                                                                           1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                                                          0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)                                                                 2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                                                                               0.000      0.255 r
+  s3_1_bot[0] (net)                                                                                0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                                                                                  0.000      0.255 r
+  s2_1/x_in[0] (net)                                                                               0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.031      0.286 r
+  s2_1/odd (net)                                                                          4        0.002               0.000      0.286 r
+  s2_1/U4/X (HDBLVT20_INV_0P75)                                                                              0.010     0.012      0.299 f
+  s2_1/n1 (net)                                                                           1        0.000               0.000      0.299 f
+  s2_1/U6/X (HDBLVT20_OAI21_MM_0P5)                                                                          0.024     0.021      0.320 r
+  s2_1/x_out_bot[0] (net)                                                                 2        0.001               0.000      0.320 r
+  s2_1/x_out_bot[0] (switching_block_k2_0)                                                                             0.000      0.320 r
+  s2_1_bot[0] (net)                                                                                0.001               0.000      0.320 r
+  s1_1/x_in[0] (switching_block_k1_0)                                                                                  0.000      0.320 r
+  s1_1/x_in[0] (net)                                                                               0.001               0.000      0.320 r
+  s1_1/U3/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.031      0.351 r
+  s1_1/odd (net)                                                                          4        0.002               0.000      0.351 r
+  s1_1/sequencing_logic_inst/odd (sequencing_logic_0)                                                                  0.000      0.351 r
+  s1_1/sequencing_logic_inst/odd (net)                                                             0.002               0.000      0.351 r
+  s1_1/sequencing_logic_inst/U4/X (HDBLVT20_OR2_0P75)                                                        0.006     0.021      0.372 r
+  s1_1/sequencing_logic_inst/n3 (net)                                                     1        0.000               0.000      0.372 r
+  s1_1/sequencing_logic_inst/clk_gate_seq_q_reg/EN (SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_0)                         0.000      0.372 r
+  s1_1/sequencing_logic_inst/clk_gate_seq_q_reg/EN (net)                                           0.000               0.000      0.372 r
+  s1_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch/EN (HDBLVT20_CKGTPLT_V5_0P5)                           0.006     0.000      0.372 r
+  data arrival time                                                                                                               0.372
 
-  clock clk (rise edge)                                                                1.000      1.000
-  clock network delay (ideal)                                                          0.000      1.000
-  s1_2/sequencing_logic_inst/seq_q_reg/CK (HDBLVT20_FDPQB_V2_1)                        0.000      1.000 r
-  library setup time                                                                  -0.020      0.980
-  data required time                                                                              0.980
-  --------------------------------------------------------------------------------------------------------
-  data required time                                                                              0.980
-  data arrival time                                                                              -0.373
-  --------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                     0.607
+  clock clk (rise edge)                                                                                                1.000      1.000
+  clock network delay (ideal)                                                                                          0.000      1.000
+  s1_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch/CK (HDBLVT20_CKGTPLT_V5_0P5)                                     0.000      1.000 r
+  clock gating setup time                                                                                             -0.020      0.980
+  data required time                                                                                                              0.980
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                              0.980
+  data arrival time                                                                                                              -0.372
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                     0.608
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -656,45 +656,233 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                                         2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                                    0.000      0.200 r
   s3_1/x_in[1] (net)                                               0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.024     0.023      0.223 r
-  s3_1/odd (net)                                          4        0.002               0.000      0.223 r
-  s3_1/U9/X (HDBLVT20_AO21B_1)                                               0.014     0.026      0.249 r
-  s3_1/x_out_top[0] (net)                                 2        0.002               0.000      0.249 r
-  s3_1/x_out_top[0] (switching_block_k3)                                               0.000      0.249 r
-  s3_1_top[0] (net)                                                0.002               0.000      0.249 r
-  s2_2/x_in[0] (switching_block_k2_1)                                                  0.000      0.249 r
-  s2_2/x_in[0] (net)                                               0.002               0.000      0.249 r
-  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                              0.024     0.027      0.277 r
-  s2_2/odd (net)                                          4        0.002               0.000      0.277 r
-  s2_2/U2/X (HDBLVT20_INV_0P75)                                              0.010     0.012      0.289 f
-  s2_2/n2 (net)                                           1        0.000               0.000      0.289 f
-  s2_2/U7/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.021      0.310 r
-  s2_2/x_out_bot[0] (net)                                 2        0.001               0.000      0.310 r
-  s2_2/x_out_bot[0] (switching_block_k2_1)                                             0.000      0.310 r
-  s2_2_bot[0] (net)                                                0.001               0.000      0.310 r
-  s1_3/x_in[0] (switching_block_k1_2)                                                  0.000      0.310 r
-  s1_3/x_in[0] (net)                                               0.001               0.000      0.310 r
-  s1_3/U3/X (HDBLVT20_EO2_V2_1)                                              0.023     0.030      0.340 r
-  s1_3/odd (net)                                          4        0.002               0.000      0.340 r
-  s1_3/sequencing_logic_inst/odd (sequencing_logic_2)                                  0.000      0.340 r
-  s1_3/sequencing_logic_inst/odd (net)                             0.002               0.000      0.340 r
-  s1_3/sequencing_logic_inst/U4/X (HDBLVT20_INV_0P75)                        0.009     0.011      0.351 f
-  s1_3/sequencing_logic_inst/n2 (net)                     1        0.000               0.000      0.351 f
-  s1_3/sequencing_logic_inst/U5/X (HDBLVT20_AOI221_0P5)                      0.018     0.022      0.373 r
-  s1_3/sequencing_logic_inst/n4 (net)                     1        0.000               0.000      0.373 r
-  s1_3/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.018     0.000      0.373 r
-  data arrival time                                                                               0.373
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                          4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                                               0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)                                 2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                                               0.000      0.251 r
+  s3_1_top[0] (net)                                                0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                                                  0.000      0.251 r
+  s2_2/x_in[0] (net)                                               0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                              0.025     0.028      0.278 r
+  s2_2/odd (net)                                          4        0.002               0.000      0.278 r
+  s2_2/U2/X (HDBLVT20_INV_0P75)                                              0.010     0.012      0.291 f
+  s2_2/n1 (net)                                           1        0.000               0.000      0.291 f
+  s2_2/U6/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.021      0.312 r
+  s2_2/x_out_bot[0] (net)                                 2        0.001               0.000      0.312 r
+  s2_2/x_out_bot[0] (switching_block_k2_1)                                             0.000      0.312 r
+  s2_2_bot[0] (net)                                                0.001               0.000      0.312 r
+  s1_3/x_in[0] (switching_block_k1_2)                                                  0.000      0.312 r
+  s1_3/x_in[0] (net)                                               0.001               0.000      0.312 r
+  s1_3/U3/X (HDBLVT20_EO2_V2_1)                                              0.025     0.031      0.343 r
+  s1_3/odd (net)                                          4        0.002               0.000      0.343 r
+  s1_3/sequencing_logic_inst/odd (sequencing_logic_2)                                  0.000      0.343 r
+  s1_3/sequencing_logic_inst/odd (net)                             0.002               0.000      0.343 r
+  s1_3/sequencing_logic_inst/U6/X (HDBLVT20_AN3B_1)                          0.010     0.024      0.367 r
+  s1_3/sequencing_logic_inst/N5 (net)                     1        0.000               0.000      0.367 r
+  s1_3/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.010     0.000      0.367 r
+  data arrival time                                                                               0.367
 
   clock clk (rise edge)                                                                1.000      1.000
   clock network delay (ideal)                                                          0.000      1.000
   s1_3/sequencing_logic_inst/seq_q_reg/CK (HDBLVT20_FDPQB_V2_1)                        0.000      1.000 r
-  library setup time                                                                  -0.020      0.980
-  data required time                                                                              0.980
+  library setup time                                                                  -0.018      0.982
+  data required time                                                                              0.982
   --------------------------------------------------------------------------------------------------------
-  data required time                                                                              0.980
-  data arrival time                                                                              -0.373
+  data required time                                                                              0.982
+  data arrival time                                                                              -0.367
   --------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                     0.607
+  slack (MET)                                                                                     0.614
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: s1_3/sequencing_logic_inst/clk_gate_seq_q_reg/latch
+            (gating element for clock clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k2_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k1_2 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  sequencing_logic_2 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                                                 Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                0.000      0.000
+  clock network delay (ideal)                                                                                          0.000      0.000
+  input external delay                                                                                                 0.200      0.200 r
+  bin_in[1] (in)                                                                                             0.000     0.000      0.200 r
+  bin_in[1] (net)                                                                         2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                                                                    0.000      0.200 r
+  s3_1/x_in[1] (net)                                                                               0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                                                          4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                                                                               0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)                                                                 2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                                                                               0.000      0.251 r
+  s3_1_top[0] (net)                                                                                0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                                                                                  0.000      0.251 r
+  s2_2/x_in[0] (net)                                                                               0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.028      0.278 r
+  s2_2/odd (net)                                                                          4        0.002               0.000      0.278 r
+  s2_2/U2/X (HDBLVT20_INV_0P75)                                                                              0.010     0.012      0.291 f
+  s2_2/n1 (net)                                                                           1        0.000               0.000      0.291 f
+  s2_2/U6/X (HDBLVT20_OAI21_MM_0P5)                                                                          0.024     0.021      0.312 r
+  s2_2/x_out_bot[0] (net)                                                                 2        0.001               0.000      0.312 r
+  s2_2/x_out_bot[0] (switching_block_k2_1)                                                                             0.000      0.312 r
+  s2_2_bot[0] (net)                                                                                0.001               0.000      0.312 r
+  s1_3/x_in[0] (switching_block_k1_2)                                                                                  0.000      0.312 r
+  s1_3/x_in[0] (net)                                                                               0.001               0.000      0.312 r
+  s1_3/U3/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.031      0.343 r
+  s1_3/odd (net)                                                                          4        0.002               0.000      0.343 r
+  s1_3/sequencing_logic_inst/odd (sequencing_logic_2)                                                                  0.000      0.343 r
+  s1_3/sequencing_logic_inst/odd (net)                                                             0.002               0.000      0.343 r
+  s1_3/sequencing_logic_inst/U4/X (HDBLVT20_OR2_0P75)                                                        0.006     0.021      0.364 r
+  s1_3/sequencing_logic_inst/n3 (net)                                                     1        0.000               0.000      0.364 r
+  s1_3/sequencing_logic_inst/clk_gate_seq_q_reg/EN (SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_2)                         0.000      0.364 r
+  s1_3/sequencing_logic_inst/clk_gate_seq_q_reg/EN (net)                                           0.000               0.000      0.364 r
+  s1_3/sequencing_logic_inst/clk_gate_seq_q_reg/latch/EN (HDBLVT20_CKGTPLT_V5_0P5)                           0.006     0.000      0.364 r
+  data arrival time                                                                                                               0.364
+
+  clock clk (rise edge)                                                                                                1.000      1.000
+  clock network delay (ideal)                                                                                          0.000      1.000
+  s1_3/sequencing_logic_inst/clk_gate_seq_q_reg/latch/CK (HDBLVT20_CKGTPLT_V5_0P5)                                     0.000      1.000 r
+  clock gating setup time                                                                                             -0.020      0.980
+  data required time                                                                                                              0.980
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                              0.980
+  data arrival time                                                                                                              -0.364
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                     0.616
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: s1_2/sequencing_logic_inst/seq_q_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k2_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k1_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  sequencing_logic_1 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  input external delay                                                                 0.200      0.200 r
+  bin_in[1] (in)                                                             0.000     0.000      0.200 r
+  bin_in[1] (net)                                         2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                                    0.000      0.200 r
+  s3_1/x_in[1] (net)                                               0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                          4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                                                 0.009     0.010      0.234 f
+  s3_1/n1 (net)                                           1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)                                 2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                                               0.000      0.255 r
+  s3_1_bot[0] (net)                                                0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                                                  0.000      0.255 r
+  s2_1/x_in[0] (net)                                               0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                              0.025     0.031      0.286 r
+  s2_1/odd (net)                                          4        0.002               0.000      0.286 r
+  s2_1/U7/X (HDBLVT20_AO21B_1)                                               0.014     0.026      0.313 r
+  s2_1/x_out_top[0] (net)                                 2        0.002               0.000      0.313 r
+  s2_1/x_out_top[0] (switching_block_k2_0)                                             0.000      0.313 r
+  s2_1_top[0] (net)                                                0.002               0.000      0.313 r
+  s1_2/x_in[0] (switching_block_k1_1)                                                  0.000      0.313 r
+  s1_2/x_in[0] (net)                                               0.002               0.000      0.313 r
+  s1_2/U3/X (HDBLVT20_EO2_V2_1)                                              0.025     0.028      0.341 r
+  s1_2/odd (net)                                          4        0.002               0.000      0.341 r
+  s1_2/sequencing_logic_inst/odd (sequencing_logic_1)                                  0.000      0.341 r
+  s1_2/sequencing_logic_inst/odd (net)                             0.002               0.000      0.341 r
+  s1_2/sequencing_logic_inst/U6/X (HDBLVT20_AN3B_1)                          0.010     0.024      0.365 r
+  s1_2/sequencing_logic_inst/N5 (net)                     1        0.000               0.000      0.365 r
+  s1_2/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.010     0.000      0.365 r
+  data arrival time                                                                               0.365
+
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  s1_2/sequencing_logic_inst/seq_q_reg/CK (HDBLVT20_FDPQB_V2_1)                        0.000      1.000 r
+  library setup time                                                                  -0.018      0.982
+  data required time                                                                              0.982
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.982
+  data arrival time                                                                              -0.365
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.616
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: s1_2/sequencing_logic_inst/clk_gate_seq_q_reg/latch
+            (gating element for clock clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k2_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k1_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  sequencing_logic_1 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                                                 Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                0.000      0.000
+  clock network delay (ideal)                                                                                          0.000      0.000
+  input external delay                                                                                                 0.200      0.200 r
+  bin_in[1] (in)                                                                                             0.000     0.000      0.200 r
+  bin_in[1] (net)                                                                         2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                                                                    0.000      0.200 r
+  s3_1/x_in[1] (net)                                                                               0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                                                          4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                                                                                 0.009     0.010      0.234 f
+  s3_1/n1 (net)                                                                           1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                                                          0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)                                                                 2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                                                                               0.000      0.255 r
+  s3_1_bot[0] (net)                                                                                0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                                                                                  0.000      0.255 r
+  s2_1/x_in[0] (net)                                                                               0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.031      0.286 r
+  s2_1/odd (net)                                                                          4        0.002               0.000      0.286 r
+  s2_1/U7/X (HDBLVT20_AO21B_1)                                                                               0.014     0.026      0.313 r
+  s2_1/x_out_top[0] (net)                                                                 2        0.002               0.000      0.313 r
+  s2_1/x_out_top[0] (switching_block_k2_0)                                                                             0.000      0.313 r
+  s2_1_top[0] (net)                                                                                0.002               0.000      0.313 r
+  s1_2/x_in[0] (switching_block_k1_1)                                                                                  0.000      0.313 r
+  s1_2/x_in[0] (net)                                                                               0.002               0.000      0.313 r
+  s1_2/U3/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.028      0.341 r
+  s1_2/odd (net)                                                                          4        0.002               0.000      0.341 r
+  s1_2/sequencing_logic_inst/odd (sequencing_logic_1)                                                                  0.000      0.341 r
+  s1_2/sequencing_logic_inst/odd (net)                                                             0.002               0.000      0.341 r
+  s1_2/sequencing_logic_inst/U4/X (HDBLVT20_OR2_0P75)                                                        0.006     0.021      0.362 r
+  s1_2/sequencing_logic_inst/n3 (net)                                                     1        0.000               0.000      0.362 r
+  s1_2/sequencing_logic_inst/clk_gate_seq_q_reg/EN (SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_1)                         0.000      0.362 r
+  s1_2/sequencing_logic_inst/clk_gate_seq_q_reg/EN (net)                                           0.000               0.000      0.362 r
+  s1_2/sequencing_logic_inst/clk_gate_seq_q_reg/latch/EN (HDBLVT20_CKGTPLT_V5_0P5)                           0.006     0.000      0.362 r
+  data arrival time                                                                                                               0.362
+
+  clock clk (rise edge)                                                                                                1.000      1.000
+  clock network delay (ideal)                                                                                          0.000      1.000
+  s1_2/sequencing_logic_inst/clk_gate_seq_q_reg/latch/CK (HDBLVT20_CKGTPLT_V5_0P5)                                     0.000      1.000 r
+  clock gating setup time                                                                                             -0.020      0.980
+  data required time                                                                                                              0.980
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                              0.980
+  data arrival time                                                                                                              -0.362
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                     0.618
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -720,43 +908,103 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                                         2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                                    0.000      0.200 r
   s3_1/x_in[1] (net)                                               0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.024     0.023      0.223 r
-  s3_1/odd (net)                                          4        0.002               0.000      0.223 r
-  s3_1/U9/X (HDBLVT20_AO21B_1)                                               0.014     0.026      0.249 r
-  s3_1/x_out_top[0] (net)                                 2        0.002               0.000      0.249 r
-  s3_1/x_out_top[0] (switching_block_k3)                                               0.000      0.249 r
-  s3_1_top[0] (net)                                                0.002               0.000      0.249 r
-  s2_2/x_in[0] (switching_block_k2_1)                                                  0.000      0.249 r
-  s2_2/x_in[0] (net)                                               0.002               0.000      0.249 r
-  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                              0.024     0.027      0.277 r
-  s2_2/odd (net)                                          4        0.002               0.000      0.277 r
-  s2_2/U6/X (HDBLVT20_AO21B_1)                                               0.014     0.026      0.303 r
-  s2_2/x_out_top[0] (net)                                 2        0.002               0.000      0.303 r
-  s2_2/x_out_top[0] (switching_block_k2_1)                                             0.000      0.303 r
-  s2_2_top[0] (net)                                                0.002               0.000      0.303 r
-  s1_4/x_in[0] (switching_block_k1_3)                                                  0.000      0.303 r
-  s1_4/x_in[0] (net)                                               0.002               0.000      0.303 r
-  s1_4/U3/X (HDBLVT20_EO2_V2_1)                                              0.023     0.027      0.330 r
-  s1_4/odd (net)                                          4        0.002               0.000      0.330 r
-  s1_4/sequencing_logic_inst/odd (sequencing_logic_3)                                  0.000      0.330 r
-  s1_4/sequencing_logic_inst/odd (net)                             0.002               0.000      0.330 r
-  s1_4/sequencing_logic_inst/U4/X (HDBLVT20_INV_0P75)                        0.009     0.011      0.341 f
-  s1_4/sequencing_logic_inst/n2 (net)                     1        0.000               0.000      0.341 f
-  s1_4/sequencing_logic_inst/U5/X (HDBLVT20_AOI221_0P5)                      0.017     0.022      0.363 r
-  s1_4/sequencing_logic_inst/n4 (net)                     1        0.000               0.000      0.363 r
-  s1_4/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.017     0.000      0.363 r
-  data arrival time                                                                               0.363
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                          4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                                               0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)                                 2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                                               0.000      0.251 r
+  s3_1_top[0] (net)                                                0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                                                  0.000      0.251 r
+  s2_2/x_in[0] (net)                                               0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                              0.025     0.028      0.278 r
+  s2_2/odd (net)                                          4        0.002               0.000      0.278 r
+  s2_2/U7/X (HDBLVT20_AO21B_1)                                               0.014     0.026      0.305 r
+  s2_2/x_out_top[0] (net)                                 2        0.002               0.000      0.305 r
+  s2_2/x_out_top[0] (switching_block_k2_1)                                             0.000      0.305 r
+  s2_2_top[0] (net)                                                0.002               0.000      0.305 r
+  s1_4/x_in[0] (switching_block_k1_3)                                                  0.000      0.305 r
+  s1_4/x_in[0] (net)                                               0.002               0.000      0.305 r
+  s1_4/U3/X (HDBLVT20_EO2_V2_1)                                              0.025     0.028      0.333 r
+  s1_4/odd (net)                                          4        0.002               0.000      0.333 r
+  s1_4/sequencing_logic_inst/odd (sequencing_logic_3)                                  0.000      0.333 r
+  s1_4/sequencing_logic_inst/odd (net)                             0.002               0.000      0.333 r
+  s1_4/sequencing_logic_inst/U6/X (HDBLVT20_AN3B_1)                          0.010     0.024      0.357 r
+  s1_4/sequencing_logic_inst/N5 (net)                     1        0.000               0.000      0.357 r
+  s1_4/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.010     0.000      0.357 r
+  data arrival time                                                                               0.357
 
   clock clk (rise edge)                                                                1.000      1.000
   clock network delay (ideal)                                                          0.000      1.000
   s1_4/sequencing_logic_inst/seq_q_reg/CK (HDBLVT20_FDPQB_V2_1)                        0.000      1.000 r
-  library setup time                                                                  -0.020      0.980
-  data required time                                                                              0.980
+  library setup time                                                                  -0.018      0.982
+  data required time                                                                              0.982
   --------------------------------------------------------------------------------------------------------
-  data required time                                                                              0.980
-  data arrival time                                                                              -0.363
+  data required time                                                                              0.982
+  data arrival time                                                                              -0.357
   --------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                     0.617
+  slack (MET)                                                                                     0.624
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: s1_4/sequencing_logic_inst/clk_gate_seq_q_reg/latch
+            (gating element for clock clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k2_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k1_3 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  sequencing_logic_3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                                                 Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                0.000      0.000
+  clock network delay (ideal)                                                                                          0.000      0.000
+  input external delay                                                                                                 0.200      0.200 r
+  bin_in[1] (in)                                                                                             0.000     0.000      0.200 r
+  bin_in[1] (net)                                                                         2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                                                                    0.000      0.200 r
+  s3_1/x_in[1] (net)                                                                               0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                                                          4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                                                                               0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)                                                                 2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                                                                               0.000      0.251 r
+  s3_1_top[0] (net)                                                                                0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                                                                                  0.000      0.251 r
+  s2_2/x_in[0] (net)                                                                               0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.028      0.278 r
+  s2_2/odd (net)                                                                          4        0.002               0.000      0.278 r
+  s2_2/U7/X (HDBLVT20_AO21B_1)                                                                               0.014     0.026      0.305 r
+  s2_2/x_out_top[0] (net)                                                                 2        0.002               0.000      0.305 r
+  s2_2/x_out_top[0] (switching_block_k2_1)                                                                             0.000      0.305 r
+  s2_2_top[0] (net)                                                                                0.002               0.000      0.305 r
+  s1_4/x_in[0] (switching_block_k1_3)                                                                                  0.000      0.305 r
+  s1_4/x_in[0] (net)                                                                               0.002               0.000      0.305 r
+  s1_4/U3/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.028      0.333 r
+  s1_4/odd (net)                                                                          4        0.002               0.000      0.333 r
+  s1_4/sequencing_logic_inst/odd (sequencing_logic_3)                                                                  0.000      0.333 r
+  s1_4/sequencing_logic_inst/odd (net)                                                             0.002               0.000      0.333 r
+  s1_4/sequencing_logic_inst/U4/X (HDBLVT20_OR2_0P75)                                                        0.006     0.021      0.354 r
+  s1_4/sequencing_logic_inst/n3 (net)                                                     1        0.000               0.000      0.354 r
+  s1_4/sequencing_logic_inst/clk_gate_seq_q_reg/EN (SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_3)                         0.000      0.354 r
+  s1_4/sequencing_logic_inst/clk_gate_seq_q_reg/EN (net)                                           0.000               0.000      0.354 r
+  s1_4/sequencing_logic_inst/clk_gate_seq_q_reg/latch/EN (HDBLVT20_CKGTPLT_V5_0P5)                           0.006     0.000      0.354 r
+  data arrival time                                                                                                               0.354
+
+  clock clk (rise edge)                                                                                                1.000      1.000
+  clock network delay (ideal)                                                                                          0.000      1.000
+  s1_4/sequencing_logic_inst/clk_gate_seq_q_reg/latch/CK (HDBLVT20_CKGTPLT_V5_0P5)                                     0.000      1.000 r
+  clock gating setup time                                                                                             -0.020      0.980
+  data required time                                                                                                              0.980
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                              0.980
+  data arrival time                                                                                                              -0.354
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                     0.626
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -781,37 +1029,35 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                                         2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                                    0.000      0.200 r
   s3_1/x_in[1] (net)                                               0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.024     0.023      0.223 r
-  s3_1/odd (net)                                          4        0.002               0.000      0.223 r
-  s3_1/U7/X (HDBLVT20_INV_0P75)                                              0.010     0.012      0.235 f
-  s3_1/n1 (net)                                           1        0.000               0.000      0.235 f
-  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.022      0.256 r
-  s3_1/x_out_bot[0] (net)                                 2        0.002               0.000      0.256 r
-  s3_1/x_out_bot[0] (switching_block_k3)                                               0.000      0.256 r
-  s3_1_bot[0] (net)                                                0.002               0.000      0.256 r
-  s2_1/x_in[0] (switching_block_k2_0)                                                  0.000      0.256 r
-  s2_1/x_in[0] (net)                                               0.002               0.000      0.256 r
-  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                              0.024     0.031      0.287 r
-  s2_1/odd (net)                                          4        0.002               0.000      0.287 r
-  s2_1/sequencing_logic_inst/odd (sequencing_logic_4)                                  0.000      0.287 r
-  s2_1/sequencing_logic_inst/odd (net)                             0.002               0.000      0.287 r
-  s2_1/sequencing_logic_inst/U4/X (HDBLVT20_INV_0P75)                        0.010     0.011      0.298 f
-  s2_1/sequencing_logic_inst/n2 (net)                     1        0.000               0.000      0.298 f
-  s2_1/sequencing_logic_inst/U5/X (HDBLVT20_AOI221_0P5)                      0.018     0.022      0.320 r
-  s2_1/sequencing_logic_inst/n4 (net)                     1        0.000               0.000      0.320 r
-  s2_1/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.018     0.000      0.320 r
-  data arrival time                                                                               0.320
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                          4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                                                 0.009     0.010      0.234 f
+  s3_1/n1 (net)                                           1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                          0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)                                 2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                                               0.000      0.255 r
+  s3_1_bot[0] (net)                                                0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                                                  0.000      0.255 r
+  s2_1/x_in[0] (net)                                               0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                              0.025     0.031      0.286 r
+  s2_1/odd (net)                                          4        0.002               0.000      0.286 r
+  s2_1/sequencing_logic_inst/odd (sequencing_logic_4)                                  0.000      0.286 r
+  s2_1/sequencing_logic_inst/odd (net)                             0.002               0.000      0.286 r
+  s2_1/sequencing_logic_inst/U5/X (HDBLVT20_AN3B_0P5)                        0.012     0.031      0.317 r
+  s2_1/sequencing_logic_inst/N5 (net)                     1        0.000               0.000      0.317 r
+  s2_1/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.012     0.000      0.317 r
+  data arrival time                                                                               0.317
 
   clock clk (rise edge)                                                                1.000      1.000
   clock network delay (ideal)                                                          0.000      1.000
   s2_1/sequencing_logic_inst/seq_q_reg/CK (HDBLVT20_FDPQB_V2_1)                        0.000      1.000 r
-  library setup time                                                                  -0.020      0.980
-  data required time                                                                              0.980
+  library setup time                                                                  -0.019      0.981
+  data required time                                                                              0.981
   --------------------------------------------------------------------------------------------------------
-  data required time                                                                              0.980
-  data arrival time                                                                              -0.320
+  data required time                                                                              0.981
+  data arrival time                                                                              -0.317
   --------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                     0.660
+  slack (MET)                                                                                     0.664
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -836,35 +1082,141 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                                         2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                                    0.000      0.200 r
   s3_1/x_in[1] (net)                                               0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.024     0.023      0.223 r
-  s3_1/odd (net)                                          4        0.002               0.000      0.223 r
-  s3_1/U9/X (HDBLVT20_AO21B_1)                                               0.014     0.026      0.249 r
-  s3_1/x_out_top[0] (net)                                 2        0.002               0.000      0.249 r
-  s3_1/x_out_top[0] (switching_block_k3)                                               0.000      0.249 r
-  s3_1_top[0] (net)                                                0.002               0.000      0.249 r
-  s2_2/x_in[0] (switching_block_k2_1)                                                  0.000      0.249 r
-  s2_2/x_in[0] (net)                                               0.002               0.000      0.249 r
-  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                              0.024     0.027      0.277 r
-  s2_2/odd (net)                                          4        0.002               0.000      0.277 r
-  s2_2/sequencing_logic_inst/odd (sequencing_logic_5)                                  0.000      0.277 r
-  s2_2/sequencing_logic_inst/odd (net)                             0.002               0.000      0.277 r
-  s2_2/sequencing_logic_inst/U4/X (HDBLVT20_INV_0P75)                        0.010     0.011      0.288 f
-  s2_2/sequencing_logic_inst/n2 (net)                     1        0.000               0.000      0.288 f
-  s2_2/sequencing_logic_inst/U5/X (HDBLVT20_AOI221_0P5)                      0.018     0.022      0.310 r
-  s2_2/sequencing_logic_inst/n4 (net)                     1        0.000               0.000      0.310 r
-  s2_2/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.018     0.000      0.310 r
-  data arrival time                                                                               0.310
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                          4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                                               0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)                                 2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                                               0.000      0.251 r
+  s3_1_top[0] (net)                                                0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                                                  0.000      0.251 r
+  s2_2/x_in[0] (net)                                               0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                              0.025     0.028      0.278 r
+  s2_2/odd (net)                                          4        0.002               0.000      0.278 r
+  s2_2/sequencing_logic_inst/odd (sequencing_logic_5)                                  0.000      0.278 r
+  s2_2/sequencing_logic_inst/odd (net)                             0.002               0.000      0.278 r
+  s2_2/sequencing_logic_inst/U6/X (HDBLVT20_AN3B_0P5)                        0.012     0.031      0.309 r
+  s2_2/sequencing_logic_inst/N5 (net)                     1        0.000               0.000      0.309 r
+  s2_2/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.012     0.000      0.309 r
+  data arrival time                                                                               0.309
 
   clock clk (rise edge)                                                                1.000      1.000
   clock network delay (ideal)                                                          0.000      1.000
   s2_2/sequencing_logic_inst/seq_q_reg/CK (HDBLVT20_FDPQB_V2_1)                        0.000      1.000 r
-  library setup time                                                                  -0.020      0.980
-  data required time                                                                              0.980
+  library setup time                                                                  -0.019      0.981
+  data required time                                                                              0.981
   --------------------------------------------------------------------------------------------------------
-  data required time                                                                              0.980
-  data arrival time                                                                              -0.310
+  data required time                                                                              0.981
+  data arrival time                                                                              -0.309
   --------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                     0.670
+  slack (MET)                                                                                     0.672
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: s2_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch
+            (gating element for clock clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k2_0 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  sequencing_logic_4 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                                                 Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                0.000      0.000
+  clock network delay (ideal)                                                                                          0.000      0.000
+  input external delay                                                                                                 0.200      0.200 r
+  bin_in[1] (in)                                                                                             0.000     0.000      0.200 r
+  bin_in[1] (net)                                                                         2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                                                                    0.000      0.200 r
+  s3_1/x_in[1] (net)                                                                               0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                                                          4        0.002               0.000      0.224 r
+  s3_1/U7/X (HDBLVT20_INV_1)                                                                                 0.009     0.010      0.234 f
+  s3_1/n1 (net)                                                                           1        0.000               0.000      0.234 f
+  s3_1/U3/X (HDBLVT20_OAI21_MM_0P5)                                                                          0.024     0.021      0.255 r
+  s3_1/x_out_bot[0] (net)                                                                 2        0.002               0.000      0.255 r
+  s3_1/x_out_bot[0] (switching_block_k3)                                                                               0.000      0.255 r
+  s3_1_bot[0] (net)                                                                                0.002               0.000      0.255 r
+  s2_1/x_in[0] (switching_block_k2_0)                                                                                  0.000      0.255 r
+  s2_1/x_in[0] (net)                                                                               0.002               0.000      0.255 r
+  s2_1/U5/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.031      0.286 r
+  s2_1/odd (net)                                                                          4        0.002               0.000      0.286 r
+  s2_1/sequencing_logic_inst/odd (sequencing_logic_4)                                                                  0.000      0.286 r
+  s2_1/sequencing_logic_inst/odd (net)                                                             0.002               0.000      0.286 r
+  s2_1/sequencing_logic_inst/U6/X (HDBLVT20_OR2_0P75)                                                        0.006     0.021      0.307 r
+  s2_1/sequencing_logic_inst/n3 (net)                                                     1        0.000               0.000      0.307 r
+  s2_1/sequencing_logic_inst/clk_gate_seq_q_reg/EN (SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_4)                         0.000      0.307 r
+  s2_1/sequencing_logic_inst/clk_gate_seq_q_reg/EN (net)                                           0.000               0.000      0.307 r
+  s2_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch/EN (HDBLVT20_CKGTPLT_V5_0P5)                           0.006     0.000      0.307 r
+  data arrival time                                                                                                               0.307
+
+  clock clk (rise edge)                                                                                                1.000      1.000
+  clock network delay (ideal)                                                                                          0.000      1.000
+  s2_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch/CK (HDBLVT20_CKGTPLT_V5_0P5)                                     0.000      1.000 r
+  clock gating setup time                                                                                             -0.020      0.980
+  data required time                                                                                                              0.980
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                              0.980
+  data arrival time                                                                                                              -0.307
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                     0.673
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: s2_2/sequencing_logic_inst/clk_gate_seq_q_reg/latch
+            (gating element for clock clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k2_1 ZeroWLM             gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  sequencing_logic_5 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                                                 Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                0.000      0.000
+  clock network delay (ideal)                                                                                          0.000      0.000
+  input external delay                                                                                                 0.200      0.200 r
+  bin_in[1] (in)                                                                                             0.000     0.000      0.200 r
+  bin_in[1] (net)                                                                         2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                                                                    0.000      0.200 r
+  s3_1/x_in[1] (net)                                                                               0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                                                          4        0.002               0.000      0.224 r
+  s3_1/U9/X (HDBLVT20_AO21B_1)                                                                               0.014     0.027      0.251 r
+  s3_1/x_out_top[0] (net)                                                                 2        0.002               0.000      0.251 r
+  s3_1/x_out_top[0] (switching_block_k3)                                                                               0.000      0.251 r
+  s3_1_top[0] (net)                                                                                0.002               0.000      0.251 r
+  s2_2/x_in[0] (switching_block_k2_1)                                                                                  0.000      0.251 r
+  s2_2/x_in[0] (net)                                                                               0.002               0.000      0.251 r
+  s2_2/U4/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.028      0.278 r
+  s2_2/odd (net)                                                                          4        0.002               0.000      0.278 r
+  s2_2/sequencing_logic_inst/odd (sequencing_logic_5)                                                                  0.000      0.278 r
+  s2_2/sequencing_logic_inst/odd (net)                                                             0.002               0.000      0.278 r
+  s2_2/sequencing_logic_inst/U5/X (HDBLVT20_OR2_0P75)                                                        0.006     0.021      0.299 r
+  s2_2/sequencing_logic_inst/n3 (net)                                                     1        0.000               0.000      0.299 r
+  s2_2/sequencing_logic_inst/clk_gate_seq_q_reg/EN (SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_5)                         0.000      0.299 r
+  s2_2/sequencing_logic_inst/clk_gate_seq_q_reg/EN (net)                                           0.000               0.000      0.299 r
+  s2_2/sequencing_logic_inst/clk_gate_seq_q_reg/latch/EN (HDBLVT20_CKGTPLT_V5_0P5)                           0.006     0.000      0.299 r
+  data arrival time                                                                                                               0.299
+
+  clock clk (rise edge)                                                                                                1.000      1.000
+  clock network delay (ideal)                                                                                          0.000      1.000
+  s2_2/sequencing_logic_inst/clk_gate_seq_q_reg/latch/CK (HDBLVT20_CKGTPLT_V5_0P5)                                     0.000      1.000 r
+  clock gating setup time                                                                                             -0.020      0.980
+  data required time                                                                                                              0.980
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                              0.980
+  data arrival time                                                                                                              -0.299
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                     0.681
 
 
   Startpoint: bin_in[1] (input port clocked by clk)
@@ -888,27 +1240,69 @@ Wire Load Model Mode: enclosed
   bin_in[1] (net)                                         2        0.001               0.000      0.200 r
   s3_1/x_in[1] (switching_block_k3)                                                    0.000      0.200 r
   s3_1/x_in[1] (net)                                               0.001               0.000      0.200 r
-  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.024     0.023      0.223 r
-  s3_1/odd (net)                                          4        0.002               0.000      0.223 r
-  s3_1/sequencing_logic_inst/odd (sequencing_logic_6)                                  0.000      0.223 r
-  s3_1/sequencing_logic_inst/odd (net)                             0.002               0.000      0.223 r
-  s3_1/sequencing_logic_inst/U4/X (HDBLVT20_INV_0P75)                        0.010     0.011      0.234 f
-  s3_1/sequencing_logic_inst/n2 (net)                     1        0.000               0.000      0.234 f
-  s3_1/sequencing_logic_inst/U5/X (HDBLVT20_AOI221_0P5)                      0.018     0.022      0.256 r
-  s3_1/sequencing_logic_inst/n3 (net)                     1        0.000               0.000      0.256 r
-  s3_1/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.018     0.000      0.256 r
-  data arrival time                                                                               0.256
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                          4        0.002               0.000      0.224 r
+  s3_1/sequencing_logic_inst/odd (sequencing_logic_6)                                  0.000      0.224 r
+  s3_1/sequencing_logic_inst/odd (net)                             0.002               0.000      0.224 r
+  s3_1/sequencing_logic_inst/U5/X (HDBLVT20_AN3B_0P5)                        0.012     0.031      0.255 r
+  s3_1/sequencing_logic_inst/N5 (net)                     1        0.000               0.000      0.255 r
+  s3_1/sequencing_logic_inst/seq_q_reg/D (HDBLVT20_FDPQB_V2_1)               0.012     0.000      0.255 r
+  data arrival time                                                                               0.255
 
   clock clk (rise edge)                                                                1.000      1.000
   clock network delay (ideal)                                                          0.000      1.000
   s3_1/sequencing_logic_inst/seq_q_reg/CK (HDBLVT20_FDPQB_V2_1)                        0.000      1.000 r
-  library setup time                                                                  -0.020      0.980
-  data required time                                                                              0.980
+  library setup time                                                                  -0.019      0.981
+  data required time                                                                              0.981
   --------------------------------------------------------------------------------------------------------
-  data required time                                                                              0.980
-  data arrival time                                                                              -0.256
+  data required time                                                                              0.981
+  data arrival time                                                                              -0.255
   --------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                     0.724
+  slack (MET)                                                                                     0.726
+
+
+  Startpoint: bin_in[1] (input port clocked by clk)
+  Endpoint: s3_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch
+            (gating element for clock clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  switching_block_k3 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+  sequencing_logic_6 ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                                                 Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                0.000      0.000
+  clock network delay (ideal)                                                                                          0.000      0.000
+  input external delay                                                                                                 0.200      0.200 r
+  bin_in[1] (in)                                                                                             0.000     0.000      0.200 r
+  bin_in[1] (net)                                                                         2        0.001               0.000      0.200 r
+  s3_1/x_in[1] (switching_block_k3)                                                                                    0.000      0.200 r
+  s3_1/x_in[1] (net)                                                                               0.001               0.000      0.200 r
+  s3_1/U8/X (HDBLVT20_EO2_V2_1)                                                                              0.025     0.024      0.224 r
+  s3_1/odd (net)                                                                          4        0.002               0.000      0.224 r
+  s3_1/sequencing_logic_inst/odd (sequencing_logic_6)                                                                  0.000      0.224 r
+  s3_1/sequencing_logic_inst/odd (net)                                                             0.002               0.000      0.224 r
+  s3_1/sequencing_logic_inst/U6/X (HDBLVT20_OR2_0P75)                                                        0.006     0.021      0.245 r
+  s3_1/sequencing_logic_inst/n2 (net)                                                     1        0.000               0.000      0.245 r
+  s3_1/sequencing_logic_inst/clk_gate_seq_q_reg/EN (SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_6)                         0.000      0.245 r
+  s3_1/sequencing_logic_inst/clk_gate_seq_q_reg/EN (net)                                           0.000               0.000      0.245 r
+  s3_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch/EN (HDBLVT20_CKGTPLT_V5_0P5)                           0.006     0.000      0.245 r
+  data arrival time                                                                                                               0.245
+
+  clock clk (rise edge)                                                                                                1.000      1.000
+  clock network delay (ideal)                                                                                          0.000      1.000
+  s3_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch/CK (HDBLVT20_CKGTPLT_V5_0P5)                                     0.000      1.000 r
+  clock gating setup time                                                                                             -0.020      0.980
+  data required time                                                                                                              0.980
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                              0.980
+  data arrival time                                                                                                              -0.245
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                     0.735
 
 
 1

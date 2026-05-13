@@ -1,20 +1,31 @@
 /////////////////////////////////////////////////////////////
 // Created by: Synopsys DC Ultra(TM) in wire load mode
 // Version   : V-2023.12-SP5
-// Date      : Mon Apr 27 16:56:29 2026
+// Date      : Wed May 13 11:21:48 2026
 /////////////////////////////////////////////////////////////
+
+
+module SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_6 ( CLK, EN, ENCLK, TE );
+  input CLK, EN, TE;
+  output ENCLK;
+
+
+  HDBLVT20_CKGTPLT_V5_0P5 latch ( .CK(CLK), .EN(EN), .SE(TE), .Q(ENCLK) );
+endmodule
 
 
 module sequencing_logic_6 ( clk, reset, odd, q, q_b );
   input clk, reset, odd;
   output q, q_b;
-  wire   n1, n3, n2;
+  wire   n_Logic0_, N5, net294, n1, n2;
 
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n3), .CK(clk), .QN(n1) );
-  HDBLVT20_INV_1 U3 ( .A(n1), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n1), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n3) );
+  SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_6 clk_gate_seq_q_reg ( .CLK(clk), 
+        .EN(n2), .ENCLK(net294), .TE(n_Logic0_) );
+  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(N5), .CK(net294), .QN(n1) );
+  HDBLVT20_TIE0_1 U3 ( .X(n_Logic0_) );
+  HDBLVT20_INV_1 U4 ( .A(n1), .X(q) );
+  HDBLVT20_AN3B_0P5 U5 ( .B1(odd), .B2(n1), .A(reset), .X(N5) );
+  HDBLVT20_OR2_0P75 U6 ( .A1(reset), .A2(odd), .X(n2) );
 endmodule
 
 
@@ -33,22 +44,33 @@ module switching_block_k3 ( clk, reset, x_in, x_out_top, x_out_bot );
   HDBLVT20_BUF_1 U4 ( .A(x_in[2]), .X(x_out_bot[1]) );
   HDBLVT20_BUF_1 U5 ( .A(x_in[2]), .X(x_out_top[1]) );
   HDBLVT20_ND2_1 U6 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
-  HDBLVT20_INV_0P75 U7 ( .A(odd), .X(n1) );
+  HDBLVT20_INV_1 U7 ( .A(odd), .X(n1) );
   HDBLVT20_EO2_V2_1 U8 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
   HDBLVT20_AO21B_1 U9 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
+endmodule
+
+
+module SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_5 ( CLK, EN, ENCLK, TE );
+  input CLK, EN, TE;
+  output ENCLK;
+
+
+  HDBLVT20_CKGTPLT_V5_0P5 latch ( .CK(CLK), .EN(EN), .SE(TE), .Q(ENCLK) );
 endmodule
 
 
 module sequencing_logic_5 ( clk, reset, odd, q, q_b );
   input clk, reset, odd;
   output q, q_b;
-  wire   n2, n4, n5;
+  wire   n_Logic0_, N5, net294, n3, n4;
 
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
+  SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_5 clk_gate_seq_q_reg ( .CLK(clk), 
+        .EN(n3), .ENCLK(net294), .TE(n_Logic0_) );
+  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(N5), .CK(net294), .QN(n4) );
+  HDBLVT20_TIE0_1 U3 ( .X(n_Logic0_) );
+  HDBLVT20_INV_1 U4 ( .A(n4), .X(q) );
+  HDBLVT20_OR2_0P75 U5 ( .A1(reset), .A2(odd), .X(n3) );
+  HDBLVT20_AN3B_0P5 U6 ( .B1(odd), .B2(n4), .A(reset), .X(N5) );
 endmodule
 
 
@@ -62,25 +84,36 @@ module switching_block_k2_1 ( clk, reset, x_in, x_out_top, x_out_bot );
   sequencing_logic_5 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
         odd), .q(q) );
   HDBLVT20_BUF_1 U1 ( .A(x_in[2]), .X(x_out_bot[1]) );
-  HDBLVT20_INV_0P75 U2 ( .A(odd), .X(n2) );
+  HDBLVT20_INV_0P75 U2 ( .A(odd), .X(n1) );
   HDBLVT20_BUF_1 U3 ( .A(x_in[2]), .X(x_out_top[1]) );
   HDBLVT20_EO2_V2_1 U4 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_ND2_1 U5 ( .A1(x_in[1]), .A2(x_in[0]), .X(n1) );
-  HDBLVT20_AO21B_1 U6 ( .A1(odd), .A2(q), .B(n1), .X(x_out_top[0]) );
-  HDBLVT20_OAI21_MM_0P5 U7 ( .A1(q), .A2(n2), .B(n1), .X(x_out_bot[0]) );
+  HDBLVT20_ND2_1 U5 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
+  HDBLVT20_OAI21_MM_0P5 U6 ( .A1(q), .A2(n1), .B(n2), .X(x_out_bot[0]) );
+  HDBLVT20_AO21B_1 U7 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
+endmodule
+
+
+module SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_3 ( CLK, EN, ENCLK, TE );
+  input CLK, EN, TE;
+  output ENCLK;
+
+
+  HDBLVT20_CKGTPLT_V5_0P5 latch ( .CK(CLK), .EN(EN), .SE(TE), .Q(ENCLK) );
 endmodule
 
 
 module sequencing_logic_3 ( clk, reset, odd, q, q_b );
   input clk, reset, odd;
   output q, q_b;
-  wire   n2, n4, n5;
+  wire   n_Logic0_, N5, net294, n3, n4;
 
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
+  SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_3 clk_gate_seq_q_reg ( .CLK(clk), 
+        .EN(n3), .ENCLK(net294), .TE(n_Logic0_) );
+  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(N5), .CK(net294), .QN(n4) );
+  HDBLVT20_TIE0_1 U3 ( .X(n_Logic0_) );
+  HDBLVT20_OR2_0P75 U4 ( .A1(reset), .A2(odd), .X(n3) );
+  HDBLVT20_INV_0P75 U5 ( .A(n4), .X(q) );
+  HDBLVT20_AN3B_1 U6 ( .B1(odd), .B2(n4), .A(reset), .X(N5) );
 endmodule
 
 
@@ -101,16 +134,27 @@ module switching_block_k1_3 ( clk, reset, x_in, x_out_top, x_out_bot );
 endmodule
 
 
+module SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_4 ( CLK, EN, ENCLK, TE );
+  input CLK, EN, TE;
+  output ENCLK;
+
+
+  HDBLVT20_CKGTPLT_V5_0P5 latch ( .CK(CLK), .EN(EN), .SE(TE), .Q(ENCLK) );
+endmodule
+
+
 module sequencing_logic_4 ( clk, reset, odd, q, q_b );
   input clk, reset, odd;
   output q, q_b;
-  wire   n2, n4, n5;
+  wire   n_Logic0_, N5, net294, n3, n4;
 
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
+  SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_4 clk_gate_seq_q_reg ( .CLK(clk), 
+        .EN(n3), .ENCLK(net294), .TE(n_Logic0_) );
+  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(N5), .CK(net294), .QN(n4) );
+  HDBLVT20_TIE0_1 U3 ( .X(n_Logic0_) );
+  HDBLVT20_INV_1 U4 ( .A(n4), .X(q) );
+  HDBLVT20_AN3B_0P5 U5 ( .B1(odd), .B2(n4), .A(reset), .X(N5) );
+  HDBLVT20_OR2_0P75 U6 ( .A1(reset), .A2(odd), .X(n3) );
 endmodule
 
 
@@ -123,26 +167,37 @@ module switching_block_k2_0 ( clk, reset, x_in, x_out_top, x_out_bot );
 
   sequencing_logic_4 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
         odd), .q(q) );
-  HDBLVT20_BUF_2 U1 ( .A(x_in[2]), .X(x_out_top[1]) );
-  HDBLVT20_ND2_1 U2 ( .A1(x_in[1]), .A2(x_in[0]), .X(n1) );
-  HDBLVT20_INV_0P75 U3 ( .A(odd), .X(n2) );
-  HDBLVT20_BUF_1 U4 ( .A(x_in[2]), .X(x_out_bot[1]) );
+  HDBLVT20_BUF_1 U1 ( .A(x_in[2]), .X(x_out_bot[1]) );
+  HDBLVT20_BUF_2 U2 ( .A(x_in[2]), .X(x_out_top[1]) );
+  HDBLVT20_ND2_1 U3 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
+  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n1) );
   HDBLVT20_EO2_V2_1 U5 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_AO21B_1 U6 ( .A1(odd), .A2(q), .B(n1), .X(x_out_top[0]) );
-  HDBLVT20_OAI21_MM_0P5 U7 ( .A1(q), .A2(n2), .B(n1), .X(x_out_bot[0]) );
+  HDBLVT20_OAI21_MM_0P5 U6 ( .A1(q), .A2(n1), .B(n2), .X(x_out_bot[0]) );
+  HDBLVT20_AO21B_1 U7 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
+endmodule
+
+
+module SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_0 ( CLK, EN, ENCLK, TE );
+  input CLK, EN, TE;
+  output ENCLK;
+
+
+  HDBLVT20_CKGTPLT_V5_0P5 latch ( .CK(CLK), .EN(EN), .SE(TE), .Q(ENCLK) );
 endmodule
 
 
 module sequencing_logic_0 ( clk, reset, odd, q, q_b );
   input clk, reset, odd;
   output q, q_b;
-  wire   n2, n4, n5;
+  wire   n_Logic0_, N5, net294, n3, n4;
 
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
+  SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_0 clk_gate_seq_q_reg ( .CLK(clk), 
+        .EN(n3), .ENCLK(net294), .TE(n_Logic0_) );
+  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(N5), .CK(net294), .QN(n4) );
+  HDBLVT20_TIE0_1 U3 ( .X(n_Logic0_) );
+  HDBLVT20_OR2_0P75 U4 ( .A1(reset), .A2(odd), .X(n3) );
+  HDBLVT20_INV_0P75 U5 ( .A(n4), .X(q) );
+  HDBLVT20_AN3B_1 U6 ( .B1(odd), .B2(n4), .A(reset), .X(N5) );
 endmodule
 
 
@@ -163,16 +218,27 @@ module switching_block_k1_0 ( clk, reset, x_in, x_out_top, x_out_bot );
 endmodule
 
 
+module SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_1 ( CLK, EN, ENCLK, TE );
+  input CLK, EN, TE;
+  output ENCLK;
+
+
+  HDBLVT20_CKGTPLT_V5_0P5 latch ( .CK(CLK), .EN(EN), .SE(TE), .Q(ENCLK) );
+endmodule
+
+
 module sequencing_logic_1 ( clk, reset, odd, q, q_b );
   input clk, reset, odd;
   output q, q_b;
-  wire   n2, n4, n5;
+  wire   n_Logic0_, N5, net294, n3, n4;
 
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
+  SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_1 clk_gate_seq_q_reg ( .CLK(clk), 
+        .EN(n3), .ENCLK(net294), .TE(n_Logic0_) );
+  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(N5), .CK(net294), .QN(n4) );
+  HDBLVT20_TIE0_1 U3 ( .X(n_Logic0_) );
+  HDBLVT20_OR2_0P75 U4 ( .A1(reset), .A2(odd), .X(n3) );
+  HDBLVT20_INV_0P75 U5 ( .A(n4), .X(q) );
+  HDBLVT20_AN3B_1 U6 ( .B1(odd), .B2(n4), .A(reset), .X(N5) );
 endmodule
 
 
@@ -185,24 +251,35 @@ module switching_block_k1_1 ( clk, reset, x_in, x_out_top, x_out_bot );
 
   sequencing_logic_1 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
         odd), .q(q) );
-  HDBLVT20_INV_0P75 U1 ( .A(odd), .X(n1) );
-  HDBLVT20_EO2_V2_1 U2 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_ND2_1 U3 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
+  HDBLVT20_ND2_1 U1 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
+  HDBLVT20_INV_0P75 U2 ( .A(odd), .X(n1) );
+  HDBLVT20_EO2_V2_1 U3 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
   HDBLVT20_OAI21_0P5 U4 ( .A1(q), .A2(n1), .B(n2), .X(x_out_bot[0]) );
   HDBLVT20_AO21B_0P75 U5 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
+endmodule
+
+
+module SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_2 ( CLK, EN, ENCLK, TE );
+  input CLK, EN, TE;
+  output ENCLK;
+
+
+  HDBLVT20_CKGTPLT_V5_0P5 latch ( .CK(CLK), .EN(EN), .SE(TE), .Q(ENCLK) );
 endmodule
 
 
 module sequencing_logic_2 ( clk, reset, odd, q, q_b );
   input clk, reset, odd;
   output q, q_b;
-  wire   n2, n4, n5;
+  wire   n_Logic0_, N5, net294, n3, n4;
 
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
+  SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_2 clk_gate_seq_q_reg ( .CLK(clk), 
+        .EN(n3), .ENCLK(net294), .TE(n_Logic0_) );
+  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(N5), .CK(net294), .QN(n4) );
+  HDBLVT20_TIE0_1 U3 ( .X(n_Logic0_) );
+  HDBLVT20_OR2_0P75 U4 ( .A1(reset), .A2(odd), .X(n3) );
+  HDBLVT20_INV_0P75 U5 ( .A(n4), .X(q) );
+  HDBLVT20_AN3B_1 U6 ( .B1(odd), .B2(n4), .A(reset), .X(N5) );
 endmodule
 
 

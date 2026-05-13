@@ -1,0 +1,98 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 23.11-s109_1 (64bit) 04/22/2024 16:01 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-May-12 22:11:20 (2026-May-13 05:11:20 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: tree_encoder
+*
+*	Liberty Libraries used: 
+*	        WC_VIEW: /home/ysaravanan/lib/gf22nsdllogl20hdl116a_SSG_0P72V_0P00V_0P00V_0P00V_125C.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:       0.72 
+*
+*       Power View : WC_VIEW
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile tree_encoder.post_route.power.rpt
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.03475414 	   77.8279%
+Total Switching Power:       0.00867715 	   19.4315%
+Total Leakage Power:         0.00122384 	    2.7407%
+Total Power:                 0.04465514 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                       0.01357   0.0004788   0.0003059     0.01435       32.14 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Physical-Only                          0           0   1.342e-06   1.342e-06    0.003006 
+Combinational                   0.005198    0.005842   0.0006054     0.01165       26.08 
+Clock (Combinational)                  0           0           0           0           0 
+Clock (Sequential)               0.01599    0.002357   0.0003112     0.01866       41.78 
+-----------------------------------------------------------------------------------------
+Total                            0.03475    0.008677    0.001224     0.04466         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                      0.72    0.03475    0.008677    0.001224     0.04466         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                              0.01599    0.002357   0.0003112     0.01866       41.78 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)     0.01599    0.002357   0.0003112     0.01866       41.78 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.001000 usec 
+Clock Toggle Rate:  2000.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power: s1_3/sequencing_logic_inst/clk_gate_seq_q_reg/latch (HDBLVT20_CKGTPLT_V5_0P5):         0.002784 
+*                Highest Leakage Power: s3_1/sequencing_logic_inst/clk_gate_seq_q_reg/latch (HDBLVT20_CKGTPLT_V5_0P5):        4.445e-05 
+*          Total Cap:      8.27815e-14 F
+*          Total instances in design:   129
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:    52
+-----------------------------------------------------------------------------------------
+

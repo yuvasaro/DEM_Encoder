@@ -1,0 +1,26 @@
+Results file: /home/ysaravanan/work/DEM_Encoder/tree/flow_results.txt
+
+==== Synthesis area ====
+Total: 40.674240
+  Sequential: 18.123840
+  Combinational: 22.550400
+
+==== Synthesis power ====
+Dynamic: 46.5770 uW
+Leakage: 129.4769 nW
+  Sequential: 0.0032938 mW
+  Combinational: 1.0865e-02 mW
+
+==== Post-route ====
+Area:
+  Standard cells: 68.486 um^2
+  Standard cells (no physical): 38.586 um^2
+  Core: 82.184 um^2
+  Chip: 173.016 um^2
+  Utilization: 8.3333e-01
+Power:
+  Internal: 0.03475414
+  Switching: 0.00867715
+  Leakage: 0.00122384
+  Total: 0.04465514
+Timing: MET

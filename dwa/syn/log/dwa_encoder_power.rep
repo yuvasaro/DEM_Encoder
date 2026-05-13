@@ -6,7 +6,7 @@ Report : power
         -analysis_effort low
 Design : dwa_encoder
 Version: V-2023.12-SP5
-Date   : Mon Apr 27 16:29:01 2026
+Date   : Wed May 13 11:21:52 2026
 ****************************************
 
 
@@ -21,6 +21,8 @@ Wire Load Model Mode: enclosed
 Design        Wire Load Model            Library
 ------------------------------------------------
 dwa_encoder            ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+SNPS_CLOCK_GATE_HIGH_dwa_encoder
+                       ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
 
 Global Operating Voltage = 0.8  
@@ -37,12 +39,12 @@ Attributes
 i - Including register clock pin internal power
 
 
-  Cell Internal Power  =  17.3029 uW   (67%)
-  Net Switching Power  =   8.5164 uW   (33%)
+  Cell Internal Power  =  16.7935 uW   (69%)
+  Net Switching Power  =   7.4300 uW   (31%)
                          ---------
-Total Dynamic Power    =  25.8193 uW  (100%)
+Total Dynamic Power    =  24.2234 uW  (100%)
 
-Cell Leakage Power     =  87.6327 nW
+Cell Leakage Power     =  76.1368 nW
 
 
                  Internal         Switching           Leakage            Total
@@ -51,10 +53,10 @@ Power Group      Power            Power               Power              Power  
 io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
-clock_network  7.5173e-03            0.0000            0.0000        7.5173e-03  (  29.02%)  i
-register       1.4173e-03        1.4017e-03           11.4934        2.8305e-03  (  10.93%)
+clock_network  9.3323e-03        1.0242e-03            3.8261        1.0360e-02  (  42.64%)  i
+register       1.4505e-03        1.3242e-03           11.5060        2.7862e-03  (  11.47%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational  8.3683e-03        7.1147e-03           76.1393        1.5559e-02  (  60.06%)
+combinational  6.0106e-03        5.0815e-03           60.7478        1.1153e-02  (  45.90%)
 --------------------------------------------------------------------------------------------------
-Total          1.7303e-02 mW     8.5164e-03 mW        87.6327 nW     2.5907e-02 mW
+Total          1.6793e-02 mW     7.4300e-03 mW        76.0799 nW     2.4300e-02 mW
 1

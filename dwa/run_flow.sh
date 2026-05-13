@@ -7,9 +7,14 @@ SYN_DIR="$ROOT_DIR/syn"
 PNR_DIR="$ROOT_DIR/pnr"
 DC_CMD="${DC_SHELL:-dc_shell}"
 INNOVUS_CMD="${INNOVUS:-innovus}"
+RESULTS_FILE="$ROOT_DIR/${DESIGN}_flow_results.txt"
 
 print_section() {
   printf '\n==== %s ====\n' "$1"
+}
+
+print_result_section() {
+  printf '\n==== %s ====\n' "$1" | tee -a "$RESULTS_FILE"
 }
 
 require_file() {
@@ -53,7 +58,7 @@ print_area_summary() {
   local area_report="$SYN_DIR/log/${DESIGN}_area.rep"
   require_file "$area_report"
 
-  print_section "Synthesis area"
+  print_result_section "Synthesis area"
   awk '
     /Combinational area:/ { comb = $3 }
     /Noncombinational area:/ { seq = $3 }
@@ -66,14 +71,14 @@ print_area_summary() {
       if (comb != "") printf "  Combinational: %s\n", comb
       if (seq == "" && comb == "") print "  Sequential/combinational split unavailable in area report"
     }
-  ' "$area_report"
+  ' "$area_report" | tee -a "$RESULTS_FILE"
 }
 
 print_power_summary() {
   local power_report="$SYN_DIR/log/${DESIGN}_power.rep"
   require_file "$power_report"
 
-  print_section "Synthesis power"
+  print_result_section "Synthesis power"
   awk '
     /Total Dynamic Power/ {
       dyn = $(NF-2) " " $(NF-1)
@@ -96,7 +101,7 @@ print_power_summary() {
       printf "  Sequential: %.6g mW\n", seq
       if (comb != "") printf "  Combinational: %s mW\n", comb
     }
-  ' "$power_report"
+  ' "$power_report" | tee -a "$RESULTS_FILE"
 }
 
 print_post_route_summary() {
@@ -104,7 +109,7 @@ print_post_route_summary() {
   local power_report="$PNR_DIR/${DESIGN}.post_route.power.rpt"
   local summary_report="$PNR_DIR/${DESIGN}.post_route.summary.rpt"
 
-  print_section "Post-route"
+  print_result_section "Post-route"
   if [[ -f "$summary_report" ]]; then
     awk '
       tolower($0) ~ /(core|standard|std|cell|design|total).*area/ && area == "" {
@@ -114,9 +119,9 @@ print_post_route_summary() {
         if (area != "") print "Area: " area
         else print "Area: see " ARGV[1]
       }
-    ' "$summary_report"
+    ' "$summary_report" | tee -a "$RESULTS_FILE"
   else
-    echo "Area: summary report not found"
+    echo "Area: summary report not found" | tee -a "$RESULTS_FILE"
   fi
 
   if [[ -f "$power_report" ]]; then
@@ -128,22 +133,23 @@ print_post_route_summary() {
         if (total != "") print "Power: " total
         else print "Power: see " ARGV[1]
       }
-    ' "$power_report"
+    ' "$power_report" | tee -a "$RESULTS_FILE"
   else
-    echo "Power: report not found"
+    echo "Power: report not found" | tee -a "$RESULTS_FILE"
   fi
 
   require_file "$timing_report"
   if grep -Eiq 'VIOLATED|slack[[:space:]]*\([^)]*VIOLATED|slack.*-[0-9]' "$timing_report"; then
-    echo "Timing: NOT MET"
+    echo "Timing: NOT MET" | tee -a "$RESULTS_FILE"
   else
-    echo "Timing: MET"
+    echo "Timing: MET" | tee -a "$RESULTS_FILE"
   fi
 }
 
 main() {
   run_synthesis
   run_pnr
+  printf 'Results file: %s\n' "$RESULTS_FILE" | tee "$RESULTS_FILE"
   print_area_summary
   print_power_summary
   print_post_route_summary

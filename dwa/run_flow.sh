@@ -7,7 +7,7 @@ SYN_DIR="$ROOT_DIR/syn"
 PNR_DIR="$ROOT_DIR/pnr"
 DC_CMD="${DC_SHELL:-dc_shell}"
 INNOVUS_CMD="${INNOVUS:-innovus}"
-RESULTS_FILE="$ROOT_DIR/${DESIGN}_flow_results.txt"
+RESULTS_FILE="$ROOT_DIR/flow_results.txt"
 FLOW_COMPLETE=0
 
 print_section() {
@@ -127,11 +127,43 @@ print_post_route_summary() {
   print_result_section "Post-route"
   if [[ -f "$summary_report" ]]; then
     awk '
-      tolower($0) ~ /(core|standard|std|cell|design|total).*area/ && area == "" {
-        area = $0
+      function last_number(    i, token, value) {
+        value = ""
+        for (i = 1; i <= NF; i++) {
+          token = $i
+          gsub(/,/, "", token)
+          gsub(/[^0-9.eE+-]/, "", token)
+          if (token ~ /^[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?$/) value = token
+        }
+        return value
+      }
+      {
+        line = tolower($0)
+        value = last_number()
+      }
+      line ~ /cell[[:space:]]+type/ && line ~ /instance[[:space:]]+count/ && line ~ /area/ {
+        in_area_table = 1
+        next
+      }
+      in_area_table && NF == 0 {
+        in_area_table = 0
+      }
+      in_area_table && value != "" {
+        if (line ~ /^total/) total_area = value
+        else table_area += value
+      }
+      value != "" && line ~ /area/ && line !~ /cell[[:space:]]+type/ {
+        if (line ~ /total/) total_area = value
+        else if (line ~ /(standard|std).*cell/) std_area = value
+        else if (line ~ /core/) core_area = value
+        else if (area == "") area = value
       }
       END {
-        if (area != "") print "Area: " area
+        if (total_area != "") print "Area: " total_area " um^2"
+        else if (table_area > 0) print "Area: " table_area " um^2"
+        else if (std_area != "") print "Area: " std_area " um^2"
+        else if (core_area != "") print "Area: " core_area " um^2"
+        else if (area != "") print "Area: " area " um^2"
         else print "Area: see " ARGV[1]
       }
     ' "$summary_report" | tee -a "$RESULTS_FILE"
@@ -141,8 +173,40 @@ print_post_route_summary() {
 
   if [[ -f "$power_report" ]]; then
     awk '
-      /Total.*Power/ && total == "" {
-        total = $0
+      function last_number(    i, token, value) {
+        value = ""
+        for (i = 1; i <= NF; i++) {
+          token = $i
+          gsub(/,/, "", token)
+          gsub(/[^0-9.eE+-]/, "", token)
+          if (token ~ /^[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?$/) value = token
+        }
+        return value
+      }
+      function trimmed(text) {
+        sub(/^[[:space:]]+/, "", text)
+        sub(/[[:space:]]+$/, "", text)
+        return text
+      }
+      {
+        line = tolower($0)
+        value = last_number()
+      }
+      line ~ /total[[:space:]]+power/ && value == "" {
+        in_power_table = 1
+        next
+      }
+      in_power_table && NF == 0 {
+        in_power_table = 0
+      }
+      in_power_table && value != "" && total == "" {
+        total = trimmed($0)
+      }
+      value != "" && line ~ /total/ && line ~ /power/ {
+        total = trimmed($0)
+      }
+      value != "" && $1 == "Total" {
+        total = trimmed($0)
       }
       END {
         if (total != "") print "Power: " total

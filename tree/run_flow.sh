@@ -8,6 +8,7 @@ PNR_DIR="$ROOT_DIR/pnr"
 DC_CMD="${DC_SHELL:-dc_shell}"
 INNOVUS_CMD="${INNOVUS:-innovus}"
 RESULTS_FILE="$ROOT_DIR/${DESIGN}_flow_results.txt"
+FLOW_COMPLETE=0
 
 print_section() {
   printf '\n==== %s ====\n' "$1"
@@ -15,6 +16,20 @@ print_section() {
 
 print_result_section() {
   printf '\n==== %s ====\n' "$1" | tee -a "$RESULTS_FILE"
+}
+
+init_results_file() {
+  printf 'Results file: %s\n' "$RESULTS_FILE" | tee "$RESULTS_FILE"
+}
+
+record_failure() {
+  local status=$?
+  if [[ $status -ne 0 && $FLOW_COMPLETE -eq 0 ]]; then
+    {
+      printf '\n==== Flow status ====\n'
+      printf 'FAILED: flow stopped before all summaries completed (exit code %d)\n' "$status"
+    } | tee -a "$RESULTS_FILE"
+  fi
 }
 
 require_file() {
@@ -147,12 +162,14 @@ print_post_route_summary() {
 }
 
 main() {
+  init_results_file
+  trap record_failure EXIT
   run_synthesis
   run_pnr
-  printf 'Results file: %s\n' "$RESULTS_FILE" | tee "$RESULTS_FILE"
   print_area_summary
   print_power_summary
   print_post_route_summary
+  FLOW_COMPLETE=1
 }
 
 main "$@"

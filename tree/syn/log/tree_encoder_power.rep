@@ -6,7 +6,7 @@ Report : power
         -analysis_effort low
 Design : tree_encoder
 Version: V-2023.12-SP5
-Date   : Wed May 13 11:21:49 2026
+Date   : Fri May 15 11:37:55 2026
 ****************************************
 
 
@@ -21,34 +21,6 @@ Wire Load Model Mode: enclosed
 Design        Wire Load Model            Library
 ------------------------------------------------
 tree_encoder           ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-switching_block_k3     ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-switching_block_k2_1   ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-switching_block_k1_3   ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-switching_block_k2_0   ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-switching_block_k1_0   ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-switching_block_k1_1   ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-switching_block_k1_2   ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-sequencing_logic_6     ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-sequencing_logic_5     ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-sequencing_logic_4     ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-sequencing_logic_3     ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-sequencing_logic_2     ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-sequencing_logic_1     ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-sequencing_logic_0     ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_6
-                       ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_5
-                       ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_4
-                       ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_3
-                       ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_2
-                       ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_1
-                       ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-SNPS_CLOCK_GATE_HIGH_sequencing_logic_0_0
-                       ZeroWLM           gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
 
 Global Operating Voltage = 0.8  
@@ -65,12 +37,12 @@ Attributes
 i - Including register clock pin internal power
 
 
-  Cell Internal Power  =  39.7825 uW   (85%)
-  Net Switching Power  =   6.7945 uW   (15%)
+  Cell Internal Power  =  27.3418 uW   (81%)
+  Net Switching Power  =   6.2185 uW   (19%)
                          ---------
-Total Dynamic Power    =  46.5770 uW  (100%)
+Total Dynamic Power    =  33.5603 uW  (100%)
 
-Cell Leakage Power     = 129.4769 nW
+Cell Leakage Power     =  65.3794 nW
 
 
                  Internal         Switching           Leakage            Total
@@ -79,10 +51,10 @@ Power Group      Power            Power               Power              Power  
 io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
-clock_network  3.0658e-02        1.8621e-03           26.9644        3.2547e-02  (  69.68%)  i
-register       2.7167e-03        5.5152e-04           25.5544        3.2938e-03  (   7.05%)
+clock_network  1.4878e-02            0.0000            0.0000        1.4878e-02  (  44.25%)  i
+register       8.0803e-03        9.5115e-04           32.6389        9.0641e-03  (  26.96%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational  6.4077e-03        4.3810e-03           76.5597        1.0865e-02  (  23.26%)
+combinational  4.3837e-03        5.2673e-03           32.7405        9.6838e-03  (  28.80%)
 --------------------------------------------------------------------------------------------------
-Total          3.9782e-02 mW     6.7945e-03 mW       129.0785 nW     4.6706e-02 mW
+Total          2.7342e-02 mW     6.2185e-03 mW        65.3794 nW     3.3626e-02 mW
 1

@@ -1,405 +1,40 @@
  
 ****************************************
-Report : reference
+Report : area
 Design : dwa_encoder
 Version: V-2023.12-SP5
-Date   : Thu Apr 23 16:15:03 2026
+Date   : Fri May 15 11:37:58 2026
 ****************************************
 
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
+Information: Updating design information... (UID-85)
+Library(s) Used:
 
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
+    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C (File: /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/liberty/logic_synth_lvf/gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C.db)
+
+Number of ports:                           22
+Number of nets:                            87
+Number of cells:                           72
+Number of combinational cells:             67
+Number of sequential cells:                 4
+Number of macros/black boxes:               0
+Number of buf/inv:                         12
+Number of references:                      22
+
+Combinational area:                 24.721920
+Buf/Inv area:                        2.004480
+Noncombinational area:               5.094720
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                    29.816640
+Total area:                 undefined
 1
  
 ****************************************
 Report : reference
 Design : dwa_encoder
 Version: V-2023.12-SP5
-Date   : Thu Apr 23 16:15:51 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Thu Apr 23 16:17:25 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Thu Apr 23 16:21:20 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Mon Apr 27 14:41:48 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Mon Apr 27 14:42:59 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Mon Apr 27 15:05:09 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Mon Apr 27 15:06:52 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Mon Apr 27 15:10:13 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Mon Apr 27 16:13:24 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Mon Apr 27 16:20:32 2026
-****************************************
-
-Attributes:
-    b - black box (unknown)
-   bo - allows boundary optimization
-    d - dont_touch
-   mo - map_only
-    h - hierarchical
-    n - noncombinational
-    r - removable
-    s - synthetic operator
-    u - contains unmapped logic
-
-Reference          Library       Unit Area   Count    Total Area   Attributes
------------------------------------------------------------------------------
-**SEQGEN**                        0.000000       3      0.000000  n, u
-*ADD_UNS_OP_1_1_2                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_2_1_3                 0.000000       1      0.000000  s, u
-*ADD_UNS_OP_3_1_3                 0.000000       5      0.000000  s, u
-*ADD_UNS_OP_3_3_3                 0.000000       1      0.000000  s, u
-*ASHR_UNS_UNS_OP_8_32_8           0.000000       1      0.000000  s, u
-*ASH_UNS_UNS_OP_8_3_8             0.000000       1      0.000000  s, u
-*SELECT_OP_2.3_2.1_3              0.000000       1      0.000000  s, u
-*SUB_UNS_OP_4_3_5                 0.000000       1      0.000000  s, u
-GTECH_BUF          gtech          0.000000       3      0.000000  u
-GTECH_NOT          gtech          0.000000       1      0.000000  u
-GTECH_OR2          gtech          0.000000       8      0.000000  u
------------------------------------------------------------------------------
-Total 12 references                                     0.000000
-1
- 
-****************************************
-Report : reference
-Design : dwa_encoder
-Version: V-2023.12-SP5
-Date   : Mon Apr 27 16:29:01 2026
+Date   : Fri May 15 11:37:58 2026
 ****************************************
 
 Attributes:
@@ -417,39 +52,20 @@ Reference          Library       Unit Area   Count    Total Area   Attributes
 -----------------------------------------------------------------------------
 HDBLVT20_ADDF_V1_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  1.336320       3      4.008960  r
-HDBLVT20_AN2_1     gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.334080       1      0.334080  
-HDBLVT20_AO2BB2_0P75
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  1.336320       1      1.336320  r
+HDBLVT20_ADDF_V1_1 gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  1.336320       1      1.336320  r
+HDBLVT20_AO31_1    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.501120       1      0.501120  
-HDBLVT20_AOAI211_0P75
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.417600       2      0.835200  
 HDBLVT20_AOI21_0P75
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.334080       5      1.670400  
+                                  0.334080       2      0.668160  
 HDBLVT20_AOI22_0P75
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.417600       5      2.088000  
-HDBLVT20_AOI22_MM_0P5
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.417600       6      2.505600  
-HDBLVT20_AOI211_0P75
+                                  0.417600      24     10.022400  
+HDBLVT20_AOI211_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.417600       2      0.835200  
-HDBLVT20_AOI221_0P5
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.501120       2      1.002240  
-HDBLVT20_AOI2222_V2_0P5
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.835200       1      0.835200  
-HDBLVT20_AOI2222_V2_1
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.835200       1      0.835200  
-HDBLVT20_EN2_V2_0P5
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.501120       1      0.501120  
 HDBLVT20_EO2_V2_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.501120       3      1.503360  
@@ -458,52 +74,35 @@ HDBLVT20_FDPQ_V2_1 gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 HDBLVT20_INV_0P75  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.167040       9      1.503360  
 HDBLVT20_INV_1     gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.167040       4      0.668160  
-HDBLVT20_MAJI3_1   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.501120       1      0.501120  
-HDBLVT20_ND2B_0P5  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  0.167040       3      0.501120  
+HDBLVT20_ND2B_1    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.334080       1      0.334080  
-HDBLVT20_ND2_1     gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.250560       1      0.250560  
 HDBLVT20_ND2_MM_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.250560       3      0.751680  
+                                  0.250560       1      0.250560  
 HDBLVT20_ND2_MM_1  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.250560       4      1.002240  
-HDBLVT20_ND3_MM_0P5
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  0.250560       5      1.252800  
+HDBLVT20_NR2B_0P5  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.334080       1      0.334080  
 HDBLVT20_NR2_1     gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.250560       2      0.501120  
+                                  0.250560       1      0.250560  
 HDBLVT20_NR2_MM_0P75
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.250560       8      2.004480  
-HDBLVT20_NR3_0P75  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.334080       1      0.334080  
+                                  0.250560       2      0.501120  
 HDBLVT20_OA2BB2_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.501120       3      1.503360  
-HDBLVT20_OAI21_0P5 gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.334080       4      1.336320  
-HDBLVT20_OAI22_MM_0P5
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.417600       3      1.252800  
-HDBLVT20_OAI31_1   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.417600       1      0.417600  
-HDBLVT20_OAI32_1   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.501120       1      0.501120  
-HDBLVT20_OAI211_0P5
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.417600       2      0.835200  
-HDBLVT20_OAI211_0P75
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+HDBLVT20_OA21B_0P5 gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.417600       1      0.417600  
-HDBLVT20_OAI221_0P5
+HDBLVT20_OAI21_MM_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.501120       1      0.501120  
-HDBLVT20_OAI222_0P75
-                   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.668160       1      0.668160  
+                                  0.334080       6      2.004480  
+HDBLVT20_OR2_0P75  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  0.334080       1      0.334080  
+HDBLVT20_TIE0_1    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  0.334080       1      0.334080  
+SNPS_CLOCK_GATE_HIGH_dwa_encoder
+                                  1.336320       1      1.336320  b, h
 -----------------------------------------------------------------------------
-Total 34 references                                    36.832320
+Total 22 references                                    29.816640
 1

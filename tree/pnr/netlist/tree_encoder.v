@@ -1,253 +1,80 @@
 /////////////////////////////////////////////////////////////
 // Created by: Synopsys DC Ultra(TM) in wire load mode
 // Version   : V-2023.12-SP5
-// Date      : Mon Apr 27 16:56:29 2026
+// Date      : Fri May 15 11:37:55 2026
 /////////////////////////////////////////////////////////////
 
 
-module sequencing_logic_6 ( clk, reset, odd, q, q_b );
-  input clk, reset, odd;
-  output q, q_b;
-  wire   n1, n3, n2;
-
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n3), .CK(clk), .QN(n1) );
-  HDBLVT20_INV_1 U3 ( .A(n1), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n1), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n3) );
-endmodule
-
-
-module switching_block_k3 ( clk, reset, x_in, x_out_top, x_out_bot );
-  input [3:0] x_in;
-  output [2:0] x_out_top;
-  output [2:0] x_out_bot;
-  input clk, reset;
-  wire   odd, q, n1, n2;
-
-  sequencing_logic_6 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
-        odd), .q(q) );
-  HDBLVT20_BUF_0P5 U1 ( .A(x_in[3]), .X(x_out_bot[2]) );
-  HDBLVT20_BUF_0P5 U2 ( .A(x_in[3]), .X(x_out_top[2]) );
-  HDBLVT20_OAI21_MM_0P5 U3 ( .A1(q), .A2(n1), .B(n2), .X(x_out_bot[0]) );
-  HDBLVT20_BUF_1 U4 ( .A(x_in[2]), .X(x_out_bot[1]) );
-  HDBLVT20_BUF_1 U5 ( .A(x_in[2]), .X(x_out_top[1]) );
-  HDBLVT20_ND2_1 U6 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
-  HDBLVT20_INV_0P75 U7 ( .A(odd), .X(n1) );
-  HDBLVT20_EO2_V2_1 U8 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_AO21B_1 U9 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
-endmodule
-
-
-module sequencing_logic_5 ( clk, reset, odd, q, q_b );
-  input clk, reset, odd;
-  output q, q_b;
-  wire   n2, n4, n5;
-
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
-endmodule
-
-
-module switching_block_k2_1 ( clk, reset, x_in, x_out_top, x_out_bot );
-  input [2:0] x_in;
-  output [1:0] x_out_top;
-  output [1:0] x_out_bot;
-  input clk, reset;
-  wire   odd, q, n1, n2;
-
-  sequencing_logic_5 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
-        odd), .q(q) );
-  HDBLVT20_BUF_1 U1 ( .A(x_in[2]), .X(x_out_bot[1]) );
-  HDBLVT20_INV_0P75 U2 ( .A(odd), .X(n2) );
-  HDBLVT20_BUF_1 U3 ( .A(x_in[2]), .X(x_out_top[1]) );
-  HDBLVT20_EO2_V2_1 U4 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_ND2_1 U5 ( .A1(x_in[1]), .A2(x_in[0]), .X(n1) );
-  HDBLVT20_AO21B_1 U6 ( .A1(odd), .A2(q), .B(n1), .X(x_out_top[0]) );
-  HDBLVT20_OAI21_MM_0P5 U7 ( .A1(q), .A2(n2), .B(n1), .X(x_out_bot[0]) );
-endmodule
-
-
-module sequencing_logic_3 ( clk, reset, odd, q, q_b );
-  input clk, reset, odd;
-  output q, q_b;
-  wire   n2, n4, n5;
-
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
-endmodule
-
-
-module switching_block_k1_3 ( clk, reset, x_in, x_out_top, x_out_bot );
-  input [1:0] x_in;
-  output [0:0] x_out_top;
-  output [0:0] x_out_bot;
-  input clk, reset;
-  wire   odd, q, n1, n2;
-
-  sequencing_logic_3 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
-        odd), .q(q) );
-  HDBLVT20_ND2_1 U1 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
-  HDBLVT20_INV_0P75 U2 ( .A(odd), .X(n1) );
-  HDBLVT20_EO2_V2_1 U3 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_OAI21_0P5 U4 ( .A1(q), .A2(n1), .B(n2), .X(x_out_bot[0]) );
-  HDBLVT20_AO21B_0P75 U5 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
-endmodule
-
-
-module sequencing_logic_4 ( clk, reset, odd, q, q_b );
-  input clk, reset, odd;
-  output q, q_b;
-  wire   n2, n4, n5;
-
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
-endmodule
-
-
-module switching_block_k2_0 ( clk, reset, x_in, x_out_top, x_out_bot );
-  input [2:0] x_in;
-  output [1:0] x_out_top;
-  output [1:0] x_out_bot;
-  input clk, reset;
-  wire   odd, q, n1, n2;
-
-  sequencing_logic_4 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
-        odd), .q(q) );
-  HDBLVT20_BUF_2 U1 ( .A(x_in[2]), .X(x_out_top[1]) );
-  HDBLVT20_ND2_1 U2 ( .A1(x_in[1]), .A2(x_in[0]), .X(n1) );
-  HDBLVT20_INV_0P75 U3 ( .A(odd), .X(n2) );
-  HDBLVT20_BUF_1 U4 ( .A(x_in[2]), .X(x_out_bot[1]) );
-  HDBLVT20_EO2_V2_1 U5 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_AO21B_1 U6 ( .A1(odd), .A2(q), .B(n1), .X(x_out_top[0]) );
-  HDBLVT20_OAI21_MM_0P5 U7 ( .A1(q), .A2(n2), .B(n1), .X(x_out_bot[0]) );
-endmodule
-
-
-module sequencing_logic_0 ( clk, reset, odd, q, q_b );
-  input clk, reset, odd;
-  output q, q_b;
-  wire   n2, n4, n5;
-
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
-endmodule
-
-
-module switching_block_k1_0 ( clk, reset, x_in, x_out_top, x_out_bot );
-  input [1:0] x_in;
-  output [0:0] x_out_top;
-  output [0:0] x_out_bot;
-  input clk, reset;
-  wire   odd, q, n1, n2;
-
-  sequencing_logic_0 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
-        odd), .q(q) );
-  HDBLVT20_INV_0P75 U1 ( .A(odd), .X(n1) );
-  HDBLVT20_ND2_MM_1 U2 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
-  HDBLVT20_EO2_V2_1 U3 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_OAI21_0P5 U4 ( .A1(q), .A2(n1), .B(n2), .X(x_out_bot[0]) );
-  HDBLVT20_AO21B_0P75 U5 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
-endmodule
-
-
-module sequencing_logic_1 ( clk, reset, odd, q, q_b );
-  input clk, reset, odd;
-  output q, q_b;
-  wire   n2, n4, n5;
-
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
-endmodule
-
-
-module switching_block_k1_1 ( clk, reset, x_in, x_out_top, x_out_bot );
-  input [1:0] x_in;
-  output [0:0] x_out_top;
-  output [0:0] x_out_bot;
-  input clk, reset;
-  wire   odd, q, n1, n2;
-
-  sequencing_logic_1 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
-        odd), .q(q) );
-  HDBLVT20_INV_0P75 U1 ( .A(odd), .X(n1) );
-  HDBLVT20_EO2_V2_1 U2 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_ND2_1 U3 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
-  HDBLVT20_OAI21_0P5 U4 ( .A1(q), .A2(n1), .B(n2), .X(x_out_bot[0]) );
-  HDBLVT20_AO21B_0P75 U5 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
-endmodule
-
-
-module sequencing_logic_2 ( clk, reset, odd, q, q_b );
-  input clk, reset, odd;
-  output q, q_b;
-  wire   n2, n4, n5;
-
-  HDBLVT20_FDPQB_V2_1 seq_q_reg ( .D(n4), .CK(clk), .QN(n5) );
-  HDBLVT20_INV_1 U3 ( .A(n5), .X(q) );
-  HDBLVT20_INV_0P75 U4 ( .A(odd), .X(n2) );
-  HDBLVT20_AOI221_0P5 U5 ( .A1(n5), .A2(n2), .B1(q), .B2(odd), .C(reset), .X(
-        n4) );
-endmodule
-
-
-module switching_block_k1_2 ( clk, reset, x_in, x_out_top, x_out_bot );
-  input [1:0] x_in;
-  output [0:0] x_out_top;
-  output [0:0] x_out_bot;
-  input clk, reset;
-  wire   odd, q, n1, n2;
-
-  sequencing_logic_2 sequencing_logic_inst ( .clk(clk), .reset(reset), .odd(
-        odd), .q(q) );
-  HDBLVT20_INV_0P75 U1 ( .A(odd), .X(n1) );
-  HDBLVT20_ND2_MM_1 U2 ( .A1(x_in[1]), .A2(x_in[0]), .X(n2) );
-  HDBLVT20_EO2_V2_1 U3 ( .A1(x_in[1]), .A2(x_in[0]), .X(odd) );
-  HDBLVT20_OAI21_0P5 U4 ( .A1(q), .A2(n1), .B(n2), .X(x_out_bot[0]) );
-  HDBLVT20_AO21B_0P75 U5 ( .A1(odd), .A2(q), .B(n2), .X(x_out_top[0]) );
-endmodule
-
-
-module tree_encoder ( clk, reset, bin_in, therm_out );
+module tree_encoder ( clk, bin_in, therm_out );
   input [3:0] bin_in;
   output [7:0] therm_out;
-  input clk, reset;
+  input clk;
+  wire   s3_1_q, s2_2_q, s1_4_q, s2_1_q, s1_1_q, s1_2_q, s1_3_q, n1, n2, n11,
+         n12, n13, n14, n16, n17, n18, n19, n20, n21, n22, n23, n24, n25, n26,
+         n27, n28, n29, n30, n31, n32, n33, n34, n35, n36, n37, n38;
 
-  wire   [2:0] s3_1_top;
-  wire   [2:0] s3_1_bot;
-  wire   [1:0] s2_2_top;
-  wire   [1:0] s2_2_bot;
-  wire   [1:0] s2_1_top;
-  wire   [1:0] s2_1_bot;
-
-  switching_block_k3 s3_1 ( .clk(clk), .reset(reset), .x_in(bin_in), 
-        .x_out_top(s3_1_top), .x_out_bot(s3_1_bot) );
-  switching_block_k2_1 s2_2 ( .clk(clk), .reset(reset), .x_in(s3_1_top), 
-        .x_out_top(s2_2_top), .x_out_bot(s2_2_bot) );
-  switching_block_k2_0 s2_1 ( .clk(clk), .reset(reset), .x_in(s3_1_bot), 
-        .x_out_top(s2_1_top), .x_out_bot(s2_1_bot) );
-  switching_block_k1_3 s1_4 ( .clk(clk), .reset(reset), .x_in(s2_2_top), 
-        .x_out_top(therm_out[0]), .x_out_bot(therm_out[1]) );
-  switching_block_k1_2 s1_3 ( .clk(clk), .reset(reset), .x_in(s2_2_bot), 
-        .x_out_top(therm_out[2]), .x_out_bot(therm_out[3]) );
-  switching_block_k1_1 s1_2 ( .clk(clk), .reset(reset), .x_in(s2_1_top), 
-        .x_out_top(therm_out[4]), .x_out_bot(therm_out[5]) );
-  switching_block_k1_0 s1_1 ( .clk(clk), .reset(reset), .x_in(s2_1_bot), 
-        .x_out_top(therm_out[6]), .x_out_bot(therm_out[7]) );
+  HDBLVT20_FDPHQ_1 s3_1_sequencing_logic_inst_seq_q_reg ( .D(n17), .EN(n2), 
+        .CK(clk), .Q(s3_1_q) );
+  HDBLVT20_FDPHQ_1 s1_2_sequencing_logic_inst_seq_q_reg ( .D(n19), .EN(n14), 
+        .CK(clk), .Q(s1_2_q) );
+  HDBLVT20_FDPHQ_1 s1_1_sequencing_logic_inst_seq_q_reg ( .D(n18), .EN(n13), 
+        .CK(clk), .Q(s1_1_q) );
+  HDBLVT20_FDPHQ_1 s1_4_sequencing_logic_inst_seq_q_reg ( .D(n21), .EN(n12), 
+        .CK(clk), .Q(s1_4_q) );
+  HDBLVT20_FDPHQ_1 s1_3_sequencing_logic_inst_seq_q_reg ( .D(n20), .EN(n16), 
+        .CK(clk), .Q(s1_3_q) );
+  HDBLVT20_FDPHQ_1 s2_2_sequencing_logic_inst_seq_q_reg ( .D(n23), .EN(n11), 
+        .CK(clk), .Q(s2_2_q) );
+  HDBLVT20_FDPHQ_1 s2_1_sequencing_logic_inst_seq_q_reg ( .D(n22), .EN(n1), 
+        .CK(clk), .Q(s2_1_q) );
+  HDBLVT20_INV_0P75 U39 ( .A(n16), .X(n34) );
+  HDBLVT20_INV_0P75 U40 ( .A(n13), .X(n37) );
+  HDBLVT20_AOI21_0P75 U41 ( .A1(n1), .A2(n31), .B(n32), .X(n36) );
+  HDBLVT20_AOI21_0P75 U42 ( .A1(n1), .A2(n33), .B(n32), .X(n13) );
+  HDBLVT20_NR2_1 U43 ( .A1(n25), .A2(n31), .X(n26) );
+  HDBLVT20_AOI22_0P75 U44 ( .A1(bin_in[3]), .A2(n23), .B1(s2_2_q), .B2(n38), 
+        .X(n27) );
+  HDBLVT20_INV_0P75 U45 ( .A(n33), .X(n31) );
+  HDBLVT20_INV_0P75 U46 ( .A(s2_1_q), .X(n22) );
+  HDBLVT20_INV_0P75 U47 ( .A(s3_1_q), .X(n17) );
+  HDBLVT20_INV_0P75 U48 ( .A(s2_2_q), .X(n23) );
+  HDBLVT20_INV_0P75 U49 ( .A(n28), .X(n2) );
+  HDBLVT20_INV_0P75 U50 ( .A(s1_3_q), .X(n20) );
+  HDBLVT20_EO2_V2_1 U51 ( .A1(bin_in[1]), .A2(bin_in[0]), .X(n28) );
+  HDBLVT20_INV_1 U52 ( .A(bin_in[2]), .X(n24) );
+  HDBLVT20_EN2_V2_1 U53 ( .A1(bin_in[1]), .A2(n24), .X(n30) );
+  HDBLVT20_OAI221_1 U54 ( .A1(bin_in[2]), .A2(n17), .B1(n24), .B2(s3_1_q), .C(
+        n28), .X(n29) );
+  HDBLVT20_OAI21_MM_0P5 U55 ( .A1(n28), .A2(n30), .B(n29), .X(n11) );
+  HDBLVT20_INV_1 U56 ( .A(n11), .X(n25) );
+  HDBLVT20_INV_1 U57 ( .A(bin_in[3]), .X(n38) );
+  HDBLVT20_OAI22_1 U58 ( .A1(n38), .A2(bin_in[2]), .B1(n24), .B2(bin_in[3]), 
+        .X(n33) );
+  HDBLVT20_AOI21_1 U59 ( .A1(n25), .A2(n27), .B(n26), .X(n16) );
+  HDBLVT20_INV_0P75 U60 ( .A(s1_4_q), .X(n21) );
+  HDBLVT20_OAI21B_1 U61 ( .A1(n11), .A2(n27), .B(n26), .X(n35) );
+  HDBLVT20_INV_1 U62 ( .A(n35), .X(n12) );
+  HDBLVT20_INV_0P75 U63 ( .A(s1_2_q), .X(n19) );
+  HDBLVT20_AOI21B_1 U64 ( .A1(n30), .A2(n2), .B(n29), .X(n1) );
+  HDBLVT20_AOI221_0P5 U65 ( .A1(bin_in[3]), .A2(n22), .B1(n38), .B2(s2_1_q), 
+        .C(n1), .X(n32) );
+  HDBLVT20_INV_1 U66 ( .A(n36), .X(n14) );
+  HDBLVT20_INV_0P75 U67 ( .A(s1_1_q), .X(n18) );
+  HDBLVT20_AOI22_0P75 U68 ( .A1(n16), .A2(n38), .B1(n20), .B2(n34), .X(
+        therm_out[2]) );
+  HDBLVT20_AOI22_0P75 U69 ( .A1(n16), .A2(n38), .B1(s1_3_q), .B2(n34), .X(
+        therm_out[3]) );
+  HDBLVT20_AOI22_0P75 U70 ( .A1(n12), .A2(n38), .B1(n21), .B2(n35), .X(
+        therm_out[0]) );
+  HDBLVT20_AOI22_0P75 U71 ( .A1(n12), .A2(n38), .B1(s1_4_q), .B2(n35), .X(
+        therm_out[1]) );
+  HDBLVT20_AOI22_0P75 U72 ( .A1(n36), .A2(n19), .B1(n38), .B2(n14), .X(
+        therm_out[4]) );
+  HDBLVT20_AOI22_0P75 U73 ( .A1(n36), .A2(s1_2_q), .B1(n38), .B2(n14), .X(
+        therm_out[5]) );
+  HDBLVT20_AOI22_0P75 U74 ( .A1(n13), .A2(n38), .B1(s1_1_q), .B2(n37), .X(
+        therm_out[7]) );
+  HDBLVT20_AOI22_0P75 U75 ( .A1(n13), .A2(n38), .B1(n18), .B2(n37), .X(
+        therm_out[6]) );
 endmodule
 

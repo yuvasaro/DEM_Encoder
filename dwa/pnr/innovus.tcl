@@ -7,3 +7,4 @@ source dcap.tcl
 source route.tcl
 source reportDesign.tcl
 source outputGen.tcl
+exit

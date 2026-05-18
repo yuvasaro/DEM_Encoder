@@ -3,59 +3,105 @@
 
 module encoder_tb;
 
-  parameter lvl = 9; // default: 9-level encoder (0-8)
-  parameter k = $clog2(lvl - 1); // log2 of #bits in thermometer output 
-  parameter T = 10; // clock period (ns)
+  parameter lvl = 9;
+  parameter k = 3;
+  parameter T = 10;
 
   reg clk;
-  reg reset;
-  reg [k:0] bin_in;
-  wire [k:0] extra_lsb_in;
-  wire [2**k-1:0] therm_out;
+  reg [3:0] bin_value;
+  wire [3:0] bin_in;
+  wire [7:0] therm_out;
+  wire [3:0] therm_out_count;
 
   tree_encoder tree_encoder_inst(
     .clk(clk),
-    .reset(reset),
     .bin_in(bin_in),
     .therm_out(therm_out)
   );
 
-  // Convert binary to extra lsb input
   function [k:0] bin_to_extra_lsb;
-    input [k:0] bin_in;
+    input [k:0] bin;
     begin
-      if (bin_in[k])  // bin_in == 2**k: can't fit in k bits, so borrow: (2**k-1) + extra bit
-        bin_to_extra_lsb = {k{1'b1}, 1'b1};
-      else            // bin_in < 2**k: pack into upper k bits, extra LSB = 0
-        bin_to_extra_lsb = {bin_in[k-1:0], 1'b0};
+      if (bin[k])
+        bin_to_extra_lsb = {{k{1'b1}}, 1'b1};
+      else
+        bin_to_extra_lsb = {bin[k-1:0], 1'b0};
     end
   endfunction
 
-  assign extra_lsb_in = bin_to_extra_lsb(bin_in);
+  function [3:0] count_ones;
+    input [7:0] value;
+    integer j;
+    begin
+      count_ones = 0;
+      for (j = 0; j < 8; j = j + 1)
+        count_ones = count_ones + value[j];
+    end
+  endfunction
 
-  // Clock is always running
+  assign bin_in = bin_to_extra_lsb(bin_value);
+  assign therm_out_count = count_ones(therm_out);
+
   initial clk = 0;
   always #(T/2) clk = ~clk;
 
   integer i;
+  integer pattern;
+
+  task initialize_dut_state;
+    input integer state;
+    begin
+      tree_encoder_inst.s3_1.sequencing_logic_inst.seq_q = state[0];
+      tree_encoder_inst.s2_2.sequencing_logic_inst.seq_q = state[1];
+      tree_encoder_inst.s2_1.sequencing_logic_inst.seq_q = state[2];
+      tree_encoder_inst.s1_4.sequencing_logic_inst.seq_q = state[3];
+      tree_encoder_inst.s1_3.sequencing_logic_inst.seq_q = state[4];
+      tree_encoder_inst.s1_2.sequencing_logic_inst.seq_q = state[5];
+      tree_encoder_inst.s1_1.sequencing_logic_inst.seq_q = state[6];
+    end
+  endtask
+
+  always @(negedge clk) begin
+    if (^therm_out === 1'bx) begin
+      $display("ERROR: input=%0d bin_in=%b actual=%b contains unknown bits",
+               bin_value, bin_in, therm_out);
+      $finish;
+    end
+    if (therm_out_count !== bin_value) begin
+      $display("ERROR: input=%0d bin_in=%b expected_ones=%0d actual_ones=%0d actual=%b",
+               bin_value, bin_in, bin_value, therm_out_count, therm_out);
+      $finish;
+    end
+  end
 
   initial begin
     $dumpfile("encoder_tb.vcd");
     $dumpvars(0, encoder_tb);
 
-    reset = 1;
-    bin_in = 0;
+    bin_value = 0;
 
-    #(T*2) reset = 0; // reset after 2 clock cycles
+    for (pattern = 0; pattern < 8; pattern = pattern + 1) begin
+      initialize_dut_state(pattern * 17);
+      repeat (2) @(posedge clk);
 
-    // Wait 5 clock cycles
-    repeat (5) @(posedge clk);
-
-    for (i = 1; i <= 8; i = i + 1) begin
-      bin_in = i;
-      repeat (5) @(posedge clk);
+      for (i = 0; i <= 8; i = i + 1) begin
+        bin_value = i;
+        #1;
+        if (^therm_out === 1'bx) begin
+          $display("ERROR: pattern=%0d input=%0d bin_in=%b actual=%b contains unknown bits",
+                   pattern, i, bin_in, therm_out);
+          $finish;
+        end
+        if (therm_out_count !== i) begin
+          $display("ERROR: pattern=%0d input=%0d bin_in=%b expected_ones=%0d actual_ones=%0d actual=%b",
+                   pattern, i, bin_in, i, therm_out_count, therm_out);
+          $finish;
+        end
+        repeat (5) @(posedge clk);
+      end
     end
 
+    $display("PASS: tested output popcount for all %0d tree encoder levels", lvl);
     $finish;
   end
 

@@ -82,7 +82,7 @@ current_design $top_module
 # Compile
 # Source user compile options
 # ungroup -flatten -all
-compile_ultra -no_autoungroup -timing_high_effort_script -exact_map
+compile_ultra -timing_high_effort_script -exact_map
 
 # Write out design - hierarchical
 current_design $top_module
@@ -92,9 +92,10 @@ change_names -rules verilog -hierarchy
 write -format verilog -hier -output [format "%s%s" $top_module .out.v]
 
 # Write Reports
-redirect [format "%s%s" log/ $top_module _area.rep] {report_area}
+redirect [format "%s%s%s" log/ $top_module _area.rep] {report_area -nosplit}
 redirect -append [format "%s%s%s" log/ $top_module _area.rep] {report_reference}
 redirect [format "%s%s%s" log/ $top_module _power.rep] {report_power}
+redirect [format "%s%s%s" log/ $top_module _clock_gating.rep] {report_clock_gating}
 redirect [format "%s%s%s" log/ $top_module _timing.rep] {report_timing -path full -max_paths 100 -nets -transition_time -capacitance -significant_digits 3 -nosplit}
 
 set in_file [open log/$top_module\_area.rep]
@@ -125,3 +126,4 @@ if { [sizeof_collection $unmapped_designs] != 0 } {
 sh date
 sh uptime
 echo "run_dc.tcl completed successfully"
+exit

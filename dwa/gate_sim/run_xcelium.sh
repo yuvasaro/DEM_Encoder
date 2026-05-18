@@ -111,6 +111,8 @@ find_stdcell_models() {
 
   local root="${STD_CELL_ROOT:-$STD_CELL_ROOT_DEFAULT}"
   local candidates=(
+    "$root/verilog/3.0/gf22nsdllogl20hdl116a.v"
+    "$root/verilog/3.0/gf22nsdllogl20hdl116a.v.gz"
     "$root/verilog/gf22nsdllogl20hdl116a.v"
     "$root/verilog/gf22nsdllogl20hdl116a.v.gz"
     "$root/verilog/5.8/gf22nsdllogl20hdl116a.v"
@@ -146,7 +148,10 @@ if [[ "${#stdcell_files[@]}" -eq 0 ]]; then
   cat >&2 <<EOF
 ERROR: Could not find GF22 standard-cell Verilog models.
 
-Set STD_CELL_VERILOG before running, for example:
+The default checked path is:
+  $STD_CELL_ROOT_DEFAULT/verilog/3.0/gf22nsdllogl20hdl116a.v
+
+If this server uses a different install location, set STD_CELL_VERILOG, for example:
   export STD_CELL_VERILOG=/path/to/gf22nsdllogl20hdl116a.v
 
 The post-PnR netlist instantiates HDBLVT20_* cells, so Xcelium needs

@@ -1,6 +1,9 @@
 *.swp
 *.swo
 **/.simvision/
+**/gate_sim/logs/
+**/gate_sim/outputs/
+**/gate_sim/waves/
 **/compiled
 **/*.vcd
 **/xcelium.d/

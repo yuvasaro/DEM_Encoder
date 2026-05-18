@@ -83,9 +83,40 @@ This sources the setup, floorplan, pin placement, placement, CTS, decap, route, 
 Generated post-route outputs:
 
 - Post-route netlist: `<encoder>/pnr/<encoder>_encoder.pnr.v`
+- Post-route SDF, when Innovus output generation completes: `<encoder>/pnr/<encoder>_encoder_WC.sdf` and `<encoder>/pnr/<encoder>_encoder_BC.sdf`
 - Post-route area summary: `<encoder>/pnr/<encoder>_encoder.post_route.summary.rpt`
 - Post-route power report: `<encoder>/pnr/<encoder>_encoder.post_route.power.rpt`
 - Post-route timing report: `<encoder>/pnr/<encoder>_encoder.post_route.timing.rpt`
+
+
+## Post-PnR Gate-Level Simulation
+
+Cadence Xcelium can run the checked-in post-route Verilog netlists from each
+encoder's `gate_sim/` directory. The netlists instantiate GF22 `HDBLVT20_*`
+standard cells, so point the scripts at the PDK's standard-cell Verilog model
+if auto-detection does not find it:
+
+```sh
+export STD_CELL_VERILOG=/path/to/gf22nsdllogl20hdl116a.v
+
+cd dwa/gate_sim
+./run_xcelium.sh --vectors vectors_smoke.txt --waves
+
+cd ../../tree/gate_sim
+./run_xcelium.sh --vectors vectors_smoke.txt --waves
+```
+
+The scripts automatically annotate `<encoder>/pnr/<encoder>_encoder_WC.sdf`
+when that SDF file is present. Pass `--require-sdf` to fail if SDF is missing,
+or `--no-sdf` for a zero-delay post-PnR smoke test.
+
+Vector files contain one decimal input level per line, from `0` through `8`.
+Each gate simulation writes sampled output vectors under
+`<encoder>/gate_sim/outputs/`.
+
+Note: the current tree encoder netlist has no reset pin, so
+`tree/gate_sim/run_xcelium.sh` defaults to `-initreg 0` through
+`TREE_XRUN_INIT_OPTS` for deterministic no-reset gate simulation.
 
 
 ## Full Synthesis and PNR Flow

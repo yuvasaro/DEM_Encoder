@@ -13,6 +13,7 @@ xrun \
 +xmoverride_timescale \
 -v ../pnr/tree_encoder.pnr.v \
 -v /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/verilog/3.0/gf22nsdllogl20hdl116a.v \
+-v /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/verilog/rtl_primitives.v \
 ./gate_tb.sv \
 +vectors=./vectors_smoke.txt \
 +out=./outputs/tree_encoder_gate_outputs.txt \

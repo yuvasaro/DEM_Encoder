@@ -119,6 +119,34 @@ Note: the current tree encoder netlist has no reset pin, so
 `TREE_XRUN_INIT_OPTS` for deterministic no-reset gate simulation.
 
 
+## Post-Layout Spectre Simulation
+
+Each encoder also has a simple Spectre setup in `<encoder>/spectre/`:
+
+```sh
+cd dwa/spectre
+./run_extract.sh
+./run_spectre.sh
+
+cd ../../tree/spectre
+./run_extract.sh
+./run_spectre.sh
+```
+
+`run_extract.sh` launches Innovus from the corresponding `pnr/` directory,
+restores `route.enc.dat`, and exports SPF/SPEF-style post-route parasitics under
+`<encoder>/spectre/extracted/`.
+
+`run_spectre.sh` runs the local `spectre.scs` deck. Put the GF22 device and
+standard-cell Spectre/CDL includes in `<encoder>/spectre/models.scs` first.
+The smoke stimulus is in `stimulus.scs`; sampled output vectors and VDD current
+are written under `<encoder>/spectre/outputs/`.
+
+Note: the current tree encoder has no reset pin. For Spectre/transistor-level
+simulation, add initial conditions in the tree Spectre deck or add a real reset
+before relying on long vector comparisons.
+
+
 ## Full Synthesis and PNR Flow
 
 Each encoder has a wrapper script that runs synthesis, copies the synthesized netlist into the PNR directory, runs Innovus, and prints a concise summary.

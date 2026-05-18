@@ -1,0 +1,13 @@
+parameters vdd=0.72
+
+VCLK (clk 0) vsource type=pulse val0=0 val1=vdd delay=5n rise=0.02n fall=0.02n width=5n period=10n
+VRESET (reset 0) vsource type=pwl wave=[ 0 vdd 20n vdd 20.02n 0 ]
+
+VTHERM_IN0 (therm_in0 0) vsource type=pwl wave=[ 0 0 31n 0 31.02n vdd 191n vdd 191.02n 0 ]
+VTHERM_IN1 (therm_in1 0) vsource type=pwl wave=[ 0 0 41n 0 41.02n vdd 181n vdd 181.02n 0 ]
+VTHERM_IN2 (therm_in2 0) vsource type=pwl wave=[ 0 0 51n 0 51.02n vdd 171n vdd 171.02n 0 ]
+VTHERM_IN3 (therm_in3 0) vsource type=pwl wave=[ 0 0 61n 0 61.02n vdd 161n vdd 161.02n 0 ]
+VTHERM_IN4 (therm_in4 0) vsource type=pwl wave=[ 0 0 71n 0 71.02n vdd 151n vdd 151.02n 0 ]
+VTHERM_IN5 (therm_in5 0) vsource type=pwl wave=[ 0 0 81n 0 81.02n vdd 141n vdd 141.02n 0 ]
+VTHERM_IN6 (therm_in6 0) vsource type=pwl wave=[ 0 0 91n 0 91.02n vdd 131n vdd 131.02n 0 ]
+VTHERM_IN7 (therm_in7 0) vsource type=pwl wave=[ 0 0 101n 0 101.02n vdd 121n vdd 121.02n 0 ]

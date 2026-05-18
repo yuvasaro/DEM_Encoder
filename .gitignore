@@ -1,9 +1,14 @@
 *.swp
 *.swo
+**/__pycache__/
 **/.simvision/
 **/gate_sim/logs/
 **/gate_sim/outputs/
 **/gate_sim/waves/
+**/spectre/extracted/
+**/spectre/logs/
+**/spectre/outputs/
+**/spectre/psf/
 **/compiled
 **/*.vcd
 **/xcelium.d/

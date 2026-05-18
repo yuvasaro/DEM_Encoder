@@ -1,0 +1,46 @@
+`include "constants.vams"
+`include "disciplines.vams"
+
+module output_sampler(therm_out0, therm_out1, therm_out2, therm_out3,
+                      therm_out4, therm_out5, therm_out6, therm_out7);
+  input therm_out0, therm_out1, therm_out2, therm_out3;
+  input therm_out4, therm_out5, therm_out6, therm_out7;
+  electrical therm_out0, therm_out1, therm_out2, therm_out3;
+  electrical therm_out4, therm_out5, therm_out6, therm_out7;
+
+  parameter real vth = 0.36;
+  parameter real tstart = 24n;
+  parameter real tperiod = 10n;
+  parameter integer cycles = 18;
+
+  integer fd;
+  integer cycle;
+
+  analog begin
+    @(initial_step) begin
+      fd = $fopen("outputs/dwa_encoder_output_vectors.txt", "w");
+      cycle = 0;
+      $fstrobe(fd, "# cycle time_s therm_out[7:0]");
+    end
+
+    @(timer(tstart, tperiod)) begin
+      if (cycle < cycles) begin
+        $fstrobe(fd, "%0d %.12e %d%d%d%d%d%d%d%d",
+                 cycle, $abstime,
+                 (V(therm_out7) > vth) ? 1 : 0,
+                 (V(therm_out6) > vth) ? 1 : 0,
+                 (V(therm_out5) > vth) ? 1 : 0,
+                 (V(therm_out4) > vth) ? 1 : 0,
+                 (V(therm_out3) > vth) ? 1 : 0,
+                 (V(therm_out2) > vth) ? 1 : 0,
+                 (V(therm_out1) > vth) ? 1 : 0,
+                 (V(therm_out0) > vth) ? 1 : 0);
+        cycle = cycle + 1;
+      end
+    end
+
+    @(final_step) begin
+      $fclose(fd);
+    end
+  end
+endmodule

@@ -1,0 +1,19 @@
+simulator lang=spectre
+
+global 0
+parameters vdd=0.72
+
+include "models.scs"
+dspf_include "extracted/tree_encoder.spf"
+ahdl_include "output_sampler.va"
+ahdl_include "supply_sampler.va"
+include "stimulus.scs"
+
+VVDD (vdd_src 0) vsource dc=vdd
+XSUPPLY (vdd_src VDD) supply_sampler tstart=4n tperiod=10n cycles=18
+XOUTSAMPLE (therm_out0 therm_out1 therm_out2 therm_out3 therm_out4 therm_out5 therm_out6 therm_out7) output_sampler vth=0.36 tstart=4n tperiod=10n cycles=18
+XDUT (clk bin_in0 bin_in1 bin_in2 bin_in3 therm_out0 therm_out1 therm_out2 therm_out3 therm_out4 therm_out5 therm_out6 therm_out7 VDD 0) tree_encoder
+
+simOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=25
+saveOptions options save=allpub currents=all
+tran tran stop=200n maxstep=0.2n errpreset=moderate

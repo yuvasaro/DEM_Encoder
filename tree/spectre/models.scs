@@ -1,0 +1,9 @@
+simulator lang=spectre
+
+// Put the GF22 device model include here.
+// include "/path/to/gf22_device_models.scs" section=tt
+
+// Put the GF22 standard-cell Spectre/CDL/SPICE subckt include here.
+// simulator lang=spice
+// .include "/path/to/gf22nsdllogl20hdl116a.cdl"
+// simulator lang=spectre

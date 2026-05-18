@@ -191,7 +191,6 @@ module gate_tb;
     line_no = 0;
     reset = 1'b1;
     therm_in = '0;
-    ref_shift = 3'd0;
 
     if (!$value$plusargs("cycles=%d", max_cycles)) begin
       max_cycles = 128;

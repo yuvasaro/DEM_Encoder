@@ -17,9 +17,7 @@ input_db -type def \
   }
 
 process_technology \
-  -technology_name "9M_2Mx_5Cx_1Jx_1Ox_LBthick" \
-  -technology_corner "nominal" \
-  -technology_library_file "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/PEX/QRC/template/pvtech.lib" \
+  -technology_qct_file "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/nominal/qrcTechFile" \
   -temperature 25.0
 
 extract \

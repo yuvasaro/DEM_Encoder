@@ -8,14 +8,13 @@ Simple server flow:
 ```
 
 `run_extract.sh` restores `../pnr/route.enc.dat` in Innovus and writes
-`extracted/tree_encoder.spf`, `extracted/tree_encoder.spef`,
-`extracted/tree_encoder.pnr.v`, `extracted/tree_encoder.def`, and
-`extracted/tree_encoder.gds2`.
+`extracted/tree_encoder.spef`, `extracted/tree_encoder.pnr.v`,
+`extracted/tree_encoder.def`, and `extracted/tree_encoder.gds2`.
 
-The Spectre deck uses `dspf_include "extracted/tree_encoder.spf"`. If your
-server's Innovus does not support `write_parasitics -format SPF`, generate the
-DSPF/SPF with the signoff extractor or update `spectre.scs` to point at the
-Spectre-readable extracted netlist you want to simulate.
+The Spectre deck uses `dspf_include "extracted/tree_encoder.spf"`. This Innovus
+flow writes SPEF only; generate the DSPF/SPF with the signoff extractor, or
+update `spectre.scs` to point at the Spectre-readable extracted netlist you want
+to simulate.
 
 `run_spectre.sh` runs `spectre.scs`. The smoke stimulus is in `stimulus.scs`,
 and sampled outputs/current are written to `outputs/`.

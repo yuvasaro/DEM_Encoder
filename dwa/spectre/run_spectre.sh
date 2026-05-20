@@ -7,5 +7,5 @@ spectre \
 +escchars \
 -format psfascii \
 -raw psf \
--log logs/dwa_encoder_spectre.log \
++log logs/dwa_encoder_spectre.log \
 spectre.scs

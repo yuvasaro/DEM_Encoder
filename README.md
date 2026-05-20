@@ -144,8 +144,8 @@ referenced by the Spectre deck.
 
 `run_spectre.sh` runs the local `spectre.scs` deck. Put the GF22 device and
 standard-cell Spectre/CDL includes in `<encoder>/spectre/models.scs` first, and
-make sure the DSPF extracted netlist referenced by `dspf_include` exists. The
-smoke stimulus is in `stimulus.scs`; sampled output vectors and VDD current are
+make sure the DSPF extracted netlist included by `spectre.scs` exists. The smoke
+stimulus is in `stimulus.scs`; sampled output vectors and VDD current are
 written under `<encoder>/spectre/outputs/`.
 
 Note: the current tree encoder has no reset pin. For Spectre/transistor-level

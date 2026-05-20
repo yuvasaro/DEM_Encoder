@@ -15,7 +15,7 @@ Simple server flow:
 `run_quantus.sh` runs Quantus on `extracted/tree_encoder.def` using
 `quantus.cmd` and writes `extracted/tree_encoder.dspf`.
 
-The Spectre deck uses `dspf_include "extracted/tree_encoder.dspf"`.
+The Spectre deck includes `extracted/tree_encoder.dspf` in SPICE mode.
 
 `run_spectre.sh` runs `spectre.scs`. The smoke stimulus is in `stimulus.scs`,
 and sampled outputs/current are written to `outputs/`.

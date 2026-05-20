@@ -9,14 +9,12 @@ Simple server flow:
 
 `run_extract.sh` restores `../pnr/route.enc.dat` in Innovus and writes
 `extracted/tree_encoder.spef`, `extracted/tree_encoder.pnr.v`,
-`extracted/tree_encoder.def`, and `extracted/tree_encoder.gds2`. It then runs
-`spefIn` to convert the SPEF and structural netlist into
-`extracted/tree_encoder.spf`.
+`extracted/tree_encoder.def`, and `extracted/tree_encoder.gds2`.
 
-The Spectre deck uses `dspf_include "extracted/tree_encoder.spf"`. If `spefIn`
-rejects `extracted/tree_encoder.pnr.v` as the `-cdl` input, replace that
-argument in `run_extract.sh` with the CDL/SPICE structural netlist for the routed
-design.
+The Spectre deck uses `dspf_include "extracted/tree_encoder.spf"`. This Innovus
+flow writes SPEF only; generate the DSPF/SPF with the signoff extraction or
+conversion tool available on the simulation server, then place it at that path
+or update `spectre.scs`.
 
 `run_spectre.sh` runs `spectre.scs`. The smoke stimulus is in `stimulus.scs`,
 and sampled outputs/current are written to `outputs/`.

@@ -1,9 +1,14 @@
 simulator lang=spectre
 
-// Put the GF22 device model include here.
-// include "/path/to/gf22_device_models.scs" section=tt
+// GF22 device model
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design.scs"
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/fets.lib.scs"
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/paracap.lib.scs"
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/diodenwx.scs"
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/diodepdtw.scs"
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/diodetwx.scs"
 
-// Put the GF22 standard-cell Spectre/CDL/SPICE subckt include here.
-// simulator lang=spice
-// .include "/path/to/gf22nsdllogl20hdl116a.cdl"
-// simulator lang=spectre
+// GF22 standard-cell Spectre/CDL/SPICE subckt
+simulator lang=spice
+.include "stdcell_spx.inc"
+simulator lang=spectre

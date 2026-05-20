@@ -1,7 +1,7 @@
 simulator lang=spectre
 
 // GF22 device model
-include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design.scs" section=tt
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design.scs"
 
 // GF22 standard-cell Spectre/CDL/SPICE subckt
 simulator lang=spice

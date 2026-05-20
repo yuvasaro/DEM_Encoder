@@ -4,7 +4,7 @@ global 0
 parameters vdd=0.72
 
 include "models.scs"
-dspf_include "extracted/tree_encoder.spf"
+dspf_include "extracted/tree_encoder.dspf"
 ahdl_include "output_sampler.va"
 ahdl_include "supply_sampler.va"
 include "stimulus.scs"

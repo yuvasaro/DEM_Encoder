@@ -126,10 +126,12 @@ Each encoder also has a simple Spectre setup in `<encoder>/spectre/`:
 ```sh
 cd dwa/spectre
 ./run_extract.sh
+./run_quantus.sh
 ./run_spectre.sh
 
 cd ../../tree/spectre
 ./run_extract.sh
+./run_quantus.sh
 ./run_spectre.sh
 ```
 
@@ -137,11 +139,12 @@ cd ../../tree/spectre
 restores `route.enc.dat`, and exports SPEF plus layout/netlist snapshots under
 `<encoder>/spectre/extracted/`.
 
+`run_quantus.sh` runs Quantus on the extracted DEF and writes the DSPF file
+referenced by the Spectre deck.
+
 `run_spectre.sh` runs the local `spectre.scs` deck. Put the GF22 device and
 standard-cell Spectre/CDL includes in `<encoder>/spectre/models.scs` first, and
-make sure the DSPF/SPF extracted netlist referenced by `dspf_include` exists.
-The Innovus extraction script writes SPEF only; create the DSPF/SPF with the
-signoff extraction or conversion tool available on the simulation server. The
+make sure the DSPF extracted netlist referenced by `dspf_include` exists. The
 smoke stimulus is in `stimulus.scs`; sampled output vectors and VDD current are
 written under `<encoder>/spectre/outputs/`.
 

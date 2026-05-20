@@ -4,6 +4,7 @@ Simple server flow:
 
 ```sh
 ./run_extract.sh
+./run_quantus.sh
 ./run_spectre.sh
 ```
 
@@ -11,10 +12,10 @@ Simple server flow:
 `extracted/tree_encoder.spef`, `extracted/tree_encoder.pnr.v`,
 `extracted/tree_encoder.def`, and `extracted/tree_encoder.gds2`.
 
-The Spectre deck uses `dspf_include "extracted/tree_encoder.spf"`. This Innovus
-flow writes SPEF only; generate the DSPF/SPF with the signoff extraction or
-conversion tool available on the simulation server, then place it at that path
-or update `spectre.scs`.
+`run_quantus.sh` runs Quantus on `extracted/tree_encoder.def` using
+`quantus.cmd` and writes `extracted/tree_encoder.dspf`.
+
+The Spectre deck uses `dspf_include "extracted/tree_encoder.dspf"`.
 
 `run_spectre.sh` runs `spectre.scs`. The smoke stimulus is in `stimulus.scs`,
 and sampled outputs/current are written to `outputs/`.

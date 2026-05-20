@@ -7,7 +7,6 @@ extraction_setup \
   -array_vias_spacing auto \
   -max_fracture_length infinite \
   -max_fracture_length_unit "MICRONS" \
-  -max_via_array_size "auto" \
   -net_name_space "LAYOUT"
 
 input_db -type def \

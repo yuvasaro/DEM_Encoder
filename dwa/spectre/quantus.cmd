@@ -27,7 +27,7 @@ extract \
 
 output_setup \
   -directory_name "extracted" \
-  -file_name "dwa_encoder.dspf" \
+  -file_name "dwa_encoder" \
   -net_name_space "LAYOUT" \
   -temporary_directory_name "dwa_encoder_quantus"
 

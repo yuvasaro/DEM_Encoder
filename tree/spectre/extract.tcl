@@ -8,7 +8,7 @@ restoreDesign route.enc.dat $design
 setExtractRCMode -engine postRoute
 extractRC
 
-rcOut -spf $outdir/${design}.spf
+write_parasitics -format SPF -output $outdir/${design}.spf
 rcOut -spef $outdir/${design}.spef
 saveNetlist $outdir/${design}.pnr.v
 defOut -netlist -routing $outdir/${design}.def

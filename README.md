@@ -134,13 +134,14 @@ cd ../../tree/spectre
 ```
 
 `run_extract.sh` launches Innovus from the corresponding `pnr/` directory,
-restores `route.enc.dat`, and exports SPF/SPEF-style post-route parasitics under
-`<encoder>/spectre/extracted/`.
+restores `route.enc.dat`, and exports SPF, SPEF, and layout/netlist snapshots
+under `<encoder>/spectre/extracted/`.
 
 `run_spectre.sh` runs the local `spectre.scs` deck. Put the GF22 device and
-standard-cell Spectre/CDL includes in `<encoder>/spectre/models.scs` first.
-The smoke stimulus is in `stimulus.scs`; sampled output vectors and VDD current
-are written under `<encoder>/spectre/outputs/`.
+make sure the DSPF/SPF extracted netlist referenced by `dspf_include` exists
+under `<encoder>/spectre/extracted/`. The smoke stimulus is in `stimulus.scs`;
+sampled output vectors and VDD current are written under
+`<encoder>/spectre/outputs/`.
 
 Note: the current tree encoder has no reset pin. For Spectre/transistor-level
 simulation, add initial conditions in the tree Spectre deck or add a real reset

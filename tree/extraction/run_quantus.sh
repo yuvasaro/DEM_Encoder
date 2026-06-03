@@ -13,11 +13,8 @@ quantus \
 tree_encoder.def
 
 # Convert DSPF bus delimiters from [] to <> for Spectre netlist compatibility.
-in_dspf="tree_encoder.dspf"
-out_dspf="tree_encoder_angle.dspf"
+dspf_file="tree_encoder.dspf"
 
-cp "$in_dspf" "$out_dspf"
+perl -pi -e 's/\[(\d+)\]/<$1>/g; s/^\*\|BUSBIT\s+\[\]/*|BUSBIT <>/;' "$dspf_file"
 
-perl -pi -e 's/\[(\d+)\]/<$1>/g; s/^\*\|BUSBIT\s+\[\]/*|BUSBIT <>/;' "$out_dspf"
-
-echo "Wrote patched DSPF: $out_dspf"
+echo "Patched DSPF bus delimiters in place: $dspf_file"

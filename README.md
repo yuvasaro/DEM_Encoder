@@ -134,8 +134,9 @@ cd ../../tree/extraction
 
 `run_quantus.sh` copies the routed DEF from the corresponding `pnr/` directory
 into the extraction directory, runs Quantus using `quantus.cmd`, and writes the
-local DSPF handoff file. It also writes an `_angle.dspf` copy with bus
-delimiters patched from `[]` to `<>` for Spectre netlist compatibility.
+local DSPF handoff file. After Quantus finishes, the script patches that DSPF
+in place so bus delimiters use `<>` instead of `[]` for Spectre netlist
+compatibility.
 
 
 ## Full Synthesis and PNR Flow

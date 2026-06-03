@@ -10,9 +10,9 @@ Quantus only needs the routed DEF from PNR. Run:
 ```
 
 `run_quantus.sh` copies `../pnr/tree_encoder.def` to `tree_encoder.def`, runs
-Quantus on it using `quantus.cmd`, and writes `tree_encoder.dspf`. It also
-writes `tree_encoder_angle.dspf`, which patches bus delimiters from `[]` to
-`<>` for Spectre netlist compatibility.
+Quantus on it using `quantus.cmd`, and writes `tree_encoder.dspf`. The script
+then patches `tree_encoder.dspf` in place so bus delimiters use `<>` instead of
+`[]` for Spectre netlist compatibility.
 
 The resulting DSPF is the only handoff from this extraction-only directory to
 Spectre simulation.

@@ -8,6 +8,7 @@ module encoder_tb;
   parameter T = 10;
 
   reg clk;
+  reg reset;
   reg [3:0] bin_value;
   wire [3:0] bin_in;
   wire [7:0] therm_out;
@@ -15,6 +16,7 @@ module encoder_tb;
 
   tree_encoder tree_encoder_inst(
     .clk(clk),
+    .reset(reset),
     .bin_in(bin_in),
     .therm_out(therm_out)
   );
@@ -62,12 +64,12 @@ module encoder_tb;
   endtask
 
   always @(negedge clk) begin
-    if (^therm_out === 1'bx) begin
+    if (!reset && ^therm_out === 1'bx) begin
       $display("ERROR: input=%0d bin_in=%b actual=%b contains unknown bits",
                bin_value, bin_in, therm_out);
       $finish;
     end
-    if (therm_out_count !== bin_value) begin
+    if (!reset && therm_out_count !== bin_value) begin
       $display("ERROR: input=%0d bin_in=%b expected_ones=%0d actual_ones=%0d actual=%b",
                bin_value, bin_in, bin_value, therm_out_count, therm_out);
       $finish;
@@ -78,7 +80,12 @@ module encoder_tb;
     $dumpfile("encoder_tb.vcd");
     $dumpvars(0, encoder_tb);
 
+    reset = 1;
     bin_value = 0;
+
+    repeat (2) @(posedge clk);
+    reset = 0;
+    repeat (2) @(posedge clk);
 
     for (pattern = 0; pattern < 8; pattern = pattern + 1) begin
       initialize_dut_state(pattern * 17);

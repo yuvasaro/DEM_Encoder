@@ -9,6 +9,7 @@ module gate_tb;
   localparam time CLK_PERIOD = 10ns;
 
   logic clk;
+  logic reset;
   logic [3:0] bin_in;
   wire [WIDTH-1:0] therm_out;
 
@@ -25,6 +26,7 @@ module gate_tb;
 
   tree_encoder dut (
     .clk(clk),
+    .reset(reset),
     .bin_in(bin_in),
     .therm_out(therm_out)
   );
@@ -119,6 +121,10 @@ module gate_tb;
       bin_in = level_to_bin_in(input_level);
 
       @(negedge clk);
+      if (reset) begin
+        return;
+      end
+
       actual_ones = count_ones(therm_out);
       $fdisplay(output_fd, "%0d %0d %04b %08b", cycle, input_level, bin_in, therm_out);
 
@@ -159,6 +165,7 @@ module gate_tb;
     errors = 0;
     cycle = 0;
     line_no = 0;
+    reset = 1'b1;
     bin_in = 4'd0;
 
     if (!$value$plusargs("cycles=%d", max_cycles)) begin
@@ -187,6 +194,8 @@ module gate_tb;
     end
 
     repeat (3) @(negedge clk);
+    reset = 1'b0;
+    repeat (2) @(negedge clk);
 
     forever begin
       if (have_vectors && max_cycles > 0 && cycle >= max_cycles) begin

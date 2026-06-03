@@ -19,7 +19,5 @@ Input vector files contain one decimal input level per line, from `0` through
 `therm_out` has the requested popcount, and writes sampled vectors to
 `outputs/tree_encoder_gate_outputs.txt`.
 
-Important: `tree_encoder` has no reset pin in the current RTL/post-PnR netlist,
-so `run_xcelium.sh` passes `-initreg 0` by default through
-`TREE_XRUN_INIT_OPTS`. Override that environment variable if your Xcelium setup
-uses a different initialization policy.
+The testbench asserts `reset` before applying vectors, matching the tree RTL and
+post-PnR netlist interface.

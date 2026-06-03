@@ -114,9 +114,8 @@ Vector files contain one decimal input level per line, from `0` through `8`.
 Each gate simulation writes sampled output vectors under
 `<encoder>/gate_sim/outputs/`.
 
-Note: the current tree encoder netlist has no reset pin, so
-`tree/gate_sim/run_xcelium.sh` defaults to `-initreg 0` through
-`TREE_XRUN_INIT_OPTS` for deterministic no-reset gate simulation.
+The tree and DWA gate-level testbenches both assert reset before applying input
+vectors.
 
 
 ## Quantus RC Extraction

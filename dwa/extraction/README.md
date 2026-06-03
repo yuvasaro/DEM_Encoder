@@ -1,24 +1,18 @@
-# DWA Spectre Simulation
+# DWA Quantus RC Extraction
 
-Simple server flow:
+This directory is only for Quantus RC extraction. The goal is to generate the
+DSPF parasitic netlist used by Spectre simulation.
+
+Quantus only needs the routed DEF from PNR. Run:
 
 ```sh
-./run_extract.sh
 ./run_quantus.sh
-./run_spectre.sh
 ```
 
-`run_extract.sh` restores `../pnr/route.enc.dat` in Innovus and writes
-`extracted/dwa_encoder.spef`, `extracted/dwa_encoder.pnr.v`,
-`extracted/dwa_encoder.def`, and `extracted/dwa_encoder.gds2`.
+`run_quantus.sh` copies `../pnr/dwa_encoder.def` to `dwa_encoder.def`, runs
+Quantus on it using `quantus.cmd`, and writes `dwa_encoder.dspf`. It also
+writes `dwa_encoder_angle.dspf`, which patches bus delimiters from `[]` to `<>`
+for Spectre netlist compatibility.
 
-`run_quantus.sh` runs Quantus on `extracted/dwa_encoder.def` using
-`quantus.cmd` and writes `extracted/dwa_encoder.dspf`.
-
-The Spectre deck includes `extracted/dwa_encoder.dspf` in SPICE mode.
-
-`run_spectre.sh` runs `spectre.scs`. The smoke stimulus is in `stimulus.scs`,
-and sampled outputs/current are written to `outputs/`.
-
-Put the GF22 device and standard-cell Spectre/CDL includes in `models.scs`
-before running Spectre.
+The resulting DSPF is the only handoff from this extraction-only directory to
+Spectre simulation.

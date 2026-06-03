@@ -1,8 +1,0 @@
-parameters vdd=0.72
-
-VCLK (clk 0) vsource type=pulse val0=0 val1=vdd delay=5n rise=0.02n fall=0.02n width=5n period=10n
-
-VBIN_IN0 (bin_in0 0) vsource type=pwl wave=[ 0 0 81n 0 81.02n vdd 101n vdd 101.02n 0 ]
-VBIN_IN1 (bin_in1 0) vsource type=pwl wave=[ 0 0 11n 0 11.02n vdd 21n vdd 21.02n 0 31n 0 31.02n vdd 41n vdd 41.02n 0 51n 0 51.02n vdd 61n vdd 61.02n 0 71n 0 71.02n vdd 111n vdd 111.02n 0 121n 0 121.02n vdd 131n vdd 131.02n 0 141n 0 141.02n vdd 151n vdd 151.02n 0 161n 0 161.02n vdd 171n vdd 171.02n 0 ]
-VBIN_IN2 (bin_in2 0) vsource type=pwl wave=[ 0 0 21n 0 21.02n vdd 41n vdd 41.02n 0 61n 0 61.02n vdd 121n vdd 121.02n 0 141n 0 141.02n vdd 161n vdd 161.02n 0 ]
-VBIN_IN3 (bin_in3 0) vsource type=pwl wave=[ 0 0 41n 0 41.02n vdd 141n vdd 141.02n 0 ]

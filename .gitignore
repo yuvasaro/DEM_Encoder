@@ -19,6 +19,7 @@
 **/*.svf
 **/*.log*
 **/*.cmd*
+!**/extraction/quantus.cmd
 **/*.rpt.old
 **/scheduling_file*
 **/.nfs*

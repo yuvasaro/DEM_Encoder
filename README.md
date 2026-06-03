@@ -119,38 +119,24 @@ Note: the current tree encoder netlist has no reset pin, so
 `TREE_XRUN_INIT_OPTS` for deterministic no-reset gate simulation.
 
 
-## Post-Layout Spectre Simulation
+## Quantus RC Extraction
 
-Each encoder also has a simple Spectre setup in `<encoder>/spectre/`:
+Each encoder has a Quantus RC extraction setup in `<encoder>/extraction/`.
+These directories only generate the DSPF parasitic netlist used by Spectre
+simulation.
 
 ```sh
-cd dwa/spectre
-./run_extract.sh
+cd dwa/extraction
 ./run_quantus.sh
-./run_spectre.sh
 
-cd ../../tree/spectre
-./run_extract.sh
+cd ../../tree/extraction
 ./run_quantus.sh
-./run_spectre.sh
 ```
 
-`run_extract.sh` launches Innovus from the corresponding `pnr/` directory,
-restores `route.enc.dat`, and exports SPEF plus layout/netlist snapshots under
-`<encoder>/spectre/extracted/`.
-
-`run_quantus.sh` runs Quantus on the extracted DEF and writes the DSPF file
-referenced by the Spectre deck.
-
-`run_spectre.sh` runs the local `spectre.scs` deck. Put the GF22 device and
-standard-cell Spectre/CDL includes in `<encoder>/spectre/models.scs` first, and
-make sure the DSPF extracted netlist included by `spectre.scs` exists. The smoke
-stimulus is in `stimulus.scs`; sampled output vectors and VDD current are
-written under `<encoder>/spectre/outputs/`.
-
-Note: the current tree encoder has no reset pin. For Spectre/transistor-level
-simulation, add initial conditions in the tree Spectre deck or add a real reset
-before relying on long vector comparisons.
+`run_quantus.sh` copies the routed DEF from the corresponding `pnr/` directory
+into the extraction directory, runs Quantus using `quantus.cmd`, and writes the
+local DSPF handoff file. It also writes an `_angle.dspf` copy with bus
+delimiters patched from `[]` to `<>` for Spectre netlist compatibility.
 
 
 ## Full Synthesis and PNR Flow

@@ -19,8 +19,8 @@ module switching_block(clk, reset, x_in, x_out_top, x_out_bot);
 
   assign odd = x_in[1] ^ x_in[0];
 
-  assign lsb_top = odd ? q : x_in[1];
-  assign lsb_bot = odd ? q_b : x_in[1];
+  assign lsb_top = (x_in[1] & x_in[0]) | (x_in[1] & q) | (x_in[0] & q);
+  assign lsb_bot = (x_in[1] & x_in[0]) | (x_in[1] & q_b) | (x_in[0] & q_b);
 
   generate
     if (k == 1) begin

@@ -71,7 +71,7 @@ run_pnr() {
 
 strip_empty_standard_cell_defs() {
   local netlist="$PNR_DIR/${DESIGN}.pnr.v"
-  local cleaned_netlist="$PNR_DIR/${DESIGN}.pnr.cleaned.v"
+  local cleaned_netlist="${netlist}.tmp"
   require_file "$netlist"
 
   print_section "Removing empty standard-cell definitions"
@@ -109,6 +109,7 @@ strip_empty_standard_cell_defs() {
   ' "$netlist" \
   | perl -0777 -pe "s#(\\*/)\\s*(module[ \\t]+(?:${DESIGN}|SNPS_CLOCK_GATE_HIGH_${DESIGN})\\b)#\$1\n\n\$2#s" \
   > "$cleaned_netlist"
+  mv "$cleaned_netlist" "$netlist"
 }
 
 print_area_summary() {

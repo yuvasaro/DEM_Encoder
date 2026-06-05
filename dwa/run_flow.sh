@@ -69,6 +69,27 @@ run_pnr() {
   )
 }
 
+strip_empty_standard_cell_defs() {
+  local netlist="$PNR_DIR/${DESIGN}.pnr.v"
+  require_file "$netlist"
+
+  print_section "Removing empty standard-cell definitions"
+  perl -0pi -e '
+    s{(^|\n)module\s+HDBLVT20\w*\b.*?endmodule\s*\n?}{
+      my $prefix = $1;
+      my $block = $&;
+      my $body = $block;
+      $body =~ s/^.*?\);\s*//s;
+      $body =~ s/endmodule\s*$//s;
+      $body =~ s{//[^\n]*}{ }g;
+      $body =~ s{/\*.*?\*/}{ }gs;
+      $body =~ s{\b(input|output|inout|wire|supply0|supply1)\b[^;]*;}{ }gs;
+      $body =~ s/\s+//g;
+      $body eq "" ? $prefix : $block;
+    }gex
+  ' "$netlist"
+}
+
 print_area_summary() {
   local area_report="$SYN_DIR/log/${DESIGN}_area.rep"
   require_file "$area_report"
@@ -190,6 +211,7 @@ main() {
   trap record_failure EXIT
   run_synthesis
   run_pnr
+  strip_empty_standard_cell_defs
   print_area_summary
   print_power_summary
   print_post_route_summary

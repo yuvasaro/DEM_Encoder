@@ -112,6 +112,35 @@ strip_empty_standard_cell_defs() {
   mv "$cleaned_netlist" "$netlist"
 }
 
+expose_power_ports() {
+  local netlist="$PNR_DIR/${DESIGN}.pnr.v"
+  require_file "$netlist"
+
+  print_section "Exposing VDD/VSS top-level ports"
+  DESIGN_NAME="$DESIGN" perl -0pi -e '
+    my $design = $ENV{"DESIGN_NAME"};
+    s{
+      module[ \t]+\Q$design\E[ \t]*\((.*?)\);(.*?)endmodule
+    }{
+      my ($ports, $body) = ($1, $2);
+
+      if ($ports !~ /(^|[,\s])VDD([,\s]|$)/) {
+        $ports =~ s/[ \t\r\n]+\z//;
+        $ports .= ",\n\tVDD,\n\tVSS";
+      }
+
+      $body =~ s/^[ \t]*wire[ \t]+VDD[ \t]*;[ \t]*\n//mg;
+      $body =~ s/^[ \t]*wire[ \t]+VSS[ \t]*;[ \t]*\n//mg;
+
+      if ($body !~ /^[ \t]*inout[ \t]+VDD[ \t]*;/m) {
+        $body =~ s{((?:^[ \t]*(?:input|output)[^;]*;[ \t]*\n)+)}{$1   inout VDD;\n   inout VSS;\n}m;
+      }
+
+      "module $design ($ports);$body" . "endmodule";
+    }sex
+  ' "$netlist"
+}
+
 print_area_summary() {
   local area_report="$SYN_DIR/log/${DESIGN}_area.rep"
   require_file "$area_report"
@@ -234,6 +263,7 @@ main() {
   run_synthesis
   run_pnr
   strip_empty_standard_cell_defs
+  expose_power_ports
   print_area_summary
   print_power_summary
   print_post_route_summary

@@ -71,23 +71,44 @@ run_pnr() {
 
 strip_empty_standard_cell_defs() {
   local netlist="$PNR_DIR/${DESIGN}.pnr.v"
+  local cleaned_netlist="$PNR_DIR/${DESIGN}.pnr.cleaned.v"
   require_file "$netlist"
 
   print_section "Removing empty standard-cell definitions"
-  perl -0pi -e '
-    s{(^|\n)module\s+HDBLVT20\w*\b.*?endmodule\s*\n?}{
-      my $prefix = $1;
-      my $block = $&;
-      my $body = $block;
-      $body =~ s/^.*?\);\s*//s;
-      $body =~ s/endmodule\s*$//s;
-      $body =~ s{//[^\n]*}{ }g;
-      $body =~ s{/\*.*?\*/}{ }gs;
-      $body =~ s{\b(input|output|inout|wire|supply0|supply1)\b[^;]*;}{ }gs;
-      $body =~ s/\s+//g;
-      $body eq "" ? $prefix : $block;
-    }gex
-  ' "$netlist"
+  awk '
+    BEGIN { inmod=0; remove=0; buf="" }
+
+    /^[ \t]*module[ \t]+/ {
+      inmod=1
+      buf=$0 ORS
+
+      line=$0
+      sub(/^[ \t]*module[ \t]+/, "", line)
+      split(line, a, /[ \t(]/)
+      name=a[1]
+
+      remove = (name ~ /^HDBLVT20_/)
+      next
+    }
+
+    inmod {
+      buf = buf $0 ORS
+
+      if ($0 ~ /^[ \t]*endmodule/) {
+        if (!remove) {
+          printf "%s", buf
+        }
+        inmod=0
+        remove=0
+        buf=""
+      }
+      next
+    }
+
+    { print }
+  ' "$netlist" \
+  | perl -0777 -pe "s#(\\*/)\\s*(module[ \\t]+(?:${DESIGN}|SNPS_CLOCK_GATE_HIGH_${DESIGN})\\b)#\$1\n\n\$2#s" \
+  > "$cleaned_netlist"
 }
 
 print_area_summary() {

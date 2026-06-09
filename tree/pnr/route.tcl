@@ -22,4 +22,11 @@ optDesign -postRoute -setup -hold
 optDesign -postRoute -drv
 optDesign -postRoute -inc
 
+globalNetConnect VDD -type pgpin -pin VDD -all -verbose
+globalNetConnect VSS -type pgpin -pin VSS -all -verbose
+globalNetConnect VDD -type pgpin -pin VNW_N -all -verbose
+globalNetConnect VSS -type pgpin -pin VPW_P -all -verbose
+globalNetConnect VDD -type tiehi -all -verbose
+globalNetConnect VSS -type tielo -all -verbose
+
 saveDesign route.enc

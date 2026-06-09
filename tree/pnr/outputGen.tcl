@@ -1,7 +1,7 @@
 streamOut ${design}.gds2
 write_lef_abstract ${design}.lef
 defOut -netlist -routing ${design}.def
-saveNetlist ${design}.pnr.v
+saveNetlist ${design}.pnr.v -phys
 
 setAnalysisMode -setup
 set_analysis_view -setup WC_VIEW -hold WC_VIEW

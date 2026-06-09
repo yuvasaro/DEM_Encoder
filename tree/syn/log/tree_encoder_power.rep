@@ -1,12 +1,13 @@
 Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
 Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
  
 ****************************************
 Report : power
         -analysis_effort low
 Design : tree_encoder
 Version: V-2023.12-SP5
-Date   : Fri May 15 11:37:55 2026
+Date   : Fri Jun  5 13:59:16 2026
 ****************************************
 
 
@@ -37,12 +38,12 @@ Attributes
 i - Including register clock pin internal power
 
 
-  Cell Internal Power  =  27.3418 uW   (81%)
-  Net Switching Power  =   6.2185 uW   (19%)
+  Cell Internal Power  =  24.4415 uW   (84%)
+  Net Switching Power  =   4.5438 uW   (16%)
                          ---------
-Total Dynamic Power    =  33.5603 uW  (100%)
+Total Dynamic Power    =  28.9853 uW  (100%)
 
-Cell Leakage Power     =  65.3794 nW
+Cell Leakage Power     =  80.0103 nW
 
 
                  Internal         Switching           Leakage            Total
@@ -51,10 +52,10 @@ Power Group      Power            Power               Power              Power  
 io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
-clock_network  1.4878e-02            0.0000            0.0000        1.4878e-02  (  44.25%)  i
-register       8.0803e-03        9.5115e-04           32.6389        9.0641e-03  (  26.96%)
+clock_network  1.4768e-02            0.0000            0.0000        1.4768e-02  (  50.81%)  i
+register       4.8126e-03        8.5222e-04           32.2470        5.6971e-03  (  19.60%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational  4.3837e-03        5.2673e-03           32.7405        9.6838e-03  (  28.80%)
+combinational  4.8609e-03        3.6916e-03           47.7633        8.6002e-03  (  29.59%)
 --------------------------------------------------------------------------------------------------
-Total          2.7342e-02 mW     6.2185e-03 mW        65.3794 nW     3.3626e-02 mW
+Total          2.4441e-02 mW     4.5438e-03 mW        80.0103 nW     2.9065e-02 mW
 1

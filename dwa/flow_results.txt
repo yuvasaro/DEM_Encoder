@@ -6,21 +6,21 @@ Total: 29.816640
   Combinational: 24.721920
 
 ==== Synthesis power ====
-Dynamic: 24.2234 uW
-Leakage: 76.1368 nW
-  Sequential: 0.0027862 mW
-  Combinational: 1.1153e-02 mW
+Dynamic: 23.8188 uW
+Leakage: 73.6102 nW
+  Sequential: 0.0028842 mW
+  Combinational: 1.0677e-02 mW
 
 ==== Post-route ====
 Area:
-  Standard cells: 48.108 um^2
+  Standard cells: 49.611 um^2
   Standard cells (no physical): 29.984 um^2
   Core: 60.134 um^2
   Chip: 140.314 um^2
-  Utilization: 8.0000e-01
+  Utilization: 8.2500e-01
 Power:
-  Internal: 0.01333115
-  Switching: 0.00925504
-  Leakage: 0.00083490
-  Total: 0.02342109
+  Internal: 0.01333447
+  Switching: 0.00915920
+  Leakage: 0.00083496
+  Total: 0.02332864
 Timing: MET

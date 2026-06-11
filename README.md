@@ -36,6 +36,19 @@ vvp compiled
 gtkwave encoder_tb.vcd encoder_tb.gtkw
 ```
 
+### Combined Random-Sequence Verification
+
+A top-level verification bench compares the DWA and tree encoders on the same
+deterministic random input sequence. It drives input levels from `0` through
+`8`, checks that all levels are covered, verifies the DWA output against an
+independent rotate-left reference model, and checks the expected tree/DWA
+output permutation:
+
+```sh
+cd combined_sim
+./compile_and_run.sh
+```
+
 
 ## Synthesis
 

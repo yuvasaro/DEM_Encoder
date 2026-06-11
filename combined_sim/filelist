@@ -1,0 +1,5 @@
+combined_encoder_random_tb.v
+../dwa/syn/verilog/dwa_encoder.v
+../tree/syn/verilog/sequencing_logic.v
+../tree/syn/verilog/switching_block.v
+../tree/syn/verilog/tree_encoder.v

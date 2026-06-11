@@ -133,13 +133,15 @@ def generate_tree_encoder(levels):
             lines.append("")
 
     # Layer-1 outputs are now 1 bit each, so therm_out is a direct assignment.
-    lines.append("  // Assign therm_out to outputs of rightmost switching blocks")
+    # Bits are ordered from the lowest numbered leaf block at the LSB to the
+    # highest numbered leaf block at the MSB.
+    lines.append("  // Assign therm_out from lowest to highest leaf switching block.")
     n_leaf_blocks = 2 ** (k - 1)
     for j in range(n_leaf_blocks):
-        r = n_leaf_blocks - j
         base = 2 * j
-        lines.append(f"  assign therm_out[{base}] = s1_{r}_top;")
-        lines.append(f"  assign therm_out[{base + 1}] = s1_{r}_bot;")
+        r = j + 1
+        lines.append(f"  assign therm_out[{base}] = s1_{r}_bot;")
+        lines.append(f"  assign therm_out[{base + 1}] = s1_{r}_top;")
 
     lines.append("")
     lines.append("endmodule")
@@ -171,6 +173,7 @@ def generate_testbench(levels):
     lines.append(f"  reg [{k}:0] bin_value;")
     lines.append(f"  wire [{k}:0] bin_in;")
     lines.append(f"  wire [{width - 1}:0] therm_out;")
+    lines.append(f"  wire [{width - 1}:0] expected_leaf_ordered_out;")
     lines.append(f"  wire [{k}:0] therm_out_count;")
     lines.append("")
     lines.append("  tree_encoder tree_encoder_inst(")
@@ -203,6 +206,13 @@ def generate_testbench(levels):
     lines.append("  assign bin_in = bin_to_extra_lsb(bin_value);")
     lines.append("  assign therm_out_count = count_ones(therm_out);")
     lines.append("")
+    lines.append("  // Check that therm_out is laid out from lowest to highest leaf block.")
+    for j in range(2 ** (k - 1)):
+        r = j + 1
+        base = 2 * j
+        lines.append(f"  assign expected_leaf_ordered_out[{base}] = tree_encoder_inst.s1_{r}_bot;")
+        lines.append(f"  assign expected_leaf_ordered_out[{base + 1}] = tree_encoder_inst.s1_{r}_top;")
+    lines.append("")
     lines.append("  initial clk = 0;")
     lines.append("  always #(T/2) clk = ~clk;")
     lines.append("")
@@ -226,6 +236,11 @@ def generate_testbench(levels):
     lines.append("    if (!reset && therm_out_count !== bin_value) begin")
     lines.append("      $display(\"ERROR: input=%0d bin_in=%b expected_ones=%0d actual_ones=%0d actual=%b\",")
     lines.append("               bin_value, bin_in, bin_value, therm_out_count, therm_out);")
+    lines.append("      $finish;")
+    lines.append("    end")
+    lines.append("    if (!reset && therm_out !== expected_leaf_ordered_out) begin")
+    lines.append("      $display(\"ERROR: input=%0d bin_in=%b expected_leaf_ordered=%b actual=%b\",")
+    lines.append("               bin_value, bin_in, expected_leaf_ordered_out, therm_out);")
     lines.append("      $finish;")
     lines.append("    end")
     lines.append("  end")
@@ -256,6 +271,11 @@ def generate_testbench(levels):
     lines.append("        if (therm_out_count !== i) begin")
     lines.append("          $display(\"ERROR: pattern=%0d input=%0d bin_in=%b expected_ones=%0d actual_ones=%0d actual=%b\",")
     lines.append("                   pattern, i, bin_in, i, therm_out_count, therm_out);")
+    lines.append("          $finish;")
+    lines.append("        end")
+    lines.append("        if (therm_out !== expected_leaf_ordered_out) begin")
+    lines.append("          $display(\"ERROR: pattern=%0d input=%0d bin_in=%b expected_leaf_ordered=%b actual=%b\",")
+    lines.append("                   pattern, i, bin_in, expected_leaf_ordered_out, therm_out);")
     lines.append("          $finish;")
     lines.append("        end")
     lines.append("        repeat (5) @(posedge clk);")

@@ -12,6 +12,7 @@ module encoder_tb;
   reg [3:0] bin_value;
   wire [3:0] bin_in;
   wire [7:0] therm_out;
+  wire [7:0] expected_leaf_ordered_out;
   wire [3:0] therm_out_count;
 
   tree_encoder tree_encoder_inst(
@@ -44,6 +45,16 @@ module encoder_tb;
   assign bin_in = bin_to_extra_lsb(bin_value);
   assign therm_out_count = count_ones(therm_out);
 
+  // Check that therm_out is laid out from lowest to highest leaf block.
+  assign expected_leaf_ordered_out[0] = tree_encoder_inst.s1_1_bot;
+  assign expected_leaf_ordered_out[1] = tree_encoder_inst.s1_1_top;
+  assign expected_leaf_ordered_out[2] = tree_encoder_inst.s1_2_bot;
+  assign expected_leaf_ordered_out[3] = tree_encoder_inst.s1_2_top;
+  assign expected_leaf_ordered_out[4] = tree_encoder_inst.s1_3_bot;
+  assign expected_leaf_ordered_out[5] = tree_encoder_inst.s1_3_top;
+  assign expected_leaf_ordered_out[6] = tree_encoder_inst.s1_4_bot;
+  assign expected_leaf_ordered_out[7] = tree_encoder_inst.s1_4_top;
+
   initial clk = 0;
   always #(T/2) clk = ~clk;
 
@@ -74,6 +85,11 @@ module encoder_tb;
                bin_value, bin_in, bin_value, therm_out_count, therm_out);
       $finish;
     end
+    if (!reset && therm_out !== expected_leaf_ordered_out) begin
+      $display("ERROR: input=%0d bin_in=%b expected_leaf_ordered=%b actual=%b",
+               bin_value, bin_in, expected_leaf_ordered_out, therm_out);
+      $finish;
+    end
   end
 
   initial begin
@@ -102,6 +118,11 @@ module encoder_tb;
         if (therm_out_count !== i) begin
           $display("ERROR: pattern=%0d input=%0d bin_in=%b expected_ones=%0d actual_ones=%0d actual=%b",
                    pattern, i, bin_in, i, therm_out_count, therm_out);
+          $finish;
+        end
+        if (therm_out !== expected_leaf_ordered_out) begin
+          $display("ERROR: pattern=%0d input=%0d bin_in=%b expected_leaf_ordered=%b actual=%b",
+                   pattern, i, bin_in, expected_leaf_ordered_out, therm_out);
           $finish;
         end
         repeat (5) @(posedge clk);

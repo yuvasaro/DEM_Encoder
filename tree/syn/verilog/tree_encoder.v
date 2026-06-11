@@ -79,14 +79,14 @@ module tree_encoder(clk, reset, bin_in, therm_out);
     .x_out_bot(s1_1_bot)
   );
 
-  // Assign therm_out to outputs of rightmost switching blocks
-  assign therm_out[0] = s1_4_top;
-  assign therm_out[1] = s1_4_bot;
-  assign therm_out[2] = s1_3_top;
-  assign therm_out[3] = s1_3_bot;
-  assign therm_out[4] = s1_2_top;
-  assign therm_out[5] = s1_2_bot;
-  assign therm_out[6] = s1_1_top;
-  assign therm_out[7] = s1_1_bot;
+  // Assign therm_out from lowest to highest leaf switching block.
+  assign therm_out[0] = s1_1_bot;
+  assign therm_out[1] = s1_1_top;
+  assign therm_out[2] = s1_2_bot;
+  assign therm_out[3] = s1_2_top;
+  assign therm_out[4] = s1_3_bot;
+  assign therm_out[5] = s1_3_top;
+  assign therm_out[6] = s1_4_bot;
+  assign therm_out[7] = s1_4_top;
 
 endmodule

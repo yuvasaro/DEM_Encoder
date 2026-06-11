@@ -167,7 +167,7 @@ module combined_encoder_random_tb;
     @(negedge clk);
     reset = 0;
 
-    for (sample_idx = 0; sample_idx < NUM_RANDOM_SAMPLES; ) begin
+    while (sample_idx < NUM_RANDOM_SAMPLES) begin
       random_level = $random(seed);
       random_level = random_level & 32'h7fffffff;
       random_level = random_level % 9;

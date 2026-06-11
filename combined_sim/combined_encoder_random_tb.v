@@ -93,17 +93,19 @@ module combined_encoder_random_tb;
   assign ref_shift_inc = dwa_ones_count[k-1:0];
   assign expected_dwa_out = rotate_left(dwa_therm_in, ref_shift);
 
-  // Permutation expected by the tree encoder bit order:
+  // Permutation expected by the tree encoder bit order. DWA output sequence
+  // index 1 maps to Verilog bit [0], while tree output sequence index 1 maps
+  // to Verilog bit [7] in the checked-in tree RTL.
   // DWA_1=TS_1, DWA_2=TS_5, DWA_3=TS_3, DWA_4=TS_7,
   // DWA_5=TS_2, DWA_6=TS_6, DWA_7=TS_4, DWA_8=TS_8.
-  assign mapped_tree_out[0] = tree_therm_out[0];
-  assign mapped_tree_out[1] = tree_therm_out[4];
-  assign mapped_tree_out[2] = tree_therm_out[2];
-  assign mapped_tree_out[3] = tree_therm_out[6];
-  assign mapped_tree_out[4] = tree_therm_out[1];
-  assign mapped_tree_out[5] = tree_therm_out[5];
-  assign mapped_tree_out[6] = tree_therm_out[3];
-  assign mapped_tree_out[7] = tree_therm_out[7];
+  assign mapped_tree_out[0] = tree_therm_out[7];
+  assign mapped_tree_out[1] = tree_therm_out[3];
+  assign mapped_tree_out[2] = tree_therm_out[5];
+  assign mapped_tree_out[3] = tree_therm_out[1];
+  assign mapped_tree_out[4] = tree_therm_out[6];
+  assign mapped_tree_out[5] = tree_therm_out[2];
+  assign mapped_tree_out[6] = tree_therm_out[4];
+  assign mapped_tree_out[7] = tree_therm_out[0];
 
   initial clk = 0;
   always #(T/2) clk = ~clk;

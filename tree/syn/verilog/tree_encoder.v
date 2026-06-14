@@ -4,6 +4,7 @@ module tree_encoder(clk, reset, bin_in, therm_out);
 
   input clk;
   input reset;
+  // Extra-LSB encoded input: c = a0 + a1 + 2*a2 + 4*a3.
   input [3:0] bin_in;
   output [7:0] therm_out;
 

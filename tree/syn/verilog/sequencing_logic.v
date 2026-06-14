@@ -15,7 +15,7 @@ module sequencing_logic(clk, reset, odd, q, q_b);
 
   always @(posedge clk) begin
     if (reset) seq_q <= 0;
-    else if (odd) seq_q <= !seq_q;
+    else seq_q <= seq_q ^ odd;
   end
 
 endmodule

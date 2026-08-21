@@ -9,57 +9,11 @@ Report : timing
         -capacitance
 Design : tree_encoder
 Version: V-2023.12-SP5
-Date   : Fri Jun  5 13:59:16 2026
+Date   : Tue Jun 16 10:56:56 2026
 ****************************************
 
 Operating Conditions: TT_0P80V_0P00V_0P00V_0P00V_25C   Library: gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 Wire Load Model Mode: enclosed
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: therm_out[1]
-            (output port clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U95/X (HDBLVT20_AO21B_1)                                                 0.014     0.023      0.054 f
-  n53 (net)                                             2        0.001               0.000      0.054 f
-  U85/X (HDBLVT20_NR2_1)                                                   0.017     0.018      0.072 r
-  n65 (net)                                             3        0.001               0.000      0.072 r
-  U79/X (HDBLVT20_INV_0P75)                                                0.011     0.012      0.084 f
-  n54 (net)                                             2        0.001               0.000      0.084 f
-  U97/X (HDBLVT20_AOI21_1)                                                 0.015     0.016      0.101 r
-  n55 (net)                                             2        0.001               0.000      0.101 r
-  U72/X (HDBLVT20_ND2_MM_1)                                                0.017     0.016      0.117 f
-  n76 (net)                                             3        0.001               0.000      0.117 f
-  U104/X (HDBLVT20_ND2B_1)                                                 0.010     0.012      0.129 r
-  n78 (net)                                             2        0.001               0.000      0.129 r
-  U105/X (HDBLVT20_ND2_MM_0P5)                                             0.007     0.010      0.139 f
-  therm_out[1] (net)                                    1        0.000               0.000      0.139 f
-  therm_out[1] (out)                                                       0.007     0.000      0.139 f
-  data arrival time                                                                             0.139
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  output external delay                                                             -0.200      0.800
-  data required time                                                                            0.800
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.800
-  data arrival time                                                                            -0.139
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.661
-
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
               (rising edge-triggered flip-flop clocked by clk)
@@ -72,79 +26,33 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U95/X (HDBLVT20_AO21B_1)                                                 0.014     0.023      0.054 f
-  n53 (net)                                             2        0.001               0.000      0.054 f
-  U85/X (HDBLVT20_NR2_1)                                                   0.017     0.018      0.072 r
-  n65 (net)                                             3        0.001               0.000      0.072 r
-  U79/X (HDBLVT20_INV_0P75)                                                0.011     0.012      0.084 f
-  n54 (net)                                             2        0.001               0.000      0.084 f
-  U97/X (HDBLVT20_AOI21_1)                                                 0.015     0.016      0.101 r
-  n55 (net)                                             2        0.001               0.000      0.101 r
-  U65/X (HDBLVT20_NR2_MM_1)                                                0.014     0.015      0.116 f
-  n79 (net)                                             2        0.001               0.000      0.116 f
-  U98/X (HDBLVT20_INV_1)                                                   0.011     0.012      0.128 r
-  n75 (net)                                             3        0.001               0.000      0.128 r
-  U116/X (HDBLVT20_AO21B_0P75)                                             0.006     0.008      0.137 f
-  therm_out[0] (net)                                    1        0.000               0.000      0.137 f
-  therm_out[0] (out)                                                       0.006     0.000      0.137 f
-  data arrival time                                                                             0.137
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U34/X (HDBLVT20_OAI21_0P5)                                                 0.053     0.037      0.077 f
+  n34 (net)                                               2        0.002               0.000      0.077 f
+  U53/X (HDBLVT20_MAJI3_1)                                                   0.032     0.039      0.116 r
+  n47 (net)                                               2        0.002               0.000      0.116 r
+  U58/CO (HDBLVT20_ADDF_V1_0P5)                                              0.013     0.043      0.159 r
+  n41 (net)                                               1        0.000               0.000      0.159 r
+  U59/X (HDBLVT20_INV_0P75)                                                  0.005     0.006      0.166 f
+  therm_out[0] (net)                                      1        0.000               0.000      0.166 f
+  therm_out[0] (out)                                                         0.005     0.000      0.166 f
+  data arrival time                                                                               0.166
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  output external delay                                                             -0.200      0.800
-  data required time                                                                            0.800
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.800
-  data arrival time                                                                            -0.137
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.663
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: therm_out[7]
-            (output port clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U94/X (HDBLVT20_OAI211_1)                                                0.030     0.028      0.057 f
-  n62 (net)                                             3        0.002               0.000      0.057 f
-  U108/X (HDBLVT20_NR2B_V1_1)                                              0.010     0.023      0.079 f
-  n68 (net)                                             3        0.001               0.000      0.079 f
-  U109/X (HDBLVT20_NR3_0P75)                                               0.033     0.027      0.107 r
-  n73 (net)                                             4        0.002               0.000      0.107 r
-  U111/X (HDBLVT20_OAI21_0P5)                                              0.012     0.018      0.124 f
-  therm_out[7] (net)                                    1        0.000               0.000      0.124 f
-  therm_out[7] (out)                                                       0.012     0.000      0.124 f
-  data arrival time                                                                             0.124
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  output external delay                                                             -0.200      0.800
-  data required time                                                                            0.800
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.800
-  data arrival time                                                                            -0.124
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.676
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  output external delay                                                               -0.200      0.800
+  data required time                                                                              0.800
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.800
+  data arrival time                                                                              -0.166
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.634
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
@@ -158,75 +66,33 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U94/X (HDBLVT20_OAI211_1)                                                0.030     0.028      0.057 f
-  n62 (net)                                             3        0.002               0.000      0.057 f
-  U108/X (HDBLVT20_NR2B_V1_1)                                              0.010     0.023      0.079 f
-  n68 (net)                                             3        0.001               0.000      0.079 f
-  U109/X (HDBLVT20_NR3_0P75)                                               0.033     0.027      0.107 r
-  n73 (net)                                             4        0.002               0.000      0.107 r
-  U113/X (HDBLVT20_OAI21_0P5)                                              0.012     0.018      0.124 f
-  therm_out[6] (net)                                    1        0.000               0.000      0.124 f
-  therm_out[6] (out)                                                       0.012     0.000      0.124 f
-  data arrival time                                                                             0.124
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U43/X (HDBLVT20_INV_0P75)                                                  0.009     0.010      0.050 f
+  n29 (net)                                               2        0.001               0.000      0.050 f
+  U51/X (HDBLVT20_OAI21_MM_0P5)                                              0.032     0.026      0.076 r
+  n38 (net)                                               2        0.002               0.000      0.076 r
+  U55/CO (HDBLVT20_ADDF_V1_0P5)                                              0.023     0.052      0.128 r
+  n45 (net)                                               2        0.002               0.000      0.128 r
+  U60/CO (HDBLVT20_ADDF_V1_0P5)                                              0.009     0.036      0.164 r
+  therm_out[6] (net)                                      1        0.000               0.000      0.164 r
+  therm_out[6] (out)                                                         0.009     0.000      0.164 r
+  data arrival time                                                                               0.164
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  output external delay                                                             -0.200      0.800
-  data required time                                                                            0.800
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.800
-  data arrival time                                                                            -0.124
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.676
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: therm_out[3]
-            (output port clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U95/X (HDBLVT20_AO21B_1)                                                 0.014     0.023      0.054 f
-  n53 (net)                                             2        0.001               0.000      0.054 f
-  U85/X (HDBLVT20_NR2_1)                                                   0.017     0.018      0.072 r
-  n65 (net)                                             3        0.001               0.000      0.072 r
-  U100/X (HDBLVT20_OAI21_MM_0P5)                                           0.015     0.017      0.090 f
-  n59 (net)                                             2        0.001               0.000      0.090 f
-  U75/X (HDBLVT20_NR2_1)                                                   0.020     0.020      0.109 r
-  n71 (net)                                             4        0.002               0.000      0.109 r
-  U101/X (HDBLVT20_OAI21_0P5)                                              0.010     0.015      0.124 f
-  therm_out[3] (net)                                    1        0.000               0.000      0.124 f
-  therm_out[3] (out)                                                       0.010     0.000      0.124 f
-  data arrival time                                                                             0.124
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  output external delay                                                             -0.200      0.800
-  data required time                                                                            0.800
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.800
-  data arrival time                                                                            -0.124
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.676
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  output external delay                                                               -0.200      0.800
+  data required time                                                                              0.800
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.800
+  data arrival time                                                                              -0.164
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.636
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
@@ -240,77 +106,31 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U95/X (HDBLVT20_AO21B_1)                                                 0.014     0.023      0.054 f
-  n53 (net)                                             2        0.001               0.000      0.054 f
-  U85/X (HDBLVT20_NR2_1)                                                   0.017     0.018      0.072 r
-  n65 (net)                                             3        0.001               0.000      0.072 r
-  U100/X (HDBLVT20_OAI21_MM_0P5)                                           0.015     0.017      0.090 f
-  n59 (net)                                             2        0.001               0.000      0.090 f
-  U75/X (HDBLVT20_NR2_1)                                                   0.020     0.020      0.109 r
-  n71 (net)                                             4        0.002               0.000      0.109 r
-  U103/X (HDBLVT20_OAI21_0P5)                                              0.010     0.015      0.124 f
-  therm_out[2] (net)                                    1        0.000               0.000      0.124 f
-  therm_out[2] (out)                                                       0.010     0.000      0.124 f
-  data arrival time                                                                             0.124
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U34/X (HDBLVT20_OAI21_0P5)                                                 0.053     0.037      0.077 f
+  n34 (net)                                               2        0.002               0.000      0.077 f
+  U54/CO (HDBLVT20_ADDF_V1_0P5)                                              0.025     0.051      0.128 f
+  n44 (net)                                               2        0.002               0.000      0.128 f
+  U57/CO (HDBLVT20_ADDF_V1_0P5)                                              0.008     0.029      0.157 f
+  therm_out[2] (net)                                      1        0.000               0.000      0.157 f
+  therm_out[2] (out)                                                         0.008     0.000      0.157 f
+  data arrival time                                                                               0.157
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  output external delay                                                             -0.200      0.800
-  data required time                                                                            0.800
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.800
-  data arrival time                                                                            -0.124
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.676
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: therm_out[5]
-            (output port clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U94/X (HDBLVT20_OAI211_1)                                                0.030     0.028      0.057 f
-  n62 (net)                                             3        0.002               0.000      0.057 f
-  U86/X (HDBLVT20_ND2_MM_1)                                                0.015     0.018      0.074 r
-  n56 (net)                                             2        0.001               0.000      0.074 r
-  U83/X (HDBLVT20_ND3_MM_0P5)                                              0.027     0.024      0.098 f
-  n77 (net)                                             3        0.001               0.000      0.098 f
-  U106/X (HDBLVT20_ND2B_1)                                                 0.012     0.014      0.112 r
-  n80 (net)                                             2        0.001               0.000      0.112 r
-  U107/X (HDBLVT20_ND2_MM_0P5)                                             0.008     0.011      0.123 f
-  therm_out[5] (net)                                    1        0.000               0.000      0.123 f
-  therm_out[5] (out)                                                       0.008     0.000      0.123 f
-  data arrival time                                                                             0.123
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  output external delay                                                             -0.200      0.800
-  data required time                                                                            0.800
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.800
-  data arrival time                                                                            -0.123
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.677
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  output external delay                                                               -0.200      0.800
+  data required time                                                                              0.800
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.800
+  data arrival time                                                                              -0.157
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.643
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
@@ -324,33 +144,191 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U94/X (HDBLVT20_OAI211_1)                                                0.030     0.028      0.057 f
-  n62 (net)                                             3        0.002               0.000      0.057 f
-  U86/X (HDBLVT20_ND2_MM_1)                                                0.015     0.018      0.074 r
-  n56 (net)                                             2        0.001               0.000      0.074 r
-  U83/X (HDBLVT20_ND3_MM_0P5)                                              0.027     0.024      0.098 f
-  n77 (net)                                             3        0.001               0.000      0.098 f
-  U117/X (HDBLVT20_AO21_0P5)                                               0.006     0.022      0.120 f
-  therm_out[4] (net)                                    1        0.000               0.000      0.120 f
-  therm_out[4] (out)                                                       0.006     0.000      0.120 f
-  data arrival time                                                                             0.120
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.010     0.046      0.046 f
+  s3_1_q (net)                                            3        0.001               0.000      0.046 f
+  U43/X (HDBLVT20_INV_0P75)                                                  0.009     0.010      0.056 r
+  n29 (net)                                               2        0.001               0.000      0.056 r
+  U51/X (HDBLVT20_OAI21_MM_0P5)                                              0.026     0.021      0.077 f
+  n38 (net)                                               2        0.002               0.000      0.077 f
+  U56/X (HDBLVT20_MAJI3_1)                                                   0.029     0.031      0.108 r
+  n50 (net)                                               2        0.002               0.000      0.108 r
+  U61/CO (HDBLVT20_ADDF_V1_0P5)                                              0.013     0.042      0.150 r
+  n43 (net)                                               1        0.000               0.000      0.150 r
+  U62/X (HDBLVT20_INV_0P75)                                                  0.005     0.006      0.157 f
+  therm_out[4] (net)                                      1        0.000               0.000      0.157 f
+  therm_out[4] (out)                                                         0.005     0.000      0.157 f
+  data arrival time                                                                               0.157
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  output external delay                                                             -0.200      0.800
-  data required time                                                                            0.800
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.800
-  data arrival time                                                                            -0.120
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.680
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  output external delay                                                               -0.200      0.800
+  data required time                                                                              0.800
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.800
+  data arrival time                                                                              -0.157
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.643
+
+
+  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: therm_out[7]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U43/X (HDBLVT20_INV_0P75)                                                  0.009     0.010      0.050 f
+  n29 (net)                                               2        0.001               0.000      0.050 f
+  U51/X (HDBLVT20_OAI21_MM_0P5)                                              0.032     0.026      0.076 r
+  n38 (net)                                               2        0.002               0.000      0.076 r
+  U55/CO (HDBLVT20_ADDF_V1_0P5)                                              0.023     0.052      0.128 r
+  n45 (net)                                               2        0.002               0.000      0.128 r
+  U64/X (HDBLVT20_MAJ3_0P5)                                                  0.007     0.027      0.155 r
+  therm_out[7] (net)                                      1        0.000               0.000      0.155 r
+  therm_out[7] (out)                                                         0.007     0.000      0.155 r
+  data arrival time                                                                               0.155
+
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  output external delay                                                               -0.200      0.800
+  data required time                                                                              0.800
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.800
+  data arrival time                                                                              -0.155
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.645
+
+
+  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: therm_out[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U34/X (HDBLVT20_OAI21_0P5)                                                 0.053     0.037      0.077 f
+  n34 (net)                                               2        0.002               0.000      0.077 f
+  U54/CO (HDBLVT20_ADDF_V1_0P5)                                              0.025     0.051      0.128 f
+  n44 (net)                                               2        0.002               0.000      0.128 f
+  U63/X (HDBLVT20_MAJ3_0P5)                                                  0.007     0.023      0.151 f
+  therm_out[3] (net)                                      1        0.000               0.000      0.151 f
+  therm_out[3] (out)                                                         0.007     0.000      0.151 f
+  data arrival time                                                                               0.151
+
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  output external delay                                                               -0.200      0.800
+  data required time                                                                              0.800
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.800
+  data arrival time                                                                              -0.151
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.649
+
+
+  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: therm_out[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U34/X (HDBLVT20_OAI21_0P5)                                                 0.053     0.037      0.077 f
+  n34 (net)                                               2        0.002               0.000      0.077 f
+  U53/X (HDBLVT20_MAJI3_1)                                                   0.032     0.039      0.116 r
+  n47 (net)                                               2        0.002               0.000      0.116 r
+  U66/X (HDBLVT20_MAJI3_1)                                                   0.011     0.015      0.131 f
+  therm_out[1] (net)                                      1        0.000               0.000      0.131 f
+  therm_out[1] (out)                                                         0.011     0.000      0.131 f
+  data arrival time                                                                               0.131
+
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  output external delay                                                               -0.200      0.800
+  data required time                                                                              0.800
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.800
+  data arrival time                                                                              -0.131
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.669
+
+
+  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: therm_out[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.010     0.046      0.046 f
+  s3_1_q (net)                                            3        0.001               0.000      0.046 f
+  U43/X (HDBLVT20_INV_0P75)                                                  0.009     0.010      0.056 r
+  n29 (net)                                               2        0.001               0.000      0.056 r
+  U51/X (HDBLVT20_OAI21_MM_0P5)                                              0.026     0.021      0.077 f
+  n38 (net)                                               2        0.002               0.000      0.077 f
+  U56/X (HDBLVT20_MAJI3_1)                                                   0.029     0.031      0.108 r
+  n50 (net)                                               2        0.002               0.000      0.108 r
+  U68/X (HDBLVT20_MAJI3_1)                                                   0.011     0.015      0.123 f
+  therm_out[5] (net)                                      1        0.000               0.000      0.123 f
+  therm_out[5] (out)                                                         0.011     0.000      0.123 f
+  data arrival time                                                                               0.123
+
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  output external delay                                                               -0.200      0.800
+  data required time                                                                              0.800
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.800
+  data arrival time                                                                              -0.123
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.677
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
@@ -364,263 +342,36 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U95/X (HDBLVT20_AO21B_1)                                                 0.014     0.023      0.054 f
-  n53 (net)                                             2        0.001               0.000      0.054 f
-  U85/X (HDBLVT20_NR2_1)                                                   0.017     0.018      0.072 r
-  n65 (net)                                             3        0.001               0.000      0.072 r
-  U79/X (HDBLVT20_INV_0P75)                                                0.011     0.012      0.084 f
-  n54 (net)                                             2        0.001               0.000      0.084 f
-  U97/X (HDBLVT20_AOI21_1)                                                 0.015     0.016      0.101 r
-  n55 (net)                                             2        0.001               0.000      0.101 r
-  U65/X (HDBLVT20_NR2_MM_1)                                                0.014     0.015      0.116 f
-  n79 (net)                                             2        0.001               0.000      0.116 f
-  U98/X (HDBLVT20_INV_1)                                                   0.011     0.012      0.128 r
-  n75 (net)                                             3        0.001               0.000      0.128 r
-  U69/X (HDBLVT20_AOI21_0P75)                                              0.019     0.017      0.146 f
-  n2 (net)                                              1        0.001               0.000      0.146 f
-  s1_4_sequencing_logic_inst_seq_q_reg/EN (HDBLVT20_FDPHQ_1)               0.019     0.000      0.146 f
-  data arrival time                                                                             0.146
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U43/X (HDBLVT20_INV_0P75)                                                  0.009     0.010      0.050 f
+  n29 (net)                                               2        0.001               0.000      0.050 f
+  U51/X (HDBLVT20_OAI21_MM_0P5)                                              0.032     0.026      0.076 r
+  n38 (net)                                               2        0.002               0.000      0.076 r
+  U55/CO (HDBLVT20_ADDF_V1_0P5)                                              0.023     0.052      0.128 r
+  n45 (net)                                               2        0.002               0.000      0.128 r
+  U60/S (HDBLVT20_ADDF_V1_0P5)                                               0.012     0.059      0.187 f
+  n36 (net)                                               1        0.000               0.000      0.187 f
+  U37/X (HDBLVT20_NR2_MM_0P75)                                               0.009     0.012      0.199 r
+  s1_4_sequencing_logic_inst_N4 (net)                     1        0.000               0.000      0.199 r
+  s1_4_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPQ_V2_1)                0.009     0.000      0.199 r
+  data arrival time                                                                               0.199
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s1_4_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.056      0.944
-  data required time                                                                            0.944
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.944
-  data arrival time                                                                            -0.146
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.798
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s1_3_sequencing_logic_inst_seq_q_reg
-            (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U95/X (HDBLVT20_AO21B_1)                                                 0.014     0.023      0.054 f
-  n53 (net)                                             2        0.001               0.000      0.054 f
-  U85/X (HDBLVT20_NR2_1)                                                   0.017     0.018      0.072 r
-  n65 (net)                                             3        0.001               0.000      0.072 r
-  U100/X (HDBLVT20_OAI21_MM_0P5)                                           0.015     0.017      0.090 f
-  n59 (net)                                             2        0.001               0.000      0.090 f
-  U76/X (HDBLVT20_ND2_MM_1)                                                0.013     0.014      0.104 r
-  n69 (net)                                             3        0.001               0.000      0.104 r
-  U114/X (HDBLVT20_INV_0P75)                                               0.009     0.010      0.114 f
-  n72 (net)                                             2        0.001               0.000      0.114 f
-  U70/X (HDBLVT20_OA21B_0P5)                                               0.015     0.023      0.137 f
-  n1 (net)                                              1        0.001               0.000      0.137 f
-  s1_3_sequencing_logic_inst_seq_q_reg/EN (HDBLVT20_FDPHQ_1)               0.015     0.000      0.137 f
-  data arrival time                                                                             0.137
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s1_3_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.055      0.945
-  data required time                                                                            0.945
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.945
-  data arrival time                                                                            -0.137
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.808
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s1_1_sequencing_logic_inst_seq_q_reg
-            (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U94/X (HDBLVT20_OAI211_1)                                                0.030     0.028      0.057 f
-  n62 (net)                                             3        0.002               0.000      0.057 f
-  U108/X (HDBLVT20_NR2B_V1_1)                                              0.010     0.023      0.079 f
-  n68 (net)                                             3        0.001               0.000      0.079 f
-  U110/X (HDBLVT20_OAI21_MM_0P5)                                           0.021     0.020      0.099 r
-  n70 (net)                                             3        0.001               0.000      0.099 r
-  U115/X (HDBLVT20_INV_0P75)                                               0.011     0.013      0.112 f
-  n74 (net)                                             2        0.001               0.000      0.112 f
-  U71/X (HDBLVT20_OA21B_0P5)                                               0.015     0.023      0.135 f
-  n4 (net)                                              1        0.001               0.000      0.135 f
-  s1_1_sequencing_logic_inst_seq_q_reg/EN (HDBLVT20_FDPHQ_1)               0.015     0.000      0.135 f
-  data arrival time                                                                             0.135
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s1_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.055      0.945
-  data required time                                                                            0.945
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.945
-  data arrival time                                                                            -0.135
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.810
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s1_4_sequencing_logic_inst_seq_q_reg
-            (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U95/X (HDBLVT20_AO21B_1)                                                 0.013     0.024      0.052 r
-  n53 (net)                                             2        0.001               0.000      0.052 r
-  U96/X (HDBLVT20_ND2_1)                                                   0.016     0.016      0.068 f
-  n58 (net)                                             3        0.001               0.000      0.068 f
-  U80/X (HDBLVT20_INV_0P75)                                                0.011     0.012      0.080 r
-  n66 (net)                                             2        0.001               0.000      0.080 r
-  U97/X (HDBLVT20_AOI21_1)                                                 0.015     0.009      0.089 f
-  n55 (net)                                             2        0.001               0.000      0.089 f
-  U72/X (HDBLVT20_ND2_MM_1)                                                0.014     0.015      0.104 r
-  n76 (net)                                             3        0.001               0.000      0.104 r
-  U104/X (HDBLVT20_ND2B_1)                                                 0.012     0.013      0.117 f
-  n78 (net)                                             2        0.001               0.000      0.117 f
-  U118/X (HDBLVT20_NR3_0P75)                                               0.015     0.017      0.134 r
-  s1_4_sequencing_logic_inst_N5 (net)                   1        0.000               0.000      0.134 r
-  s1_4_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPHQ_1)                0.015     0.000      0.134 r
-  data arrival time                                                                             0.134
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s1_4_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.049      0.951
-  data required time                                                                            0.951
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.951
-  data arrival time                                                                            -0.134
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.817
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s1_1_sequencing_logic_inst_seq_q_reg
-            (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U94/X (HDBLVT20_OAI211_1)                                                0.030     0.028      0.057 f
-  n62 (net)                                             3        0.002               0.000      0.057 f
-  U108/X (HDBLVT20_NR2B_V1_1)                                              0.010     0.023      0.079 f
-  n68 (net)                                             3        0.001               0.000      0.079 f
-  U110/X (HDBLVT20_OAI21_MM_0P5)                                           0.021     0.020      0.099 r
-  n70 (net)                                             3        0.001               0.000      0.099 r
-  U115/X (HDBLVT20_INV_0P75)                                               0.011     0.013      0.112 f
-  n74 (net)                                             2        0.001               0.000      0.112 f
-  U66/X (HDBLVT20_NR4_0P5)                                                 0.019     0.019      0.130 r
-  s1_1_sequencing_logic_inst_N5 (net)                   1        0.000               0.000      0.130 r
-  s1_1_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPHQ_1)                0.019     0.000      0.130 r
-  data arrival time                                                                             0.130
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s1_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.051      0.949
-  data required time                                                                            0.949
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.949
-  data arrival time                                                                            -0.130
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.819
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s1_3_sequencing_logic_inst_seq_q_reg
-            (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U95/X (HDBLVT20_AO21B_1)                                                 0.014     0.023      0.054 f
-  n53 (net)                                             2        0.001               0.000      0.054 f
-  U85/X (HDBLVT20_NR2_1)                                                   0.017     0.018      0.072 r
-  n65 (net)                                             3        0.001               0.000      0.072 r
-  U100/X (HDBLVT20_OAI21_MM_0P5)                                           0.015     0.017      0.090 f
-  n59 (net)                                             2        0.001               0.000      0.090 f
-  U76/X (HDBLVT20_ND2_MM_1)                                                0.013     0.014      0.104 r
-  n69 (net)                                             3        0.001               0.000      0.104 r
-  U114/X (HDBLVT20_INV_0P75)                                               0.009     0.010      0.114 f
-  n72 (net)                                             2        0.001               0.000      0.114 f
-  U67/X (HDBLVT20_NR4_0P5)                                                 0.019     0.016      0.130 r
-  s1_3_sequencing_logic_inst_N5 (net)                   1        0.000               0.000      0.130 r
-  s1_3_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPHQ_1)                0.019     0.000      0.130 r
-  data arrival time                                                                             0.130
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s1_3_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.051      0.949
-  data required time                                                                            0.949
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.949
-  data arrival time                                                                            -0.130
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.819
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  s1_4_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)                         0.000      1.000 r
+  library setup time                                                                  -0.017      0.983
+  data required time                                                                              0.983
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.983
+  data arrival time                                                                              -0.199
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.784
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
@@ -634,41 +385,39 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U94/X (HDBLVT20_OAI211_1)                                                0.030     0.028      0.057 f
-  n62 (net)                                             3        0.002               0.000      0.057 f
-  U86/X (HDBLVT20_ND2_MM_1)                                                0.015     0.018      0.074 r
-  n56 (net)                                             2        0.001               0.000      0.074 r
-  U99/X (HDBLVT20_AOI21_1)                                                 0.018     0.018      0.092 f
-  n81 (net)                                             3        0.001               0.000      0.092 f
-  U78/X (HDBLVT20_INV_0P75)                                                0.011     0.012      0.105 r
-  n61 (net)                                             2        0.001               0.000      0.105 r
-  U73/X (HDBLVT20_AOI21_0P75)                                              0.019     0.017      0.122 f
-  n5 (net)                                              1        0.001               0.000      0.122 f
-  s1_2_sequencing_logic_inst_seq_q_reg/EN (HDBLVT20_FDPHQ_1)               0.019     0.000      0.122 f
-  data arrival time                                                                             0.122
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.010     0.046      0.046 f
+  s3_1_q (net)                                            3        0.001               0.000      0.046 f
+  U34/X (HDBLVT20_OAI21_0P5)                                                 0.030     0.023      0.069 r
+  n34 (net)                                               2        0.002               0.000      0.069 r
+  U54/CO (HDBLVT20_ADDF_V1_0P5)                                              0.023     0.051      0.120 r
+  n44 (net)                                               2        0.002               0.000      0.120 r
+  U57/S (HDBLVT20_ADDF_V1_0P5)                                               0.012     0.059      0.179 f
+  n35 (net)                                               1        0.000               0.000      0.179 f
+  U39/X (HDBLVT20_NR2_MM_0P75)                                               0.009     0.012      0.191 r
+  s1_2_sequencing_logic_inst_N4 (net)                     1        0.000               0.000      0.191 r
+  s1_2_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPQ_V2_1)                0.009     0.000      0.191 r
+  data arrival time                                                                               0.191
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s1_2_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.056      0.944
-  data required time                                                                            0.944
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.944
-  data arrival time                                                                            -0.122
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.822
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  s1_2_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)                         0.000      1.000 r
+  library setup time                                                                  -0.017      0.983
+  data required time                                                                              0.983
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.983
+  data arrival time                                                                              -0.191
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.792
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s1_2_sequencing_logic_inst_seq_q_reg
+  Endpoint: s1_1_sequencing_logic_inst_seq_q_reg
             (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
@@ -677,41 +426,39 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U91/X (HDBLVT20_OAI21_MM_0P5)                                            0.015     0.017      0.048 r
-  n50 (net)                                             1        0.001               0.000      0.048 r
-  U92/X (HDBLVT20_ND2_1)                                                   0.024     0.021      0.069 f
-  n67 (net)                                             5        0.002               0.000      0.069 f
-  U83/X (HDBLVT20_ND3_MM_0P5)                                              0.016     0.019      0.088 r
-  n77 (net)                                             3        0.001               0.000      0.088 r
-  U106/X (HDBLVT20_ND2B_1)                                                 0.012     0.013      0.101 f
-  n80 (net)                                             2        0.001               0.000      0.101 f
-  U119/X (HDBLVT20_NR3_0P75)                                               0.015     0.017      0.119 r
-  s1_2_sequencing_logic_inst_N5 (net)                   1        0.000               0.000      0.119 r
-  s1_2_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPHQ_1)                0.015     0.000      0.119 r
-  data arrival time                                                                             0.119
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U34/X (HDBLVT20_OAI21_0P5)                                                 0.053     0.037      0.077 f
+  n34 (net)                                               2        0.002               0.000      0.077 f
+  U53/X (HDBLVT20_MAJI3_1)                                                   0.032     0.039      0.116 r
+  n47 (net)                                               2        0.002               0.000      0.116 r
+  U58/S (HDBLVT20_ADDF_V1_0P5)                                               0.012     0.063      0.179 f
+  n33 (net)                                               1        0.000               0.000      0.179 f
+  U38/X (HDBLVT20_NR2B_0P5)                                                  0.010     0.018      0.197 f
+  s1_1_sequencing_logic_inst_N4 (net)                     1        0.000               0.000      0.197 f
+  s1_1_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPQ_V2_1)                0.010     0.000      0.197 f
+  data arrival time                                                                               0.197
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s1_2_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.049      0.951
-  data required time                                                                            0.951
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.951
-  data arrival time                                                                            -0.119
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.832
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  s1_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)                         0.000      1.000 r
+  library setup time                                                                  -0.011      0.989
+  data required time                                                                              0.989
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.989
+  data arrival time                                                                              -0.197
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.792
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s2_1_sequencing_logic_inst_seq_q_reg
+  Endpoint: s1_3_sequencing_logic_inst_seq_q_reg
             (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
@@ -720,114 +467,36 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U94/X (HDBLVT20_OAI211_1)                                                0.024     0.024      0.055 r
-  n62 (net)                                             3        0.001               0.000      0.055 r
-  U108/X (HDBLVT20_NR2B_V1_1)                                              0.017     0.025      0.080 r
-  n68 (net)                                             3        0.001               0.000      0.080 r
-  U81/X (HDBLVT20_AN3B_0P5)                                                0.012     0.028      0.108 r
-  s2_1_sequencing_logic_inst_N5 (net)                   1        0.000               0.000      0.108 r
-  s2_1_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPHQ_1)                0.012     0.000      0.108 r
-  data arrival time                                                                             0.108
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.010     0.046      0.046 f
+  s3_1_q (net)                                            3        0.001               0.000      0.046 f
+  U43/X (HDBLVT20_INV_0P75)                                                  0.009     0.010      0.056 r
+  n29 (net)                                               2        0.001               0.000      0.056 r
+  U51/X (HDBLVT20_OAI21_MM_0P5)                                              0.026     0.021      0.077 f
+  n38 (net)                                               2        0.002               0.000      0.077 f
+  U56/X (HDBLVT20_MAJI3_1)                                                   0.029     0.031      0.108 r
+  n50 (net)                                               2        0.002               0.000      0.108 r
+  U61/S (HDBLVT20_ADDF_V1_0P5)                                               0.012     0.062      0.170 f
+  n39 (net)                                               1        0.000               0.000      0.170 f
+  U36/X (HDBLVT20_NR2B_0P5)                                                  0.010     0.018      0.188 f
+  s1_3_sequencing_logic_inst_N4 (net)                     1        0.000               0.000      0.188 f
+  s1_3_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPQ_V2_1)                0.010     0.000      0.188 f
+  data arrival time                                                                               0.188
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s2_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.048      0.952
-  data required time                                                                            0.952
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.952
-  data arrival time                                                                            -0.108
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.844
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s2_2_sequencing_logic_inst_seq_q_reg
-            (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U95/X (HDBLVT20_AO21B_1)                                                 0.013     0.024      0.052 r
-  n53 (net)                                             2        0.001               0.000      0.052 r
-  U85/X (HDBLVT20_NR2_1)                                                   0.010     0.011      0.064 f
-  n65 (net)                                             3        0.001               0.000      0.064 f
-  U79/X (HDBLVT20_INV_0P75)                                                0.009     0.010      0.074 r
-  n54 (net)                                             2        0.001               0.000      0.074 r
-  U74/X (HDBLVT20_AOI21_0P75)                                              0.019     0.018      0.091 f
-  n3 (net)                                              1        0.001               0.000      0.091 f
-  s2_2_sequencing_logic_inst_seq_q_reg/EN (HDBLVT20_FDPHQ_1)               0.019     0.000      0.091 f
-  data arrival time                                                                             0.091
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s2_2_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.056      0.944
-  data required time                                                                            0.944
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.944
-  data arrival time                                                                            -0.091
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.852
-
-
-  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
-              (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: s2_2_sequencing_logic_inst_seq_q_reg
-            (rising edge-triggered flip-flop clocked by clk)
-  Path Group: clk
-  Path Type: max
-
-  Des/Clust/Port     Wire Load Model       Library
-  ------------------------------------------------
-  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U95/X (HDBLVT20_AO21B_1)                                                 0.014     0.023      0.054 f
-  n53 (net)                                             2        0.001               0.000      0.054 f
-  U96/X (HDBLVT20_ND2_1)                                                   0.012     0.013      0.068 r
-  n58 (net)                                             3        0.001               0.000      0.068 r
-  U80/X (HDBLVT20_INV_0P75)                                                0.009     0.011      0.079 f
-  n66 (net)                                             2        0.001               0.000      0.079 f
-  U77/X (HDBLVT20_NR4_0P5)                                                 0.019     0.016      0.095 r
-  s2_2_sequencing_logic_inst_N5 (net)                   1        0.000               0.000      0.095 r
-  s2_2_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPHQ_1)                0.019     0.000      0.095 r
-  data arrival time                                                                             0.095
-
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s2_2_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.051      0.949
-  data required time                                                                            0.949
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.949
-  data arrival time                                                                            -0.095
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.855
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  s1_3_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)                         0.000      1.000 r
+  library setup time                                                                  -0.011      0.989
+  data required time                                                                              0.989
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.989
+  data arrival time                                                                              -0.188
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.801
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
@@ -841,32 +510,73 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.020     0.028      0.028 r
-  s3_1_q (net)                                          4        0.002               0.000      0.028 r
-  U91/X (HDBLVT20_OAI21_MM_0P5)                                            0.012     0.016      0.044 f
-  n50 (net)                                             1        0.001               0.000      0.044 f
-  U92/X (HDBLVT20_ND2_1)                                                   0.017     0.016      0.060 r
-  n67 (net)                                             5        0.002               0.000      0.060 r
-  U82/X (HDBLVT20_AOI21_0P75)                                              0.019     0.019      0.079 f
-  n6 (net)                                              1        0.001               0.000      0.079 f
-  s2_1_sequencing_logic_inst_seq_q_reg/EN (HDBLVT20_FDPHQ_1)               0.019     0.000      0.079 f
-  data arrival time                                                                             0.079
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.012     0.040      0.040 r
+  s3_1_q (net)                                            3        0.001               0.000      0.040 r
+  U34/X (HDBLVT20_OAI21_0P5)                                                 0.053     0.037      0.077 f
+  n34 (net)                                               2        0.002               0.000      0.077 f
+  U54/S (HDBLVT20_ADDF_V1_0P5)                                               0.014     0.062      0.139 r
+  n27 (net)                                               1        0.000               0.000      0.139 r
+  U41/X (HDBLVT20_NR2B_0P5)                                                  0.010     0.022      0.161 r
+  s2_1_sequencing_logic_inst_N4 (net)                     1        0.000               0.000      0.161 r
+  s2_1_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPQ_V2_1)                0.010     0.000      0.161 r
+  data arrival time                                                                               0.161
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s2_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.056      0.944
-  data required time                                                                            0.944
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.944
-  data arrival time                                                                            -0.079
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.865
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  s2_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)                         0.000      1.000 r
+  library setup time                                                                  -0.017      0.983
+  data required time                                                                              0.983
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.983
+  data arrival time                                                                              -0.161
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.822
+
+
+  Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: s2_2_sequencing_logic_inst_seq_q_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.010     0.046      0.046 f
+  s3_1_q (net)                                            3        0.001               0.000      0.046 f
+  U43/X (HDBLVT20_INV_0P75)                                                  0.009     0.010      0.056 r
+  n29 (net)                                               2        0.001               0.000      0.056 r
+  U51/X (HDBLVT20_OAI21_MM_0P5)                                              0.026     0.021      0.077 f
+  n38 (net)                                               2        0.002               0.000      0.077 f
+  U55/S (HDBLVT20_ADDF_V1_0P5)                                               0.014     0.054      0.131 r
+  n31 (net)                                               1        0.000               0.000      0.131 r
+  U40/X (HDBLVT20_NR2B_0P5)                                                  0.010     0.022      0.153 r
+  s2_2_sequencing_logic_inst_N4 (net)                     1        0.000               0.000      0.153 r
+  s2_2_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPQ_V2_1)                0.010     0.000      0.153 r
+  data arrival time                                                                               0.153
+
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  s2_2_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)                         0.000      1.000 r
+  library setup time                                                                  -0.017      0.983
+  data required time                                                                              0.983
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.983
+  data arrival time                                                                              -0.153
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.830
 
 
   Startpoint: s3_1_sequencing_logic_inst_seq_q_reg
@@ -880,28 +590,30 @@ Wire Load Model Mode: enclosed
   ------------------------------------------------
   tree_encoder       ZeroWLM               gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
 
-  Point                                               Fanout       Cap     Trans      Incr       Path
-  ------------------------------------------------------------------------------------------------------
-  clock clk (rise edge)                                                              0.000      0.000
-  clock network delay (ideal)                                                        0.000      0.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)               0.000     0.000      0.000 r
-  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPHQ_1)                0.017     0.031      0.031 f
-  s3_1_q (net)                                          4        0.002               0.000      0.031 f
-  U120/X (HDBLVT20_NR4B_1)                                                 0.020     0.023      0.054 r
-  s3_1_sequencing_logic_inst_N5 (net)                   1        0.000               0.000      0.054 r
-  s3_1_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPHQ_1)                0.020     0.000      0.054 r
-  data arrival time                                                                             0.054
+  Point                                                 Fanout       Cap     Trans      Incr       Path
+  --------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                0.000      0.000
+  clock network delay (ideal)                                                          0.000      0.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)               0.000     0.000      0.000 r
+  s3_1_sequencing_logic_inst_seq_q_reg/Q (HDBLVT20_FDPQ_V2_1)                0.010     0.046      0.046 f
+  s3_1_q (net)                                            3        0.001               0.000      0.046 f
+  U43/X (HDBLVT20_INV_0P75)                                                  0.009     0.010      0.056 r
+  n29 (net)                                               2        0.001               0.000      0.056 r
+  U50/X (HDBLVT20_AOI221_0P5)                                                0.029     0.017      0.072 f
+  s3_1_sequencing_logic_inst_N4 (net)                     1        0.000               0.000      0.072 f
+  s3_1_sequencing_logic_inst_seq_q_reg/D (HDBLVT20_FDPQ_V2_1)                0.029     0.000      0.072 f
+  data arrival time                                                                               0.072
 
-  clock clk (rise edge)                                                              1.000      1.000
-  clock network delay (ideal)                                                        0.000      1.000
-  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPHQ_1)                         0.000      1.000 r
-  library setup time                                                                -0.051      0.949
-  data required time                                                                            0.949
-  ------------------------------------------------------------------------------------------------------
-  data required time                                                                            0.949
-  data arrival time                                                                            -0.054
-  ------------------------------------------------------------------------------------------------------
-  slack (MET)                                                                                   0.895
+  clock clk (rise edge)                                                                1.000      1.000
+  clock network delay (ideal)                                                          0.000      1.000
+  s3_1_sequencing_logic_inst_seq_q_reg/CK (HDBLVT20_FDPQ_V2_1)                         0.000      1.000 r
+  library setup time                                                                  -0.017      0.983
+  data required time                                                                              0.983
+  --------------------------------------------------------------------------------------------------------
+  data required time                                                                              0.983
+  data arrival time                                                                              -0.072
+  --------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                     0.911
 
 
 1

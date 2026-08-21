@@ -3,7 +3,7 @@
 Report : area
 Design : dwa_encoder
 Version: V-2023.12-SP5
-Date   : Fri Jun  5 17:19:45 2026
+Date   : Tue Jun 16 10:56:45 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -11,22 +11,22 @@ Library(s) Used:
 
     gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C (File: /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/liberty/logic_synth_lvf/gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C.db)
 
-Number of ports:                           22
-Number of nets:                            87
-Number of cells:                           72
+Number of ports:                           18
+Number of nets:                            82
+Number of cells:                           70
 Number of combinational cells:             67
-Number of sequential cells:                 4
+Number of sequential cells:                 3
 Number of macros/black boxes:               0
-Number of buf/inv:                         12
-Number of references:                      20
+Number of buf/inv:                         13
+Number of references:                      16
 
-Combinational area:                 24.721920
-Buf/Inv area:                        2.004480
-Noncombinational area:               5.094720
+Combinational area:                 24.387840
+Buf/Inv area:                        2.171520
+Noncombinational area:               6.013440
 Macro/Black Box area:                0.000000
 Net Interconnect area:      undefined  (Wire load has zero net area)
 
-Total cell area:                    29.816640
+Total cell area:                    30.401280
 Total area:                 undefined
 1
  
@@ -34,7 +34,7 @@ Total area:                 undefined
 Report : reference
 Design : dwa_encoder
 Version: V-2023.12-SP5
-Date   : Fri Jun  5 17:19:45 2026
+Date   : Tue Jun 16 10:56:45 2026
 ****************************************
 
 Attributes:
@@ -53,38 +53,34 @@ Reference          Library       Unit Area   Count    Total Area   Attributes
 HDBLVT20_ADDF_V1_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   1.336320       2      2.672640  r
-HDBLVT20_AO31_0P5  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.501120       1      0.501120  
+HDBLVT20_AN2_1     gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  0.334080       1      0.334080  
 HDBLVT20_AOI21_0P75
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.334080       2      0.668160  
 HDBLVT20_AOI22_0P75
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.417600      24     10.022400  
+HDBLVT20_AOI31_0P5 gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  0.417600       1      0.417600  
 HDBLVT20_AOI211_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.417600       2      0.835200  
 HDBLVT20_EO2_V2_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.501120       3      1.503360  
-HDBLVT20_FDPQ_V2_1 gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  1.252800       2      2.505600  n
-HDBLVT20_FDPQ_V2_2 gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  1.252800       1      1.252800  n
+HDBLVT20_FDPHQ_1   gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
+                                  2.004480       3      6.013440  n
 HDBLVT20_INV_0P75  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.167040      11      1.837440  
 HDBLVT20_INV_1     gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.167040       1      0.167040  
-HDBLVT20_ND2B_0P5  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.334080       1      0.334080  
+                                  0.167040       2      0.334080  
 HDBLVT20_ND2_MM_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.250560       6      1.503360  
-HDBLVT20_NR2B_0P5  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.334080       1      0.334080  
 HDBLVT20_NR2_MM_0P75
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.250560       3      0.751680  
+                                  0.250560       4      1.002240  
 HDBLVT20_OA2BB2_0P5
                    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.501120       1      0.501120  
@@ -94,10 +90,6 @@ HDBLVT20_OAI21_0P5 gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.334080       6      2.004480  
 HDBLVT20_OR2_0P75  gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
                                   0.334080       1      0.334080  
-HDBLVT20_TIE0_1    gf22nsdllogl20hdl116a_TT_0P80V_0P00V_0P00V_0P00V_25C
-                                  0.334080       1      0.334080  
-SNPS_CLOCK_GATE_HIGH_dwa_encoder
-                                  1.336320       1      1.336320  b, h
 -----------------------------------------------------------------------------
-Total 20 references                                    29.816640
+Total 16 references                                    30.401280
 1

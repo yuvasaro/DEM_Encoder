@@ -13,14 +13,14 @@ Leakage: 71.2796 nW
 
 ==== Post-route ====
 Area:
-  Standard cells: 50.279 um^2
+  Standard cells: 52.534 um^2
   Standard cells (no physical): 30.568 um^2
   Core: 60.970 um^2
   Chip: 141.613 um^2
-  Utilization: 8.2466e-01
+  Utilization: 8.4697e-01
 Power:
-  Internal: 0.01197507
-  Switching: 0.00842357
-  Leakage: 0.00081504
-  Total: 0.02121368
+  Internal: 0.01197565
+  Switching: 0.00837583
+  Leakage: 0.00081492
+  Total: 0.02116640
 Timing: MET

@@ -263,7 +263,7 @@ main() {
   run_synthesis
   run_pnr
   strip_empty_standard_cell_defs
-  expose_power_ports
+  # expose_power_ports
   print_area_summary
   print_power_summary
   print_post_route_summary

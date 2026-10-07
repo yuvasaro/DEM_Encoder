@@ -1,0 +1,2462 @@
+
+
+
+                  ##################################################
+                  ##                                              ##
+                  ##         C A L I B R E    S Y S T E M         ##
+                  ##                                              ##
+                  ##             L V S   R E P O R T              ##
+                  ##                                              ##
+                  ##################################################
+
+
+
+REPORT FILE NAME:         dwa_encoder.lvs.report
+LAYOUT NAME:              svdb/dwa_encoder.sp ('dwa_encoder')
+SOURCE NAME:              dwa_encoder.pnr.v.v2lvs.sp ('dwa_encoder')
+RULE FILE:                _cmos22fdsoi.lvs.cal_
+RULE FILE TITLE:          GLOBALFOUNDRIES 22FDX-EXT(R) LVS/ERC V1.0_4.0
+CREATION TIME:            Sun Jun 14 11:34:35 2026
+CURRENT DIRECTORY:        /home/ysaravanan/work/DEM_Encoder/dwa/virtuoso
+USER NAME:                ysaravanan
+CALIBRE VERSION:          v2023.4_26.16    Fri Nov 3 16:34:55 PDT 2023
+
+
+
+                               OVERALL COMPARISON RESULTS
+
+
+
+                  #   #         #####################  
+                   # #          #                   #  
+                    #           #     INCORRECT     #  
+                   # #          #                   #  
+                  #   #         #####################  
+
+
+  Error:    Different numbers of ports.
+  Error:    Different numbers of nets.
+  Error:    Connectivity errors.
+  Warning:  Ambiguity points were found and resolved arbitrarily.
+
+
+**************************************************************************************************************
+                                      CELL  SUMMARY
+**************************************************************************************************************
+
+  Result         Layout                        Source
+  -----------    -----------                   --------------
+  INCORRECT      dwa_encoder                   dwa_encoder
+
+
+
+**************************************************************************************************************
+                                      LVS PARAMETERS
+**************************************************************************************************************
+
+
+o LVS Setup:
+
+   LVS COMPONENT TYPE PROPERTY            element
+   LVS COMPONENT SUBTYPE PROPERTY         model
+   LVS PIN NAME PROPERTY                  phy_pin
+   // LVS POWER NAME
+   // LVS GROUND NAME
+   LVS CELL SUPPLY                        NO
+   LVS RECOGNIZE GATES                    NONE
+   // LVS HCELL REPORT
+   LVS IGNORE PORTS                       NO
+   LVS CHECK PORT NAMES                   YES
+   LVS IGNORE TRIVIAL NAMED PORTS         NO
+   LVS BUILTIN DEVICE PIN SWAP            NO
+   LVS ALL CAPACITOR PINS SWAPPABLE       NO
+   LVS DISCARD PINS BY DEVICE             NO
+   LVS SOFT SUBSTRATE PINS                NO
+   LVS INJECT LOGIC                       NO
+   LVS EXPAND UNBALANCED CELLS            YES
+   LVS FLATTEN INSIDE CELL                NO
+   LVS EXPAND SEED PROMOTIONS             NO
+   LVS PRESERVE PARAMETERIZED CELLS       NO
+   LVS GLOBALS ARE PORTS                  YES
+   LVS RELAX INITIAL CPOINTS              NONE
+   LVS REVERSE WL                         NO
+   // LVS NETLIST FILTER DEVICES          NO
+   // LVS PRESERVE BOX PORTS              NO
+   LVS SPICE PREFER PINS                  NO
+   LVS SPICE SLASH IS SPACE               YES
+   LVS SPICE ALLOW FLOATING PINS          YES
+   // LVS SPICE ALLOW INLINE PARAMETERS     
+   LVS SPICE ALLOW UNQUOTED STRINGS       NO
+   LVS SPICE CONDITIONAL LDD              NO
+   LVS SPICE CULL PRIMITIVE SUBCIRCUITS   NO
+   // LVS SPICE EXCLUDE CELL SOURCE
+   // LVS SPICE EXCLUDE CELL LAYOUT
+   LVS SPICE IMPLIED MOS AREA             NO
+   // LVS SPICE MULTIPLIER NAME
+   LVS SPICE OVERRIDE GLOBALS             NO
+   LVS SPICE REDEFINE PARAM               NO
+   LVS SPICE REPLICATE DEVICES            YES
+   LVS SPICE SCALE X PARAMETERS           NO
+   LVS SPICE STRICT WL                    YES
+   // LVS SPICE OPTION
+   LVS STRICT SUBTYPES                    NO
+   LVS EXACT SUBTYPES                     NO
+   LAYOUT CASE                            YES
+   SOURCE CASE                            YES
+   LVS COMPARE CASE                       NO
+   LVS COMPARE CASE STRICT                NO
+   LVS DOWNCASE DEVICE                    NO
+   LVS REPORT MAXIMUM                     ALL
+   LVS PROPERTY RESOLUTION MAXIMUM        100
+   // LVS SIGNATURE MAXIMUM
+   LVS FILTER UNUSED OPTION               AB AE RC RE RG YC ZB ZC ZD ZE
+   LVS REPORT OPTION                      S V
+   LVS REPORT UNITS                       YES
+   LVS SWAPPABLE HCELL PINS               GENERAL
+   // LVS NON USER NAME PORT
+   // LVS NON USER NAME NET
+   // LVS NON USER NAME INSTANCE
+   // LVS IGNORE DEVICE PIN
+   // LVS PREFER NETS FILTER SOURCE
+   // LVS PREFER NETS FILTER LAYOUT
+   LVS PREFER PORT NETS                   NO
+   LVS EXPAND ON ERROR                    NO
+   LVS EXPAND AMBIGUOUSLY HIGH SHORTED HCELLS NO
+
+   // Map Device
+
+   LVS MAP DEVICE                      R(C1_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(C2_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(C3_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(C4_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(C5_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(JA_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(LB_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(M1_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(M2_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(OI_lvsres) R(lvsres)
+   LVS MAP DEVICE                      R(PC_lvsres) R(lvsres)
+
+   // Reduction
+
+   LVS REDUCE SERIES MOS                  NO
+   LVS REDUCE PARALLEL MOS                NO
+   LVS REDUCE SEMI SERIES MOS             NO
+   LVS REDUCE SPLIT GATES                 NO
+   LVS REDUCE PARALLEL BIPOLAR            NO
+   LVS REDUCE SERIES CAPACITORS           NO
+   LVS REDUCE PARALLEL CAPACITORS         NO
+   LVS REDUCE SERIES RESISTORS            NO
+   LVS REDUCE PARALLEL RESISTORS          NO
+   LVS REDUCE PARALLEL DIODES             NO
+
+   LVS REDUCE  MN(nfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(hvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(lvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(llhvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(uhvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(slvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(eglvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(esdegnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 ldop 0 lsop 0 ]
+   LVS REDUCE  ME(egslvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egvslvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egvlvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(esdegvnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 ldop 0 lsop 0 ]
+   LVS REDUCE  ME(eguslvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egulvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(esdegunfet)  PARALLEL [ TOLERANCE l 0 p_la 0 ldop 0 lsop 0 ]
+   LVS REDUCE  M(bfmoatnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  MP(pfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(hvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(lvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(llhvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(uhvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(slvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(eglvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egullpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egslvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egvslvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egvlvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(eguslvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egulvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(elvtxpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  ME(egzvtpfet)  PARALLEL [ TOLERANCE l 0 p_la 0 acv_opt 0 ]
+   LVS REDUCE  M(ldnfet3p3)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(ldpfet3p3)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(ldnfet3p3_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 swhpmhc_local 0 ]
+   LVS REDUCE  M(ldpfet3p3_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 ]
+   LVS REDUCE  M(ldnfet5p0)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(ldpfet5p0)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(ldpfet6p5)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(ldnfet6p5)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(ldnfet5p0_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 ]
+   LVS REDUCE  M(ldpfet5p0_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 ]
+   LVS REDUCE  M(ldnfet6p5_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 ]
+   LVS REDUCE  M(ldpfet6p5_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 ]
+   LVS REDUCE  M(btbldnfet3p3)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(btbldnfet3p3_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 ]
+   LVS REDUCE  M(btbldnfet5p0)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(btbldnfet6p5)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 ]
+   LVS REDUCE  M(btbldnfet5p0_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 ]
+   LVS REDUCE  M(btbldnfet6p5_rf)  PARALLEL [ TOLERANCE l 0 w 0 nf 0 nrep 0 dist_nrep 0 ]
+   LVS REDUCE  nfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  hvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  lvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  slvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  eglvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egslvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  eguslvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  egulvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egvslvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  egvlvtnfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  pfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  hvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  lvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  slvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  eglvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egslvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  eguslvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  egulvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egvslvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  egvlvtpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  elvtxpfet_rf  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  lvtnfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  slvtnfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  egslvtnfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  eguslvtnfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  egvslvtnfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  pfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  hvtpfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  eglvtpfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egulvtpfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egvlvtpfet_rf_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  hvtnfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  eglvtnfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egulvtnfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egvlvtnfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  nfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  lvtpfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  slvtpfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  elvtxpfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 ]
+   LVS REDUCE  egslvtpfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  eguslvtpfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  egvslvtpfet_rf_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0 ]
+   LVS REDUCE  bfmoatnfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 nrep 0 ]
+   LVS REDUCE  slvtnfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 swhpmhc_local 0
+                                                     nrep 0 ]
+   LVS REDUCE  lvtnfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 nrep 0 ]
+   LVS REDUCE  egslvtnfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0
+                                                       swhpmhc_local 0 ]
+   LVS REDUCE  egvslvtnfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0
+                                                        swhpmhc_local 0 ]
+   LVS REDUCE  eguslvtnfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0
+                                                        swhpmhc_local 0 ]
+   LVS REDUCE  pfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 nrep 0 ]
+   LVS REDUCE  hvtpfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 nrep 0 ]
+   LVS REDUCE  eglvtpfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0 ]
+   LVS REDUCE  egvlvtpfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0 ]
+   LVS REDUCE  egulvtpfet_mmw_5t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0 ]
+   LVS REDUCE  slvtpfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 sw_dnwell 0
+                                                     swhpmhc_local 0 nrep 0 ]
+   LVS REDUCE  lvtpfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 sw_dnwell 0 nrep 0 ]
+   LVS REDUCE  egslvtpfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0
+                                                       sw_dnwell 0 swhpmhc_local 0 ]
+   LVS REDUCE  egvslvtpfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0
+                                                        sw_dnwell 0 swhpmhc_local 0 ]
+   LVS REDUCE  eguslvtpfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0
+                                                        sw_dnwell 0 swhpmhc_local 0 ]
+   LVS REDUCE  elvtxpfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 sw_dnwell 0 nrep 0
+                                                      ]
+   LVS REDUCE  nfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 sw_dnwell 0 nrep 0 ]
+   LVS REDUCE  hvtnfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 sw_dnwell 0 nrep 0 ]
+   LVS REDUCE  eglvtnfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0 sw_dnwell 0
+                                                      ]
+   LVS REDUCE  egvlvtnfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0
+                                                       sw_dnwell 0 ]
+   LVS REDUCE  egulvtnfet_mmw_6t  PARALLEL [ TOLERANCE l 0 p_la 0 w 0 nf 0 lle_pcpc 0 dist_nrep 0 swrfmhc_local 0 col_ca 0
+                                                       sw_dnwell 0 ]
+   LVS REDUCE  M(spinfetpd)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spinfetwl)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spipfetpu)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spjnfetpd)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spjnfetwl)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spjpfetpu)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spgnfetpd)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spgnfetwl)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spgpfetpu)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spvnfetpd)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spvnfetwl)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(spvpfetpu)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  MD(dphnfetpd)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  MD(dphnfetwl)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  MD(dphpfetpu)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(tpbnfetwl)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(tpbnfetpd)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(tpbpfetpu)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(tpbnfetrwl)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(tpbnfetrpd)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  egncap  PARALLEL [ TOLERANCE w 0 l 0 ]
+   LVS REDUCE  ncap  PARALLEL [ TOLERANCE w 0 l 0 ]
+   LVS REDUCE  egncap_rf  PARALLEL [ TOLERANCE w 0 l 0 nf 0 ]
+   LVS REDUCE  egncap_rf  SERIES GATE BULK NO
+   LVS REDUCE  ncap_rf  PARALLEL [ TOLERANCE w 0 l 0 nf 0 ]
+   LVS REDUCE  ncap_rf  SERIES GATE BULK NO
+   LVS REDUCE  ncapsoi_mmw  PARALLEL [ TOLERANCE w 0 l 0 nf 0 ]
+   LVS REDUCE  ncapsoi_mmw  SERIES G SD NO
+   LVS REDUCE  pcap  PARALLEL [ TOLERANCE w 0 l 0 ]
+   LVS REDUCE  pcap_rf  PARALLEL [ TOLERANCE w 0 l 0 nf 0 ]
+   LVS REDUCE  pcap_rf  SERIES GATE BULK NO
+   LVS REDUCE  egpcap  PARALLEL [ TOLERANCE w 0 l 0 ]
+   LVS REDUCE  egpcap_rf  PARALLEL [ TOLERANCE w 0 l 0 nf 0 ]
+   LVS REDUCE  egpcap_rf  SERIES GATE BULK NO
+   LVS REDUCE  apmom  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 ]
+   LVS REDUCE  apmom1v8  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 ]
+   LVS REDUCE  apmom3v3  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 ]
+   LVS REDUCE  apmom4v  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 ]
+   LVS REDUCE  apmom5v  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 ]
+   LVS REDUCE  mom7v  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 drawfill 0 ]
+   LVS REDUCE  mom10v  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 drawfill 0 ]
+   LVS REDUCE  apmom_rf  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom1v8_rf  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom3v3_rf  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom4v_rf  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom5v_rf  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  mom7v_rf  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  mom10v_rf  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom_mmw  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom1v8_mmw  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom3v3_mmw  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom4v_mmw  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  apmom5v_mmw  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  mom7v_mmw  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  mom10v_mmw  PARALLEL [ TOLERANCE w 0 l 0 botlev 0 toplev 0 shield 0 ]
+   LVS REDUCE  Q(esdegvnpn_poly)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  Q(esdvnpn_sti)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  D(esdpdnw_sti)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  Q(esdvpnp_sti)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  D(esdegpdnw_poly)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  Q(esdegvpnp_poly)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  D(esdndsx_sti)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  D(esdegndsx_poly)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  Q(esdnpn_sti)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  Q(esdegnpn_poly)  PARALLEL [ TOLERANCE A 0 perim 0 sac 0 ]
+   LVS REDUCE  esdscr  PARALLEL [ TOLERANCE areapd 0 perimpd 0 areanw 0 perimnw 0 areand 0 perimnd 0 l 0 ]
+   LVS REDUCE  esdrcscr  PARALLEL [ TOLERANCE areapd 0 perimpd 0 areapw 0 perimpw 0 areand 0 perimnd 0 ]
+   LVS REDUCE  esdlpnp  PARALLEL [ TOLERANCE w 0 nf 0 ]
+   LVS REDUCE  esdlnpn  PARALLEL [ TOLERANCE w 0 nf 0 perimpw 0 areapw 0 esd_clamp 0 ]
+   LVS REDUCE  Q(vpnp)  PARALLEL [ TOLERANCE w 0 l 0 ]
+   LVS REDUCE  Q(vnpn)  PARALLEL [ TOLERANCE w 0 l 0 ]
+   LVS REDUCE  R(lvsres)  PARALLEL
+   LVS REDUCE  R(lvsres)  SERIES POS NEG
+   LVS REDUCE  R(PC_lvsres)  PARALLEL
+   LVS REDUCE  R(PC_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(M1_lvsres)  PARALLEL
+   LVS REDUCE  R(M1_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(M2_lvsres)  PARALLEL
+   LVS REDUCE  R(M2_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(C1_lvsres)  PARALLEL
+   LVS REDUCE  R(C1_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(C2_lvsres)  PARALLEL
+   LVS REDUCE  R(C2_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(C3_lvsres)  PARALLEL
+   LVS REDUCE  R(C3_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(C4_lvsres)  PARALLEL
+   LVS REDUCE  R(C4_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(C5_lvsres)  PARALLEL
+   LVS REDUCE  R(C5_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(JA_lvsres)  PARALLEL
+   LVS REDUCE  R(JA_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(OI_lvsres)  PARALLEL
+   LVS REDUCE  R(OI_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(LB_lvsres)  PARALLEL
+   LVS REDUCE  R(LB_lvsres)  SERIES POS NEG
+   LVS REDUCE  R(opndres)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(opndres)  SERIES POS NEG [ TOLERANCE W 0 L 0 PBAR 0 NCR 0 ]
+   LVS REDUCE  R(opndressoi)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(opndressoi)  SERIES POS NEG [ TOLERANCE W 0 L 0 PBAR 0 NCR 0 ]
+   LVS REDUCE  R(opndressoi_rf)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(opndressoi_rf)  SERIES POS NEG [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(oppdres)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(oppdres)  SERIES POS NEG [ TOLERANCE W 0 L 0 PBAR 0 NCR 0 ]
+   LVS REDUCE  R(opnpcres)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(opnpcres)  SERIES POS NEG [ TOLERANCE W 0 L 0 PBAR 0 NCR 0 ]
+   LVS REDUCE  R(reopnpcres)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(reopnpcres)  SERIES POS NEG [ TOLERANCE W 0 L 0 PBAR 0 NCR 0 ]
+   LVS REDUCE  R(reopnarnpcres)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(reopnarnpcres)  SERIES POS NEG [ TOLERANCE W 0 L 0 PBAR 0 NCR 0 ]
+   LVS REDUCE  R(npcres)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(npcres)  SERIES POS NEG [ TOLERANCE W 0 L 0 PBAR 0 NCR 0 ]
+   LVS REDUCE  R(nwres)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(nwres)  SERIES POS NEG [ TOLERANCE W 0 L 0 PBAR 0 NCR 0 ]
+   LVS REDUCE  R(opndressoi_mmw)  PARALLEL [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  R(opndressoi_mmw)  SERIES POS NEG [ TOLERANCE W 0 L 0 S 0 NCR 0 ]
+   LVS REDUCE  tdndsx  PARALLEL
+   LVS REDUCE  egtdndsx  PARALLEL
+   LVS REDUCE  tdpdnw  PARALLEL
+   LVS REDUCE  egtdpdnw  PARALLEL
+   LVS REDUCE  schky  PARALLEL
+   LVS REDUCE  D(diodenwx_lvs)  PARALLEL
+   LVS REDUCE  D(diodepwtw_lvs)  PARALLEL
+   LVS REDUCE  D(diodetwx_lvs)  PARALLEL
+   LVS REDUCE  esdnsh  PARALLEL [ TOLERANCE lesd 0 wesd 0 esdoxide 0 ]
+   LVS REDUCE  esdnsh_stk  PARALLEL [ TOLERANCE lesd 0 wesd 0 esdoxide 0 ]
+   LVS REDUCE  bxnfet  PARALLEL [ TOLERANCE l 0 w 0 ]
+   LVS REDUCE  bxpfet  PARALLEL [ TOLERANCE l 0 w 0 ]
+   LVS REDUCE  M(rram_egvlvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCE  M(mram_hvtnfet)  PARALLEL [ TOLERANCE l 0 p_la 0 ]
+   LVS REDUCTION PRIORITY                 PARALLEL
+   
+   LVS SHORT EQUIVALENT NODES             NO
+
+   // Filter
+
+   LVS FILTER  rc_bfmoat  OPEN
+   LVS FILTER  rc_pwell  OPEN
+   LVS FILTER  R(wireRC)  SHORT SOURCE
+   LVS FILTER  tdndsx_nolvs  OPEN
+   LVS FILTER  tdpdnw_nolvs  OPEN
+   LVS FILTER  egtdndsx_nolvs  OPEN
+   LVS FILTER  egtdpdnw_nolvs  OPEN
+   LVS FILTER  D(diodenx)  OPEN
+   LVS FILTER  D(egdiodenx)  OPEN
+   LVS FILTER  D(diodepnw)  OPEN
+   LVS FILTER  D(egdiodepnw)  OPEN
+   LVS FILTER  D(diodenwx)  OPEN
+   LVS FILTER  D(diodepwtw)  OPEN
+   LVS FILTER  D(diodetwx)  OPEN
+   LVS FILTER  parapcap  OPEN
+   LVS FILTER  parancap  OPEN
+   LVS FILTER  vassert_hi  OPEN SOURCE
+   LVS FILTER  vassert_lo  OPEN SOURCE
+   LVS FILTER  vassert_nom  OPEN SOURCE
+   LVS FILTER  vprio_hi  OPEN SOURCE
+   LVS FILTER  vprio_lo  OPEN SOURCE
+   LVS FILTER  dvassert  OPEN SOURCE
+   LVS FILTER  MN(nfet_auxpc2)  OPEN
+   LVS FILTER  MN(nfet_cnrx)  OPEN
+   LVS FILTER  MN(nfet_float)  OPEN
+   LVS FILTER  M(hvtnfet_auxpc2)  OPEN
+   LVS FILTER  M(hvtnfet_cnrx)  OPEN
+   LVS FILTER  M(hvtnfet_float)  OPEN
+   LVS FILTER  M(lvtnfet_auxpc2)  OPEN
+   LVS FILTER  M(lvtnfet_cnrx)  OPEN
+   LVS FILTER  M(lvtnfet_float)  OPEN
+   LVS FILTER  M(llhvtnfet_auxpc2)  OPEN
+   LVS FILTER  M(llhvtnfet_cnrx)  OPEN
+   LVS FILTER  M(llhvtnfet_float)  OPEN
+   LVS FILTER  M(uhvtnfet_auxpc2)  OPEN
+   LVS FILTER  M(uhvtnfet_cnrx)  OPEN
+   LVS FILTER  M(uhvtnfet_float)  OPEN
+   LVS FILTER  M(slvtnfet_auxpc2)  OPEN
+   LVS FILTER  M(slvtnfet_cnrx)  OPEN
+   LVS FILTER  M(slvtnfet_float)  OPEN
+   LVS FILTER  ME(eglvtnfet_auxpc2)  OPEN
+   LVS FILTER  ME(eglvtnfet_cnrx)  OPEN
+   LVS FILTER  ME(eglvtnfet_float)  OPEN
+   LVS FILTER  ME(egslvtnfet_auxpc2)  OPEN
+   LVS FILTER  ME(egslvtnfet_cnrx)  OPEN
+   LVS FILTER  ME(egslvtnfet_float)  OPEN
+   LVS FILTER  ME(egvslvtnfet_auxpc2)  OPEN
+   LVS FILTER  ME(egvslvtnfet_cnrx)  OPEN
+   LVS FILTER  ME(egvslvtnfet_float)  OPEN
+   LVS FILTER  ME(egvlvtnfet_auxpc2)  OPEN
+   LVS FILTER  ME(egvlvtnfet_cnrx)  OPEN
+   LVS FILTER  ME(egvlvtnfet_float)  OPEN
+   LVS FILTER  ME(eguslvtnfet_auxpc2)  OPEN
+   LVS FILTER  ME(eguslvtnfet_cnrx)  OPEN
+   LVS FILTER  ME(eguslvtnfet_float)  OPEN
+   LVS FILTER  ME(egulvtnfet_auxpc2)  OPEN
+   LVS FILTER  ME(egulvtnfet_cnrx)  OPEN
+   LVS FILTER  ME(egulvtnfet_float)  OPEN
+   LVS FILTER  M(bfmoatnfet_auxpc2)  OPEN
+   LVS FILTER  M(bfmoatnfet_cnrx)  OPEN
+   LVS FILTER  M(bfmoatnfet_float)  OPEN
+   LVS FILTER  MP(pfet_auxpc2)  OPEN
+   LVS FILTER  MP(pfet_cnrx)  OPEN
+   LVS FILTER  MP(pfet_float)  OPEN
+   LVS FILTER  M(hvtpfet_auxpc2)  OPEN
+   LVS FILTER  M(hvtpfet_cnrx)  OPEN
+   LVS FILTER  M(hvtpfet_float)  OPEN
+   LVS FILTER  M(lvtpfet_auxpc2)  OPEN
+   LVS FILTER  M(lvtpfet_cnrx)  OPEN
+   LVS FILTER  M(lvtpfet_float)  OPEN
+   LVS FILTER  M(llhvtpfet_auxpc2)  OPEN
+   LVS FILTER  M(llhvtpfet_cnrx)  OPEN
+   LVS FILTER  M(llhvtpfet_float)  OPEN
+   LVS FILTER  M(uhvtpfet_auxpc2)  OPEN
+   LVS FILTER  M(uhvtpfet_cnrx)  OPEN
+   LVS FILTER  M(uhvtpfet_float)  OPEN
+   LVS FILTER  M(slvtpfet_auxpc2)  OPEN
+   LVS FILTER  M(slvtpfet_cnrx)  OPEN
+   LVS FILTER  M(slvtpfet_float)  OPEN
+   LVS FILTER  ME(eglvtpfet_auxpc2)  OPEN
+   LVS FILTER  ME(eglvtpfet_cnrx)  OPEN
+   LVS FILTER  ME(eglvtpfet_float)  OPEN
+   LVS FILTER  ME(egullpfet_auxpc2)  OPEN
+   LVS FILTER  ME(egullpfet_cnrx)  OPEN
+   LVS FILTER  ME(egullpfet_float)  OPEN
+   LVS FILTER  ME(egslvtpfet_auxpc2)  OPEN
+   LVS FILTER  ME(egslvtpfet_cnrx)  OPEN
+   LVS FILTER  ME(egslvtpfet_float)  OPEN
+   LVS FILTER  ME(egvslvtpfet_auxpc2)  OPEN
+   LVS FILTER  ME(egvslvtpfet_cnrx)  OPEN
+   LVS FILTER  ME(egvslvtpfet_float)  OPEN
+   LVS FILTER  ME(egvlvtpfet_auxpc2)  OPEN
+   LVS FILTER  ME(egvlvtpfet_cnrx)  OPEN
+   LVS FILTER  ME(egvlvtpfet_float)  OPEN
+   LVS FILTER  ME(eguslvtpfet_auxpc2)  OPEN
+   LVS FILTER  ME(eguslvtpfet_cnrx)  OPEN
+   LVS FILTER  ME(eguslvtpfet_float)  OPEN
+   LVS FILTER  ME(egulvtpfet_auxpc2)  OPEN
+   LVS FILTER  ME(egulvtpfet_cnrx)  OPEN
+   LVS FILTER  ME(egulvtpfet_float)  OPEN
+   LVS FILTER  ME(elvtxpfet_auxpc2)  OPEN
+   LVS FILTER  ME(elvtxpfet_cnrx)  OPEN
+   LVS FILTER  ME(elvtxpfet_float)  OPEN
+   LVS FILTER  ME(egzvtpfet_auxpc2)  OPEN
+   LVS FILTER  ME(egzvtpfet_cnrx)  OPEN
+   LVS FILTER  ME(egzvtpfet_float)  OPEN
+
+   // Trace Property
+
+   TRACE PROPERTY  mn(nfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  mn(nfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  mn(nfet)  analog analog 0 ABSOLUTE
+   TRACE PROPERTY  mn(nfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  mn(nfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  mn(nfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(hvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(hvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(hvtnfet)  analog analog 0 ABSOLUTE
+   TRACE PROPERTY  m(hvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(hvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(hvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(lvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(lvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(lvtnfet)  analog analog 0 ABSOLUTE
+   TRACE PROPERTY  m(lvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(lvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(lvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(llhvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(llhvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(llhvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(llhvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(llhvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(uhvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(uhvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(uhvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(uhvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(uhvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(slvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(slvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(slvtnfet)  analog analog 0 ABSOLUTE
+   TRACE PROPERTY  m(slvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(slvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(slvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eglvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eglvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(eglvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eglvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(eglvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(esdegnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegnfet)  ldop ldop 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegnfet)  lsop lsop 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egslvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egslvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egslvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egslvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egslvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegvnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegvnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegvnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(esdegvnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegvnfet)  ldop ldop 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegvnfet)  lsop lsop 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egulvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egulvtnfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egulvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egulvtnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egulvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegunfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegunfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegunfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(esdegunfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegunfet)  ldop ldop 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(esdegunfet)  lsop lsop 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(bfmoatnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(bfmoatnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(bfmoatnfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(bfmoatnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  mp(pfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  mp(pfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  mp(pfet)  analog analog 0 ABSOLUTE
+   TRACE PROPERTY  mp(pfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  mp(pfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  mp(pfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(hvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(hvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(hvtpfet)  analog analog 0 ABSOLUTE
+   TRACE PROPERTY  m(hvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(hvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(hvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(lvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(lvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(lvtpfet)  analog analog 0 ABSOLUTE
+   TRACE PROPERTY  m(lvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(lvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(lvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(llhvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(llhvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(llhvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(llhvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(llhvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(uhvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(uhvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(uhvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(uhvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(uhvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(slvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(slvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  m(slvtpfet)  analog analog 0 ABSOLUTE
+   TRACE PROPERTY  m(slvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(slvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(slvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eglvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eglvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(eglvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eglvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(eglvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egullpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egullpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egullpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egullpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egullpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egslvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egslvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egslvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egslvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egslvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egvslvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egvlvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(eguslvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egulvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egulvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egulvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egulvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egulvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(elvtxpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(elvtxpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(elvtxpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(elvtxpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(elvtxpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egzvtpfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egzvtpfet)  acv_opt acv_opt 0 ABSOLUTE
+   TRACE PROPERTY  me(egzvtpfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  me(egzvtpfet)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  me(egzvtpfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3_rf)  wgr wgr 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3_rf)  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet3p3_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3_rf)  wgr wgr 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet3p3_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0_rf)  wgr wgr 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet5p0_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0_rf)  wgr wgr 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet5p0_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5_rf)  wgr wgr 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldnfet6p5_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5_rf)  wgr wgr 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(ldpfet6p5_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3)  mf mf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3_rf)  mf mf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet3p3_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0)  mf mf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5)  mf mf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0_rf)  mf mf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet5p0_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5_rf)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5_rf)  mf mf 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5_rf)  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5_rf)  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(btbldnfet6p5_rf)  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  nfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  nfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  nfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  pfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  pfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_rf_5t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_rf_5t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_rf_5t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_rf_5t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  pfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  pfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_rf_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  nfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  nfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_rf_6t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_rf_6t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_rf_6t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_rf_6t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  bfmoatnfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtnfet_mmw_5t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtnfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtnfet_mmw_5t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtnfet_mmw_5t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtnfet_mmw_5t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  pfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtpfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtpfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtpfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtpfet_mmw_5t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  slvtpfet_mmw_6t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  lvtpfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egslvtpfet_mmw_6t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvslvtpfet_mmw_6t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eguslvtpfet_mmw_6t  swhpmhc_local swhpmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  elvtxpfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  nfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  nrep nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  dist_nrep dist_nrep 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  hvtnfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  eglvtnfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egvlvtnfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  lle_pcpc lle_pcpc 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  pre_layout_rf_beol_local pre_layout_rf_beol_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  col_ca col_ca 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  sw_dnwell sw_dnwell 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  m m 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  ngcon ngcon 0 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  egulvtnfet_mmw_6t  swrfmhc_local swrfmhc_local 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spinfetpd)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spinfetpd)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spinfetpd)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spinfetwl)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spinfetwl)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spinfetwl)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spipfetpu)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spipfetpu)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spipfetpu)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjnfetpd)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjnfetpd)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjnfetpd)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjnfetwl)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjnfetwl)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjnfetwl)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjpfetpu)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjpfetpu)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spjpfetpu)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgnfetpd)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgnfetpd)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgnfetpd)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgnfetwl)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgnfetwl)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgnfetwl)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgpfetpu)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgpfetpu)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spgpfetpu)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvnfetpd)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvnfetpd)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvnfetpd)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvnfetwl)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvnfetwl)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvnfetwl)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvpfetpu)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvpfetpu)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(spvpfetpu)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphnfetpd)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphnfetpd)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphnfetpd)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphnfetwl)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphnfetwl)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphnfetwl)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphpfetpu)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphpfetpu)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  md(dphpfetpu)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetwl)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetwl)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetwl)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetpd)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetpd)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetpd)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbpfetpu)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbpfetpu)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbpfetpu)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetrwl)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetrwl)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetrwl)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetrpd)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetrpd)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(tpbnfetrpd)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egncap  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egncap  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egncap  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  egncap  m m 0 ABSOLUTE
+   TRACE PROPERTY  egncap  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  ncap  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  ncap  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  ncap  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  ncap  m m 0 ABSOLUTE
+   TRACE PROPERTY  ncap  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egncap_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egncap_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egncap_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  egncap_rf  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  egncap_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  ncap_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  ncap_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  ncap_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  ncap_rf  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  ncap_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  ncapsoi_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  ncapsoi_mmw  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  ncapsoi_mmw  m m 0 ABSOLUTE
+   TRACE PROPERTY  ncapsoi_mmw  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  ncapsoi_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  pcap  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  pcap  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  pcap  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  pcap  m m 0 ABSOLUTE
+   TRACE PROPERTY  pcap  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  pcap_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  pcap_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  pcap_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  pcap_rf  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  pcap_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egpcap  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egpcap  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egpcap  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  egpcap  m m 0 ABSOLUTE
+   TRACE PROPERTY  egpcap  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  egpcap_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  egpcap_rf  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  egpcap_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  egpcap_rf  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  egpcap_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom1v8  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom1v8  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom3v3  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom3v3  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom4v  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom4v  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom5v  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom5v  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v  m m 0 ABSOLUTE
+   TRACE PROPERTY  mom7v  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom7v  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom7v  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  mom7v  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  mom7v  par par 0 ABSOLUTE
+   TRACE PROPERTY  mom7v  drawfill drawfill 0 ABSOLUTE
+   TRACE PROPERTY  mom7v  m m 0 ABSOLUTE
+   TRACE PROPERTY  mom10v  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom10v  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom10v  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  mom10v  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  mom10v  par par 0 ABSOLUTE
+   TRACE PROPERTY  mom10v  drawfill drawfill 0 ABSOLUTE
+   TRACE PROPERTY  mom10v  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom_rf  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom_rf  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom_rf  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom_rf  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_rf  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_rf  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_rf  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_rf  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_rf  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_rf  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_rf  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_rf  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom4v_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom4v_rf  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_rf  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_rf  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_rf  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom5v_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom5v_rf  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_rf  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_rf  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_rf  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom7v_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom7v_rf  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_rf  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_rf  par par 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_rf  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_rf  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom10v_rf  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom10v_rf  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_rf  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_rf  par par 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_rf  m m 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_rf  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom_mmw  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom_mmw  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom_mmw  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom_mmw  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom_mmw  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_mmw  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_mmw  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_mmw  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_mmw  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom1v8_mmw  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_mmw  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_mmw  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_mmw  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_mmw  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom3v3_mmw  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom4v_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom4v_mmw  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_mmw  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_mmw  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_mmw  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom4v_mmw  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom5v_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  apmom5v_mmw  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_mmw  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_mmw  par par 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_mmw  m m 0 ABSOLUTE
+   TRACE PROPERTY  apmom5v_mmw  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom7v_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom7v_mmw  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_mmw  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_mmw  par par 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_mmw  m m 0 ABSOLUTE
+   TRACE PROPERTY  mom7v_mmw  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom10v_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  mom10v_mmw  botlev botlev 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_mmw  toplev toplev 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_mmw  par par 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_mmw  m m 0 ABSOLUTE
+   TRACE PROPERTY  mom10v_mmw  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  q(esdegvnpn_poly)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  q(esdegvnpn_poly)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  q(esdegvnpn_poly)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdegvnpn_poly)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdvnpn_sti)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  q(esdvnpn_sti)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  q(esdvnpn_sti)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdvnpn_sti)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  d(esdpdnw_sti)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  d(esdpdnw_sti)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  d(esdpdnw_sti)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  d(esdpdnw_sti)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdvpnp_sti)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  q(esdvpnp_sti)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  q(esdvpnp_sti)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdvpnp_sti)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  d(esdegpdnw_poly)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  d(esdegpdnw_poly)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  d(esdegpdnw_poly)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  d(esdegpdnw_poly)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdegvpnp_poly)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  q(esdegvpnp_poly)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  q(esdegvpnp_poly)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdegvpnp_poly)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  d(esdndsx_sti)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  d(esdndsx_sti)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  d(esdndsx_sti)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  d(esdndsx_sti)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  d(esdegndsx_poly)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  d(esdegndsx_poly)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  d(esdegndsx_poly)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  d(esdegndsx_poly)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdnpn_sti)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  q(esdnpn_sti)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  q(esdnpn_sti)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdnpn_sti)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdegnpn_poly)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  q(esdegnpn_poly)  a a 1e-15 ABSOLUTE
+   TRACE PROPERTY  q(esdegnpn_poly)  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(esdegnpn_poly)  sac sac 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdscr  m m 0 ABSOLUTE
+   TRACE PROPERTY  esdscr  areapd areapd 1e-15 ABSOLUTE
+   TRACE PROPERTY  esdscr  perimpd perimpd 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdscr  areanw areanw 1e-15 ABSOLUTE
+   TRACE PROPERTY  esdscr  perimnw perimnw 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdscr  areand areand 1e-15 ABSOLUTE
+   TRACE PROPERTY  esdscr  perimnd perimnd 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdscr  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdrcscr  m m 0 ABSOLUTE
+   TRACE PROPERTY  esdrcscr  areapd areapd 1e-15 ABSOLUTE
+   TRACE PROPERTY  esdrcscr  perimpd perimpd 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdrcscr  areapw areapw 1e-15 ABSOLUTE
+   TRACE PROPERTY  esdrcscr  perimpw perimpw 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdrcscr  areand areand 1e-15 ABSOLUTE
+   TRACE PROPERTY  esdrcscr  perimnd perimnd 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdrcscr  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdlpnp  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  esdlpnp  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdlpnp  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  esdlpnp  total_width total_width 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdlnpn  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  esdlnpn  esd_clamp esd_clamp 0 ABSOLUTE
+   TRACE PROPERTY  esdlnpn  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdlnpn  nrep nrep 0 ABSOLUTE
+   TRACE PROPERTY  esdlnpn  areapw areapw 1e-15 ABSOLUTE
+   TRACE PROPERTY  esdlnpn  perimpw perimpw 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdlnpn  total_width total_width 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(vpnp)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(vpnp)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  q(vpnp)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(vnpn)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  q(vnpn)  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  q(vnpn)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndres)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndres)  pbar pbar 0 ABSOLUTE
+   TRACE PROPERTY  r(opndres)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(opndres)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndres)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi)  pbar pbar 0 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi_rf)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi_rf)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(oppdres)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(oppdres)  pbar pbar 0 ABSOLUTE
+   TRACE PROPERTY  r(oppdres)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(oppdres)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(oppdres)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres)  pbar pbar 0 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres_rf)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres_rf)  drawdummy drawdummy 0 ABSOLUTE
+   TRACE PROPERTY  r(opnpcres_rf)  bp bp 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres)  pbar pbar 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres_rf)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres_rf)  drawdummy drawdummy 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnpcres_rf)  bp bp 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres)  pbar pbar 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres_rf)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(reopnarnpcres_rf)  bp bp 0 ABSOLUTE
+   TRACE PROPERTY  r(npcres)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(npcres)  pbar pbar 0 ABSOLUTE
+   TRACE PROPERTY  r(npcres)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(npcres)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(npcres)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(npcres_rf)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(npcres_rf)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(npcres_rf)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(npcres_rf)  drawdummy drawdummy 0 ABSOLUTE
+   TRACE PROPERTY  r(npcres_rf)  bp bp 0 ABSOLUTE
+   TRACE PROPERTY  r(nwres)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(nwres)  pbar pbar 0 ABSOLUTE
+   TRACE PROPERTY  r(nwres)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(nwres)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(nwres)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi_mmw)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi_mmw)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi_mmw)  s s 0 ABSOLUTE
+   TRACE PROPERTY  r(opndressoi_mmw)  ncr ncr 0 ABSOLUTE
+   TRACE PROPERTY  tdndsx  area area 1e-15 ABSOLUTE
+   TRACE PROPERTY  tdndsx  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  tdndsx  m m 0 ABSOLUTE
+   TRACE PROPERTY  egtdndsx  area area 1e-15 ABSOLUTE
+   TRACE PROPERTY  egtdndsx  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  egtdndsx  m m 0 ABSOLUTE
+   TRACE PROPERTY  tdpdnw  area area 1e-15 ABSOLUTE
+   TRACE PROPERTY  tdpdnw  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  tdpdnw  m m 0 ABSOLUTE
+   TRACE PROPERTY  egtdpdnw  area area 1e-15 ABSOLUTE
+   TRACE PROPERTY  egtdpdnw  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  egtdpdnw  m m 0 ABSOLUTE
+   TRACE PROPERTY  schky  area area 1e-15 ABSOLUTE
+   TRACE PROPERTY  schky  perim perim 5e-10 ABSOLUTE
+   TRACE PROPERTY  schky_mmw  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  schky_mmw  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  schky_mmw  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  schky_mmw  my my 0 ABSOLUTE
+   TRACE PROPERTY  symindp  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  symindp  n n 0 ABSOLUTE
+   TRACE PROPERTY  symindp  ct ct 0 ABSOLUTE
+   TRACE PROPERTY  symindp  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  symindp  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  symindp  ct_w ct_w 5e-10 ABSOLUTE
+   TRACE PROPERTY  indp  n n 0 ABSOLUTE
+   TRACE PROPERTY  indp  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  indp  shield shield 0 ABSOLUTE
+   TRACE PROPERTY  indp  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  indp  autog1 autog1 0 ABSOLUTE
+   TRACE PROPERTY  symct_mmw  n n 0 ABSOLUTE
+   TRACE PROPERTY  symct_mmw  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  symct_mmw  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  symct_mmw  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  symct_mmw  ct ct 0 ABSOLUTE
+   TRACE PROPERTY  symindp_mmw  n n 0 ABSOLUTE
+   TRACE PROPERTY  symindp_mmw  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  symindp_mmw  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  symindp_mmw  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  indp_mmw  n n 0 ABSOLUTE
+   TRACE PROPERTY  indp_mmw  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  indp_mmw  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  indp_mmw  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_xformer  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_xformer  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_xformer  n1 n1 0 ABSOLUTE
+   TRACE PROPERTY  int_xformer  n2 n2 0 ABSOLUTE
+   TRACE PROPERTY  int_xformer  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_xformer  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_xformer  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_xformer  n1 n1 0 ABSOLUTE
+   TRACE PROPERTY  stk_xformer  n2 n2 0 ABSOLUTE
+   TRACE PROPERTY  stk_xformer  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_xformer_mmw  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_xformer_mmw  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_xformer_mmw  n1 n1 0 ABSOLUTE
+   TRACE PROPERTY  int_xformer_mmw  n2 n2 0 ABSOLUTE
+   TRACE PROPERTY  int_xformer_mmw  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_xformer_mmw  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_xformer_mmw  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_xformer_mmw  n1 n1 0 ABSOLUTE
+   TRACE PROPERTY  stk_xformer_mmw  n2 n2 0 ABSOLUTE
+   TRACE PROPERTY  stk_xformer_mmw  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_balun  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_balun  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_balun  n1 n1 0 ABSOLUTE
+   TRACE PROPERTY  int_balun  n2 n2 0 ABSOLUTE
+   TRACE PROPERTY  int_balun  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_balun  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_balun  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_balun  n1 n1 0 ABSOLUTE
+   TRACE PROPERTY  stk_balun  n2 n2 0 ABSOLUTE
+   TRACE PROPERTY  stk_balun  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_balun_mmw  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_balun_mmw  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  int_balun_mmw  n1 n1 0 ABSOLUTE
+   TRACE PROPERTY  int_balun_mmw  n2 n2 0 ABSOLUTE
+   TRACE PROPERTY  int_balun_mmw  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_balun_mmw  din din 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_balun_mmw  width width 5e-10 ABSOLUTE
+   TRACE PROPERTY  stk_balun_mmw  n1 n1 0 ABSOLUTE
+   TRACE PROPERTY  stk_balun_mmw  n2 n2 0 ABSOLUTE
+   TRACE PROPERTY  stk_balun_mmw  spc spc 5e-10 ABSOLUTE
+   TRACE PROPERTY  cpwg  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpwg  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpwg  s s 0 ABSOLUTE
+   TRACE PROPERTY  cpwg  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  cpw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpw  s s 0 ABSOLUTE
+   TRACE PROPERTY  cpw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  msl  w w 0 ABSOLUTE
+   TRACE PROPERTY  msl  l l 0 ABSOLUTE
+   TRACE PROPERTY  msl  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  msl  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg  w w 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg  l l 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg  s s 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg  ss ss 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpw  w w 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpw  l l 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpw  s s 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpw  ss ss 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  coupledmsl  w w 0 ABSOLUTE
+   TRACE PROPERTY  coupledmsl  l l 0 ABSOLUTE
+   TRACE PROPERTY  coupledmsl  ss ss 0 ABSOLUTE
+   TRACE PROPERTY  coupledmsl  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  coupledmsl  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45l_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45l_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45l_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45l_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45l_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90l_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90l_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90l_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90l_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90l_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45bend_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45bend_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45bend_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45bend_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_45bend_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90bend_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90bend_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90bend_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90bend_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_90bend_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_noshield_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_noshield_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_noshield_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_noshield_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_noshield_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  scpwg_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  scpwg_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  scpwg_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  scpwg_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  scpwg_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_tee_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_tee_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_tee_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_tee_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpwg_tee_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  cpw_45l_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpw_45l_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpw_45l_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpw_45l_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpw_45bend_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpw_45bend_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpw_45bend_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpw_45bend_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpw_90l_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpw_90l_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpw_90l_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpw_90l_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpw_90bend_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpw_90bend_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpw_90bend_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpw_90bend_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  cpw_tee_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  cpw_tee_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  cpw_tee_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  cpw_tee_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  coupledscpwg_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  coupledscpwg_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  coupledscpwg_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  coupledscpwg_mmw  ss ss 0 ABSOLUTE
+   TRACE PROPERTY  coupledscpwg_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  coupledscpwg_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg_noshield_mmw  w w 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg_noshield_mmw  l l 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg_noshield_mmw  spc spc 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg_noshield_mmw  ss ss 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg_noshield_mmw  tn tn 0 ABSOLUTE
+   TRACE PROPERTY  coupledcpwg_noshield_mmw  bn bn 0 ABSOLUTE
+   TRACE PROPERTY  stub_open_mmw  modelset modelset 0 ABSOLUTE
+   TRACE PROPERTY  stub_short_mmw  modelset modelset 0 ABSOLUTE
+   TRACE PROPERTY  stub_radial_mmw  modelset modelset 0 ABSOLUTE
+   TRACE PROPERTY  msl_step_mmw  modelset modelset 0 ABSOLUTE
+   TRACE PROPERTY  cpw_y_mmw  modelset modelset 0 ABSOLUTE
+   TRACE PROPERTY  esdnsh  lesd lesd 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdnsh  wesd wesd 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdnsh  esdoxide esdoxide 0 ABSOLUTE
+   TRACE PROPERTY  esdnsh  ldop ldop 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdnsh  lsop lsop 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdnsh  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  esdnsh_stk  lesd lesd 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdnsh_stk  wesd wesd 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdnsh_stk  esdoxide esdoxide 0 ABSOLUTE
+   TRACE PROPERTY  esdnsh_stk  ldop ldop 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdnsh_stk  lsop lsop 5e-10 ABSOLUTE
+   TRACE PROPERTY  esdnsh_stk  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  bxnfet  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  bxnfet  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  bxnfet  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  bxpfet  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  bxpfet  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  bxpfet  nf nf 0 ABSOLUTE
+   TRACE PROPERTY  m(rram_egvlvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(rram_egvlvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(rram_egvlvtnfet)  w w 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(mram_hvtnfet)  l l 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(mram_hvtnfet)  p_la p_la 5e-10 ABSOLUTE
+   TRACE PROPERTY  m(mram_hvtnfet)  w w 5e-10 ABSOLUTE
+
+
+
+                   CELL COMPARISON RESULTS ( TOP LEVEL )
+
+
+
+                  #   #         #####################  
+                   # #          #                   #  
+                    #           #     INCORRECT     #  
+                   # #          #                   #  
+                  #   #         #####################  
+
+
+  Error:    Different numbers of ports (see below).
+  Error:    Different numbers of nets (see below).
+  Error:    Connectivity errors.
+  Warning:  Ambiguity points were found and resolved arbitrarily.
+
+LAYOUT CELL NAME:         dwa_encoder
+SOURCE CELL NAME:         dwa_encoder
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             18        20    *
+
+ Nets:             361       339    *
+
+ Instances:       1015       978    *    M (4 pins)
+                    22         0    *    D (2 pins)
+                    11         0    *    parapcap (3 pins)
+                ------    ------
+ Total Inst:      1048       978
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             18        20    *
+
+ Nets:             361       339    *
+
+ Instances:        691       691         M (4 pins)
+                ------    ------
+ Total Inst:       691       691
+
+
+       * = Number of objects in layout different from number in source.
+
+
+
+**************************************************************************************************************
+                                 INCORRECT OBJECTS
+**************************************************************************************************************
+
+
+LEGEND:
+-------
+
+  ne  = Naming Error (same layout name found in source
+        circuit, but object was matched otherwise).
+
+
+**************************************************************************************************************
+                                   INCORRECT NETS
+
+DISC#  LAYOUT NAME                                               SOURCE NAME
+**************************************************************************************************************
+
+  1    Net 462                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+  2    Net 463                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+  3    Net 464                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+  4    Net 465                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+  5    Net 466                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+  6    Net 467                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+  7    Net 468                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+  8    Net 469                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+  9    Net 470                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 10    Net 471                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 11    Net 472                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 12    Net 473                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 13    Net 474                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 14    Net 475                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 15    Net 476                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 16    Net 477                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 17    Net 478                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 18    Net 479                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 19    Net 480                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 20    Net 481                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 21    Net 482                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 22    Net 483                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 23    Net 1                                                     ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 24    ** no similar net **                                      VSS
+
+--------------------------------------------------------------------------------------------------------------
+
+ 25    Net 377                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 26    Net 382                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 27    Net 384                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 28    Net 337                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 29    Net 338                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 30    Net 345                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 31    Net 365                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 32    Net 376                                                   ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 33    Net X342/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 34    Net X343/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 35    Net X344/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 36    Net X345/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 37    Net X350/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 38    Net X352/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 39    Net X354/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 40    Net X356/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 41    Net X381/10                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 42    Net X381/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 43    Net X382/10                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 44    Net X382/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 45    Net X384/10                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 46    Net X384/11                                               ** no similar net **
+
+--------------------------------------------------------------------------------------------------------------
+
+ 47    ** no similar net **                                      XDCAP_T_0_20/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 48    ** no similar net **                                      XDCAP_T_0_20/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 49    ** no similar net **                                      XDCAP_T_0_19/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 50    ** no similar net **                                      XDCAP_T_0_19/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 51    ** no similar net **                                      XDCAP_T_0_18/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 52    ** no similar net **                                      XDCAP_T_0_18/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 53    ** no similar net **                                      XDCAP_T_0_16/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 54    ** no similar net **                                      XDCAP_T_0_16/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 55    ** no similar net **                                      XDCAP_T_0_15/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 56    ** no similar net **                                      XDCAP_T_0_15/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 57    ** no similar net **                                      XDCAP_T_0_14/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 58    ** no similar net **                                      XDCAP_T_0_14/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 59    ** no similar net **                                      XDCAP_T_0_13/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 60    ** no similar net **                                      XDCAP_T_0_13/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 61    ** no similar net **                                      XDCAP_T_0_12/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 62    ** no similar net **                                      XDCAP_T_0_12/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 63    ** no similar net **                                      XDCAP_T_0_10/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 64    ** no similar net **                                      XDCAP_T_0_10/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 65    ** no similar net **                                      XDCAP_T_0_3/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 66    ** no similar net **                                      XDCAP_T_0_3/net22
+
+--------------------------------------------------------------------------------------------------------------
+
+ 67    ** no similar net **                                      XDCAP_T_0_2/net21
+
+--------------------------------------------------------------------------------------------------------------
+
+ 68    ** no similar net **                                      XDCAP_T_0_2/net22
+
+
+**************************************************************************************************************
+                                   INCORRECT PORTS
+
+DISC#  LAYOUT NAME                                               SOURCE NAME
+**************************************************************************************************************
+
+ 69    ** missing port **                                        VDD on net: VDD
+ 70    ** missing port **                                        VSS on net: VSS
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:              18         18            0            2
+
+   Nets:              316        316           45           23
+
+   Instances:         305        305           41           41    M(lvtnfet)
+                      345        345            0            0    M(lvtpfet)
+                  -------    -------    ---------    ---------
+   Total Inst:        650        650           41           41
+
+
+o Statistics:
+
+   70 layout instances were filtered and their pins removed from adjoining nets.
+
+   362 layout mos transistors were reduced to 75.
+     287 mos transistors were deleted by parallel reduction.
+   362 source mos transistors were reduced to 75.
+     287 mos transistors were deleted by parallel reduction.
+
+   9 nets were matched arbitrarily.
+
+
+o Initial Correspondence Points:
+
+   Ports:        therm_in[3] therm_in[1] therm_in[2] therm_in[0] clk therm_in[5] therm_in[4]
+                 therm_in[7] therm_in[6] reset therm_out[4] therm_out[1] therm_out[5]
+                 therm_out[0] therm_out[3] therm_out[7] therm_out[2] therm_out[6]
+
+
+o Ambiguity Resolution Points:
+
+      (Each one of the following objects belongs to a group of indistinguishable objects.
+       The listed objects were matched arbitrarily by the Ambiguity Resolution feature of LVS.
+       Arbitrary matching may be prevented by assigning names to these objects or to adjacent nets).
+
+       Layout                                                    Source
+       ------                                                    ------
+
+                                     Nets
+                                     ----
+
+       378                                                       XDCAP_T_0_1/net21
+       379                                                       XDCAP_incr_T_0_1/net21
+       380                                                       XDCAP_T_0_9/net21
+       350                                                       XDCAP_T_0_8/net21
+       383                                                       XDCAP_T_0_7/net21
+       374                                                       XDCAP_T_0_6/net21
+       381                                                       XDCAP_T_0_5/net21
+       385                                                       XDCAP_T_0_11/net21
+       X383/10                                                   XDCAP_T_0_22/net22
+
+
+
+
+**************************************************************************************************************
+                                  UNMATCHED OBJECTS
+       LAYOUT                                                    SOURCE
+**************************************************************************************************************
+
+       377                                                       ** unmatched net **
+       382                                                       ** unmatched net **
+       384                                                       ** unmatched net **
+       337                                                       ** unmatched net **
+       338                                                       ** unmatched net **
+       345                                                       ** unmatched net **
+       365                                                       ** unmatched net **
+       376                                                       ** unmatched net **
+       X342/11                                                   ** unmatched net **
+       X343/11                                                   ** unmatched net **
+       X344/11                                                   ** unmatched net **
+       X345/11                                                   ** unmatched net **
+       X350/11                                                   ** unmatched net **
+       X352/11                                                   ** unmatched net **
+       X354/11                                                   ** unmatched net **
+       X356/11                                                   ** unmatched net **
+       X381/10                                                   ** unmatched net **
+       X381/11                                                   ** unmatched net **
+       X382/10                                                   ** unmatched net **
+       X382/11                                                   ** unmatched net **
+       X384/10                                                   ** unmatched net **
+       X384/11                                                   ** unmatched net **
+
+       X342/M0(2.1940,6.9900)  M(lvtnfet)                        ** unmatched instance **
+       X342/M1(2.3100,6.9900)  M(lvtnfet)                        ** unmatched instance **
+       X342/M2(2.4260,6.9900)  M(lvtnfet)                        ** unmatched instance **
+       X343/M0(2.1940,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X343/M1(2.3100,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X343/M2(2.4260,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X344/M0(2.1940,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X344/M1(2.3100,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X344/M2(2.4260,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X345/M0(3.1220,2.7700)  M(lvtnfet)                        ** unmatched instance **
+       X345/M1(3.2380,2.7700)  M(lvtnfet)                        ** unmatched instance **
+       X345/M2(3.3540,2.7700)  M(lvtnfet)                        ** unmatched instance **
+       X346/M2(4.8620,2.6700)  M(lvtnfet)                        ** unmatched instance **
+       X347/M2(7.2980,2.7700)  M(lvtnfet)                        ** unmatched instance **
+       X348/M2(7.8780,2.7700)  M(lvtnfet)                        ** unmatched instance **
+       X349/M2(8.4580,2.7700)  M(lvtnfet)                        ** unmatched instance **
+       X350/M0(8.5940,5.6500)  M(lvtnfet)                        ** unmatched instance **
+       X350/M1(8.4780,5.6500)  M(lvtnfet)                        ** unmatched instance **
+       X350/M2(8.3620,5.6500)  M(lvtnfet)                        ** unmatched instance **
+       X351/M2(9.0380,2.7700)  M(lvtnfet)                        ** unmatched instance **
+       X352/M0(9.5220,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X352/M1(9.4060,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X352/M2(9.2900,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X353/M2(9.6180,2.7700)  M(lvtnfet)                        ** unmatched instance **
+       X354/M0(9.3860,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X354/M1(9.5020,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X354/M2(9.6180,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X355/M2(10.1980,2.7700)  M(lvtnfet)                       ** unmatched instance **
+       X356/M0(9.9660,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X356/M1(10.0820,8.4300)  M(lvtnfet)                       ** unmatched instance **
+       X356/M2(10.1980,8.4300)  M(lvtnfet)                       ** unmatched instance **
+       X381/M0(8.2260,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X381/M2(8.4580,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X381/M3(8.5740,7.0900)  M(lvtnfet)                        ** unmatched instance **
+       X382/M0(8.4580,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X382/M2(8.6900,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X382/M3(8.8060,8.4300)  M(lvtnfet)                        ** unmatched instance **
+       X383/M2(9.5020,2.6700)  M(lvtnfet)                        ** unmatched instance **
+       X384/M0(9.6180,8.5300)  M(lvtnfet)                        ** unmatched instance **
+       X384/M2(9.8500,8.5300)  M(lvtnfet)                        ** unmatched instance **
+       X384/M3(9.9660,8.5300)  M(lvtnfet)                        ** unmatched instance **
+
+       ** unmatched net **                                       XDCAP_T_0_20/net21
+       ** unmatched net **                                       XDCAP_T_0_20/net22
+       ** unmatched net **                                       XDCAP_T_0_19/net21
+       ** unmatched net **                                       XDCAP_T_0_19/net22
+       ** unmatched net **                                       XDCAP_T_0_18/net21
+       ** unmatched net **                                       XDCAP_T_0_18/net22
+       ** unmatched net **                                       XDCAP_T_0_16/net21
+       ** unmatched net **                                       XDCAP_T_0_16/net22
+       ** unmatched net **                                       XDCAP_T_0_15/net21
+       ** unmatched net **                                       XDCAP_T_0_15/net22
+       ** unmatched net **                                       XDCAP_T_0_14/net21
+       ** unmatched net **                                       XDCAP_T_0_14/net22
+       ** unmatched net **                                       XDCAP_T_0_13/net21
+       ** unmatched net **                                       XDCAP_T_0_13/net22
+       ** unmatched net **                                       XDCAP_T_0_12/net21
+       ** unmatched net **                                       XDCAP_T_0_12/net22
+       ** unmatched net **                                       XDCAP_T_0_10/net21
+       ** unmatched net **                                       XDCAP_T_0_10/net22
+       ** unmatched net **                                       XDCAP_T_0_3/net21
+       ** unmatched net **                                       XDCAP_T_0_3/net22
+       ** unmatched net **                                       XDCAP_T_0_2/net21
+       ** unmatched net **                                       XDCAP_T_0_2/net22
+
+       ** unmatched instance **                                  XDCAP_incr_T_0_1/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_22/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_20/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_20/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_20/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_19/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_19/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_19/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_18/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_18/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_18/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_16/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_16/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_16/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_15/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_15/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_15/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_14/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_14/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_14/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_13/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_13/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_13/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_12/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_12/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_12/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_10/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_10/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_10/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_9/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_8/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_7/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_6/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_5/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_3/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_3/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_3/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_2/MN0  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_2/MN3  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_2/MN1  M(lvtnfet)
+       ** unmatched instance **                                  XDCAP_T_0_1/MN3  M(lvtnfet)
+
+
+**************************************************************************************************************
+                                         SUMMARY
+**************************************************************************************************************
+
+Total CPU Time:      0 sec
+Total Elapsed Time:  0 sec

@@ -24,7 +24,9 @@ Each file I rewrote has its unmodified example version saved beside it as
 | `script_innovus_init.tcl` | **rewritten** | SOCV off, aging derates off, both with reasons inline |
 | `script_innovus_floorplan.tcl` | **rewritten** | 450 lines of DSP pin/guide logic replaced with ~50 |
 | `script_innovus_powerplan.tcl` | **rewritten** | well-bias fix, design-scale stripes, LVT endcap/tap cells |
-| `script_innovus_pnr.tcl` | **rewritten** | library-discovered cell lists, DSP IO scripts removed, DEF/SDF added |
+| `script_innovus_pnr.tcl` | **rewritten** | library-discovered cell lists, DSP IO scripts removed |
+| `script_innovus_outputs.tcl` | **new** | reports, verification, GDS/DEF/SDF/netlist — re-runnable on its own |
+| `script_innovus_resume_outputs.tcl` | **new** | restores a checkpoint and runs just the outputs stage |
 | `constraints/dwa_encoder.sdc` | unchanged | 1 ns period, 0.2 ns IO delay, reset false-pathed |
 | `report_timing_debug.tcl` | unchanged | generic, works on any design |
 | `netlist/dwa_encoder.v` | unchanged | identical to `../pnr/netlist/dwa_encoder.v` |
@@ -99,6 +101,36 @@ Under `reports/`:
 Note the DEF and SDF land here, not in `../pnr/`. `../extraction/run_quantus.sh`
 copies from `../pnr/dwa_encoder.def`, so point it at this directory (or copy the
 DEF across) when you want to extract this version.
+
+## Resuming after a failed report
+
+Place, CTS, route and fill end with `saveDesign chkpoint_innovus_fill`, and
+everything after that lives in `script_innovus_outputs.tcl`. If a report or
+verification step fails, you do not need to repeat the run:
+
+```sh
+innovus -no_gui -files script_innovus_resume_outputs.tcl
+```
+
+That restores `chkpoint_innovus_fill.enc.dat` and runs reports, verification
+and output generation only. Point `resume_checkpoint` at
+`chkpoint_innovus_postroute.enc.dat` instead if fill is the part you need to
+redo.
+
+Every report and verification command in the outputs stage is wrapped so it
+cannot abort the run before the GDS, DEF, netlist and SDF are written. Check
+the reports themselves rather than the exit status. Two specific traps that
+already bit this flow:
+
+- The run ends on `optDesign -postRoute -hold`, which leaves the session in
+  **hold** analysis mode. `report_constraint -drv_violation_type` is then
+  ignored with TCLCMD-1106, and `report_timing` reports early paths. The
+  outputs script sets `setAnalysisMode -checkType setup` first.
+- `reportDeCap` errors unless decap cells were registered with
+  `addDeCapCellCandidates`. This flow does not register them — that command
+  needs a per-cell capacitance in pF and the example's values are SLVT numbers
+  that are wrong for the LVT decaps. Decap usage shows up in the summary
+  report instead.
 
 ## Hard gates
 

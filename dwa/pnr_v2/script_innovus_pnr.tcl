@@ -201,43 +201,6 @@ for {set drc_pass 0} {$drc_pass < 2} {incr drc_pass} {
 saveDesign chkpoint_innovus_fill
 report_timing_debug fill
 
-# ---- Reports ----
-set pnr_rpt_dir [reports_dir pnr]
-report_area  > [file join $pnr_rpt_dir report_area_pnr.rpt]
-report_power > [file join $pnr_rpt_dir report_power_pnr.rpt]
-report_timing -max_paths 5 > [file join $pnr_rpt_dir report_timing_pnr.rpt]
-summaryReport -nohtml -outfile [file join $pnr_rpt_dir report_summary_pnr.rpt]
-catch {report_ccopt_clock_trees -histograms \
-	-file [file join $pnr_rpt_dir report_clock_trees_final.rpt]}
-catch {report_constraint -all_violators -drv_violation_type max_transition \
-	> [file join $pnr_rpt_dir report_max_transition_pnr.rpt]}
-reportDeCap > [file join $pnr_rpt_dir report_decap_pnr.rpt]
-
-clearDrc
-verify_drc -report [file join $pnr_rpt_dir report_drc_pnr.rpt]
-verify_antenna -report [file join $pnr_rpt_dir report_antenna_pnr.rpt]
-verifyConnectivity -type all -report [file join $pnr_rpt_dir report_connectivity_pnr.rpt]
-verify_power_via -report [file join $pnr_rpt_dir verify_power_via_final.rpt]
-reportGlobalNetConnect > [file join $pnr_rpt_dir report_globalnet_pnr.rpt]
-saveDesign chkpoint_innovus
-
-# ---- Outputs ----
-# Colorless layermap, matching the LVS setup that the pnr/ flow uses.
-streamOut ${design}.gds2 \
-	-mapFile $pdk_path/PlaceRoute/Innovus/Techfiles/9M_2Mx_5Cx_1Jx_1Ox_LB/22FDSOI_9M_2Mx_5Cx_1Jx_1Ox_LB_edi2gds_colorless.layermap \
-	-merge [list "$logic_lib_path/gds/gf22nsdllogl20hdl116a.gds"]
-write_lef_abstract -stripePin -PGPinLayers {4} ${design}.lef
-saveNetlist ${design}.pnr.v
-saveNetlist ${design}.pnr.phys.v -phys
-
-# DEF feeds extraction/run_quantus.sh; SDF feeds gate_sim/run_xcelium.sh.
-defOut -netlist -routing ${design}.def
-
-setAnalysisMode -setup
-set_analysis_view -setup view_slow -hold view_slow
-write_sdf -view view_slow ${design}_WC.sdf
-setAnalysisMode -hold
-set_analysis_view -setup view_fast -hold view_fast
-write_sdf -view view_fast ${design}_BC.sdf
+source script_innovus_outputs.tcl
 
 exit

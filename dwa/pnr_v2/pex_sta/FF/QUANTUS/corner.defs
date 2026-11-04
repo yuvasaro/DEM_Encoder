@@ -1,0 +1,3 @@
+DEFINE FuncRCmax /tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/FuncRCmax
+DEFINE FuncRCmin /tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/FuncRCmin
+DEFINE nominal /tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/nominal

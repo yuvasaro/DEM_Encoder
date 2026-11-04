@@ -1,0 +1,7 @@
+// This command will allow the flattening of the empty/phy_only cells in the LVS source netlist. 
+// No need to define empty/phy_only cells with "LVS OPEN" OR "LVS
+LVS SPICE CULL PRIMITIVE SUBCIRCUITS YES
+
+// Any customer specific LVS settings can be defined below
+// LVS FILTER 	<cell>  OPEN/SHORT
+// LVS BOX 		<cell>

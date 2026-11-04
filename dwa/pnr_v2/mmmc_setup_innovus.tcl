@@ -1,29 +1,28 @@
-# Innovus MMMC setup for implementation optimization.
-# This is not a substitute for the full GF reference-flow signoff view set.
+# Innovus MMMC setup for dwa_encoder implementation.
+#
+# Two corners, matching the validated pnr/ flow: SSG 0.72 V / 125 C for setup
+# and FFG 0.88 V / -40 C for hold. The example flow's three ULVT views
+# (0.81 / 0.945 / 0.90 V) do not exist for the LVT library and are not used.
+#
+# Constraint mode reads constraints/dwa_encoder.sdc. The example pointed at
+# constraints_nS_pF.tcl, which calls get_sync_input_names / get_async_input_names
+# from the DSP wrapper's port contract and errors out on a design that has no
+# i_ports_* or i_FDF_inputs_* ports.
 
-create_library_set -name lib_slow -timing [list \
-	$logic_lib_path/liberty/ccs_lvf/gf22nsdvlogl20hdl116a_SSG_0P81V_0P00V_0P00V_0P00V_125C.lib.gz \
-	$logic_lib_path/liberty/logic_synth_lvf/gf22nsdvlogl20hdl116a_SSG_0P81V_0P00V_0P00V_0P00V_125C.lib.gz]
-create_library_set -name lib_fast -timing [list \
-	$logic_lib_path/liberty/ccs_lvf/gf22nsdvlogl20hdl116a_FFG_0P945V_0P00V_0P00V_0P00V_M40C.lib.gz \
-	$logic_lib_path/liberty/logic_synth_lvf/gf22nsdvlogl20hdl116a_FFG_0P945V_0P00V_0P00V_0P00V_M40C.lib.gz]
-create_library_set -name lib_nominal -timing [list \
-	$logic_lib_path/liberty/ccs_lvf/gf22nsdvlogl20hdl116a_TT_0P90V_0P00V_0P00V_0P00V_25C.lib.gz \
-	$logic_lib_path/liberty/logic_synth_lvf/gf22nsdvlogl20hdl116a_TT_0P90V_0P00V_0P00V_0P00V_25C.lib.gz]
+create_library_set -name lib_slow -timing [list $worst_timing_lib]
+create_library_set -name lib_fast -timing [list $best_timing_lib]
 
-create_rc_corner -name rc_slow -qx_tech_file \
-	$pdk_path/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/FuncRCmax/qrcTechFile
-create_rc_corner -name rc_fast -qx_tech_file \
-	$pdk_path/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/FuncRCmin/qrcTechFile
-create_rc_corner -name rc_nominal -qx_tech_file \
-	$pdk_path/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/nominal/qrcTechFile
+create_rc_corner -name rc_slow -T 125 \
+	-qx_tech_file $pdk_path/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/FuncCmax/qrcTechFile
+create_rc_corner -name rc_fast -T -40 \
+	-qx_tech_file $pdk_path/PEX/QRC/9M_2Mx_5Cx_1Jx_1Ox_LBthick/FuncCmin/qrcTechFile
 
 create_delay_corner -name dc_slow -library_set lib_slow -rc_corner rc_slow
 create_delay_corner -name dc_fast -library_set lib_fast -rc_corner rc_fast
-create_delay_corner -name dc_nominal -library_set lib_nominal -rc_corner rc_nominal
-create_constraint_mode -name mode_func -sdc_files {constraints_nS_pF.tcl}
+
+create_constraint_mode -name mode_func -sdc_files [list constraints/$design.sdc]
+
 create_analysis_view -name view_slow -constraint_mode mode_func -delay_corner dc_slow
 create_analysis_view -name view_fast -constraint_mode mode_func -delay_corner dc_fast
-create_analysis_view -name view_nominal -constraint_mode mode_func -delay_corner dc_nominal
-set_analysis_view -setup {view_slow view_fast view_nominal} \
-	-hold {view_slow view_fast view_nominal}
+
+set_analysis_view -setup {view_slow} -hold {view_fast}

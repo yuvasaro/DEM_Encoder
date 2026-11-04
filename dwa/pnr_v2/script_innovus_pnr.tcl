@@ -1,63 +1,63 @@
 ################################################################################
-# Golden 3 GHz GF22FDX place/CTS/route flow.
-# Combines the i_sclk-at-port interface model with selected pnr_v9 RFL practices.
+# Place / CTS / route / fill for dwa_encoder.
+#
+# Changes from the example:
+#  * Cell lists (CTS buffers and inverters, hold delay cells, fill, decap) are
+#    discovered from the loaded library instead of hardcoded as HDBSLT20_*.
+#    The LVT library does not use the ULVT library's drive-strength suffixes,
+#    so names like HDBSLT20_BUF_S_8 or HDBSLT20_FILL128 do not exist here.
+#  * No cts_2w2s non-default rule and no VSS shielding on the clock: both came
+#    from 9M_2Mx_5Cx_1Jx_1Ox_LB_cts_NDR.lef, which is not in this directory.
+#  * Dropped report_io_debug.tcl, report_io_timing.tcl and sweep_io_windows.tcl.
+#    All three characterize the DSP wrapper's async interface contract through
+#    get_sync_input_names / get_async_input_names and have nothing to say about
+#    a design whose entire interface is clk, reset, therm_in and therm_out.
+#    report_timing_debug.tcl is generic and is kept.
+#  * Dropped the core_clk source-latency resets: the clock here is named clk by
+#    constraints/dwa_encoder.sdc, and that SDC sets no source latency, so the
+#    resets were no-ops pointing at a clock that does not exist.
+#  * addDeCapCellCandidates replaced with plain addFiller on the DCAP cells.
+#    The example's capacitance arguments are SLVT cell values and would be
+#    wrong for the LVT decaps.
+#  * Added DEF and SDF output at the end, so extraction/ and gate_sim/ can
+#    consume this run the same way they consume pnr/.
 ################################################################################
 
 setDesignMode -process 22 -flowEffort standard
 
 source report_timing_debug.tcl
-source report_io_debug.tcl
 
-# SOCV/LVF + AG2 aging (SSG/FFG from gf22nsdvlogl20hdl116a_AG2_Derate_Values.csv).
-setAnalysisMode -analysisType onChipVariation -socv true -cppr both
-setDelayCalMode -socv_lvf_mode early_late
-setDelayCalMode -socv_use_lvf_tables all
-catch {setDelayCalMode -equivalent_waveform_model propagation}
-catch {setDelayCalMode -ewm_type moments}
-if {[file readable apply_timing_derates.tcl]} {
-	source apply_timing_derates.tcl
-}
+setAnalysisMode -analysisType onChipVariation -cppr both
 
-# Prefer stronger CTS drives (v7-style) for a shallower tree; keep clock-special
-# _S_ cells for leaf flexibility. Drop INV_S_4/_5/_6 to raise the min drive.
-set cts_buf_cells {
-	HDBSLT20_BUF_S_8 HDBSLT20_BUF_S_10 HDBSLT20_BUF_S_12
-	HDBSLT20_BUF_8 HDBSLT20_BUF_10 HDBSLT20_BUF_12
-	HDBSLT20_BUF_16 HDBSLT20_BUF_16P5 HDBSLT20_BUF_24
-}
-set cts_inv_cells {
-	HDBSLT20_INV_S_8 HDBSLT20_INV_S_10 HDBSLT20_INV_S_12
-}
-set hold_delay_cells {
-	HDBSLT20_DEL_L4D50_1 HDBSLT20_DEL_L4D50_2 HDBSLT20_DEL_L4D50_4 HDBSLT20_DEL_L4D50_8
-	HDBSLT20_DEL_L4D75_1 HDBSLT20_DEL_L4D75_2 HDBSLT20_DEL_L4D75_4 HDBSLT20_DEL_L4D75_8
-	HDBSLT20_DEL_L4D100_1 HDBSLT20_DEL_L4D100_2 HDBSLT20_DEL_L4D100_4 HDBSLT20_DEL_L4D100_8
-	HDBSLT20_DEL_L6D125_1 HDBSLT20_DEL_L6D125_2 HDBSLT20_DEL_L6D125_4 HDBSLT20_DEL_L6D125_8
-	HDBSLT20_DEL_L6D150_1 HDBSLT20_DEL_L6D150_2 HDBSLT20_DEL_L6D150_4 HDBSLT20_DEL_L6D150_8
+# ---- Library cell discovery (needs the design initialized) ----
+set cts_buf_cells [lib_cells_required "CTS buffer" [list ${lib_prefix}_BUF_* ${lib_prefix}_BUF*]]
+set cts_inv_cells [lib_cells_required "CTS inverter" [list ${lib_prefix}_INV_* ${lib_prefix}_INV*]]
+
+# Hold-fixing delay cells are optional: if the library ships none under this
+# name pattern, Innovus will fix hold with ordinary buffers instead.
+set hold_delay_cells [lib_cells_matching [list ${lib_prefix}_DEL_* ${lib_prefix}_DEL*]]
+if {[llength $hold_delay_cells] > 0} {
+	puts "INFO: hold delay cells -> $hold_delay_cells"
+} else {
+	puts "INFO: no ${lib_prefix}_DEL_* cells; hold fixing will use buffers"
 }
 
-# Placement: retain the 0.4 density setting from the clean v7 baseline.
+# ---- Placement ----
 setPlaceMode -place_global_cong_effort high
 setPlaceMode -place_global_max_density 0.3
 setPlaceMode -place_global_uniform_density true
+setOptMode -fixFanoutLoad true
 place_opt_design
 saveDesign chkpoint_innovus_place
 report_timing_debug place
-report_io_debug place
 
-# Clock tree.
-setAnalysisMode -cppr both
-# Keep CTS preferred layers within the NanoRoute limit of layer 6 (C4).
-# The previous 6/7 preference triggered IMPCCOPT-5067/1361 correlation warnings
-# because routing is capped at C4 (setDesignMode -topRoutingLayer C4).
-create_route_type -name cts_trunk_type \
-	-top_preferred_layer 6 -bottom_preferred_layer 5 \
-	-non_default_rule cts_2w2s -shield_net VSS
-create_route_type -name cts_leaf_type \
-	-top_preferred_layer 6 -bottom_preferred_layer 5
-create_route_type -name cts_top_type \
-	-top_preferred_layer 6 -bottom_preferred_layer 5 \
-	-non_default_rule cts_2w2s -shield_net VSS
+# ---- Clock tree ----
+# Three flops on one clock, so the tree is shallow by construction. Layer
+# preference stays inside the layer-6 (C4) routing cap to avoid
+# IMPCCOPT-5067/1361 correlation warnings.
+create_route_type -name cts_trunk_type -top_preferred_layer 6 -bottom_preferred_layer 5
+create_route_type -name cts_leaf_type  -top_preferred_layer 6 -bottom_preferred_layer 5
+create_route_type -name cts_top_type   -top_preferred_layer 6 -bottom_preferred_layer 5
 
 set_ccopt_property -net_type trunk route_type cts_trunk_type
 set_ccopt_property -net_type leaf  route_type cts_leaf_type
@@ -68,37 +68,35 @@ set_ccopt_property target_skew 0.015
 set_ccopt_property buffer_cells $cts_buf_cells
 set_ccopt_property inverter_cells $cts_inv_cells
 set_ccopt_property use_inverters true
-
-# v11 trees were ~27 stages / ~220 ps deep with early launch/capture divergence
-# (CPPR reclaimed only ~2 ps); cap latency to shrink uncommon-path skew and OCV.
 set_ccopt_property target_insertion_delay 0.150
 
-# Keep all interface assertions referenced to the physical i_sclk port.
+# Keep interface assertions referenced to the physical clk port.
 set_db cts_update_io_latency false
 catch {set_ccopt_property update_io_latency false}
+
+# Generated fresh rather than read from constraints/dwa_encoder.ccopt: that file
+# was written by the pnr/ flow and names its views (WC, BC) and constraint mode
+# (CON), which do not exist in this flow's MMMC setup.
 create_ccopt_clock_tree_spec
-# Let optimization schedule capture-clock delays intentionally instead of
-# relying on accidental tree imbalance (v11 worst setup path got +52 ps of it).
+
 setOptMode -usefulSkew true
 catch {setOptMode -usefulSkewCCOpt medium}
 clock_opt_design
 optDesign -postCTS
 
-set_interactive_constraint_modes [all_constraint_modes -active]
-catch {reset_clock_latency -source [get_ports i_sclk]}
-set_clock_latency -source 0 -clock core_clk [get_ports i_sclk]
+set_propagated_clock [all_clocks]
 
-# Unlike pnr_v9, do not ignore in2reg/reg2out: those paths define the contract.
-setOptMode -holdFixingCells $hold_delay_cells
+if {[llength $hold_delay_cells] > 0} {
+	setOptMode -holdFixingCells $hold_delay_cells
+}
 setOptMode -fixFanoutLoad true
 optDesign -postCTS -hold
-catch {report_ccopt_clock_trees -histograms -file report_clock_trees_postcts.rpt}
+catch {report_ccopt_clock_trees -histograms \
+	-file [file join [reports_dir pnr] report_clock_trees_postcts.rpt]}
 saveDesign chkpoint_innovus_postcts
 report_timing_debug postcts
-report_io_debug postcts
 
-# SI-aware routing and post-route optimization.
-setAnalysisMode -analysisType onChipVariation -socv true -cppr both
+# ---- Route ----
 setDelayCalMode -SIAware true
 setNanoRouteMode -reset
 setNanoRouteMode -routeTopRoutingLayer 6
@@ -110,16 +108,11 @@ setNanoRouteMode -routeConcurrentMinimizeViaCountEffort high
 setNanoRouteMode -routeReserveSpaceForMultiCut true
 setNanoRouteMode -routeWithSiDriven true
 setNanoRouteMode -routeWithTimingDriven true
-# Secondary: improve signal Via1 landings for production Calibre GRVx.EN/EX
-# (smoke had none; still cheap insurance vs square-V1 enclosure).
 setNanoRouteMode -droutePostRouteSwapVia true
 setNanoRouteMode -drouteUseMultiCutViaEffort medium
 setNanoRouteMode -routeWithViaInPin 1:1
 setNanoRouteMode -routeWithViaOnlyForStandardCellPin 1:1
 catch {setNanoRouteMode -routeUseAutoVia true}
-# Deferred: completed smoke PnR did not use this; re-enable on next full PnR.
-# catch {setNanoRouteMode -route_with_via_in_pin true}
-setNanoRouteMode -routeEnforceNdrOnSpecialNetWire true
 setNanoRouteMode -drouteFixAntenna true
 setOptMode -opt_setup_target_slack 0.05
 catch {setOptMode -usefulSkewPostRoute true}
@@ -129,14 +122,13 @@ setExtractRCMode -engine postRoute -effortLevel high \
 	-total_c_th 0 -relative_c_th 1 -coupling_c_th 0.1 \
 	-lefTechFileMap $pdk_path/PlaceRoute/Innovus/Techfiles/9M_2Mx_5Cx_1Jx_1Ox_LB/22FDSOI_9M_2Mx_5Cx_1Jx_1Ox_LB_qrc_leftech.map
 optDesign -postRoute
-setOptMode -opt_hold_cells $hold_delay_cells
-# Over-fix hold so post-fill ecoRoute drift stays positive (v12_0p3: +15 ps
-# pre-fill -> -9 ps final).
+if {[llength $hold_delay_cells] > 0} {
+	setOptMode -opt_hold_cells $hold_delay_cells
+}
 setOptMode -opt_hold_target_slack 0.020
 optDesign -postRoute -hold
 
-# One extra guarded post-route pass if setup is still negative (pnr_v9
-# plateaued at WNS -36 ps; this is cheap insurance, not a redesign).
+# One extra guarded pass if setup is still negative.
 set worst_late_paths [report_timing -collection -late -max_paths 1]
 if {[sizeof_collection $worst_late_paths] > 0 \
 		&& [get_property [index_collection $worst_late_paths 0] slack] < 0} {
@@ -146,39 +138,8 @@ if {[sizeof_collection $worst_late_paths] > 0 \
 }
 saveDesign chkpoint_innovus_postroute
 report_timing_debug postroute
-report_io_debug postroute
 
-# Fixed-layout IO delay sweep after postroute only (plus pex_sta later).
-# Restore seed constraints inside sweep_io_windows.tcl.
-set_interactive_constraint_modes [all_constraint_modes -active]
-catch {reset_clock_latency -source [get_ports $clock_port]}
-set_clock_latency -source 0 -clock core_clk [get_ports $clock_port]
-set ::io_sweep_outdir [file join $reports_root timing postroute io]
-if {[catch {source sweep_io_windows.tcl} sweep_msg]} {
-	puts "SWEEP_FAILED (postroute): $sweep_msg"
-}
-
-# Fill and final detail-route repair.
-set_db add_fillers_prefix FILL
-set_db add_fillers_cells {
-	HDBSLT20_FILL128 HDBSLT20_FILL64 HDBSLT20_FILL32 HDBSLT20_FILL16
-	HDBSLT20_FILL12 HDBSLT20_FILL8 HDBSLT20_FILL6 HDBSLT20_FILL5
-	HDBSLT20_FILL4 HDBSLT20_FILL3 HDBSLT20_FILL2 HDBSLT20_FILL1
-}
-addDeCapCellCandidates HDBSLT20_DCAP_V4_5 2.484859
-addDeCapCellCandidates HDBSLT20_DCAP_V4_8 3.320826
-addDeCapCellCandidates HDBSLT20_DCAP_V4_16 5.530273
-addDeCapCellCandidates HDBSLT20_DCAP_V4_32 9.891576
-addDeCapCellCandidates HDBSLT20_DCAP_V4_64 18.65915
-addFiller
-ecoRoute -target
-clearDrc
-verify_drc
-ecoRoute -fix_drc
-
-# pnr_v9 left residual C3-vs-VDD shorts after a single ecoRoute -fix_drc pass
-# (pnr_v9/report_drc_pnr.rpt). Repeat detail-route repair while violations
-# remain, up to two extra passes.
+# ---- Fill and final detail-route repair ----
 proc drc_is_clean {} {
 	clearDrc
 	verify_drc -report drc_check_tmp.rpt
@@ -187,19 +148,41 @@ proc drc_is_clean {} {
 	close $fp
 	return [expr {[string first "No DRC violations were found" $txt] >= 0}]
 }
+
+proc fill_dwa_encoder {} {
+	global lib_prefix
+	# Decaps first, largest available preferred, then plain fill to close every
+	# remaining gap. Gaps break well continuity, which puts floating bodies back
+	# into the extracted layout.
+	set dcap [lib_cells_matching [list ${lib_prefix}_DCAP_V4_* ${lib_prefix}_DCAP*]]
+	if {[llength $dcap] > 0} {
+		eval addFiller -cell $dcap -prefix DCAP
+	} else {
+		puts "WARN: no ${lib_prefix}_DCAP_V4_* cells found; skipping decap fill"
+	}
+	set fill [lib_cells_matching [list ${lib_prefix}_FILL_* ${lib_prefix}_FILL*]]
+	if {[llength $fill] == 0} {
+		error "no ${lib_prefix}_FILL* cells found; cannot close row gaps"
+	}
+	eval addFiller -cell $fill -prefix FILL -fitGap
+}
+
+fill_dwa_encoder
+ecoRoute -target
+clearDrc
+verify_drc
+ecoRoute -fix_drc
 for {set drc_pass 0} {$drc_pass < 2} {incr drc_pass} {
 	if {[drc_is_clean]} { break }
 	puts "INFO: DRC violations remain after pass $drc_pass; rerunning ecoRoute -fix_drc"
 	ecoRoute -fix_drc
 }
 
-# v11 lost hold after addFiller/ecoRoute because nothing re-optimized post-fill
-# (post-route hold WNS -0.000/-0.001 degraded to -0.003/-0.012 in the final
-# reports). Re-run hold and setup ECO on the filled, routed database, then
-# repair fill/routing again.
+# Nothing re-optimizes after fill unless we ask, and setup opt plus fill can
+# re-open short hold paths. Re-run both on the filled database, then repair.
 optDesign -postRoute -hold
 optDesign -postRoute
-addFiller
+fill_dwa_encoder
 ecoRoute -target
 for {set drc_pass 0} {$drc_pass < 2} {incr drc_pass} {
 	if {[drc_is_clean]} { break }
@@ -207,8 +190,7 @@ for {set drc_pass 0} {$drc_pass < 2} {incr drc_pass} {
 	ecoRoute -fix_drc
 }
 
-# Hold-last: setup opt / fill above can re-open short DEM->RES_EST hold paths.
-# Do not run setup opt after this pass.
+# Hold last. Do not run setup opt after this.
 optDesign -postRoute -hold
 ecoRoute -target
 for {set drc_pass 0} {$drc_pass < 2} {incr drc_pass} {
@@ -216,39 +198,46 @@ for {set drc_pass 0} {$drc_pass < 2} {incr drc_pass} {
 	puts "INFO: DRC violations remain after hold-last ECO pass $drc_pass; rerunning ecoRoute -fix_drc"
 	ecoRoute -fix_drc
 }
-saveDesign chkpoint_innovus_fill_test
-report_timing_debug fill_test
-report_io_debug fill_test
+saveDesign chkpoint_innovus_fill
+report_timing_debug fill
 
-
-
-
-# Reassert port-zero source latency before every final timing deliverable.
-set_interactive_constraint_modes [all_constraint_modes -active]
-catch {reset_clock_latency -source [get_ports $clock_port]}
-set_clock_latency -source 0 -clock core_clk [get_ports $clock_port]
-
-source report_io_timing.tcl
+# ---- Reports ----
 set pnr_rpt_dir [reports_dir pnr]
 report_area  > [file join $pnr_rpt_dir report_area_pnr.rpt]
 report_power > [file join $pnr_rpt_dir report_power_pnr.rpt]
-catch {report_ccopt_clock_trees -histograms -file [file join $pnr_rpt_dir report_clock_trees_final.rpt]}
+report_timing -max_paths 5 > [file join $pnr_rpt_dir report_timing_pnr.rpt]
+summaryReport -nohtml -outfile [file join $pnr_rpt_dir report_summary_pnr.rpt]
+catch {report_ccopt_clock_trees -histograms \
+	-file [file join $pnr_rpt_dir report_clock_trees_final.rpt]}
 catch {report_constraint -all_violators -drv_violation_type max_transition \
 	> [file join $pnr_rpt_dir report_max_transition_pnr.rpt]}
+reportDeCap > [file join $pnr_rpt_dir report_decap_pnr.rpt]
 
 clearDrc
 verify_drc -report [file join $pnr_rpt_dir report_drc_pnr.rpt]
 verify_antenna -report [file join $pnr_rpt_dir report_antenna_pnr.rpt]
-verifyConnectivity -report [file join $pnr_rpt_dir report_connectivity_pnr.rpt]
-reportDeCap > [file join $pnr_rpt_dir report_decap_pnr.rpt]
+verifyConnectivity -type all -report [file join $pnr_rpt_dir report_connectivity_pnr.rpt]
+verify_power_via -report [file join $pnr_rpt_dir verify_power_via_final.rpt]
+reportGlobalNetConnect > [file join $pnr_rpt_dir report_globalnet_pnr.rpt]
 saveDesign chkpoint_innovus
 
-# This is an implementation-candidate GDS. GF signoff DRC/LVS/PEX/STA remains
-# mandatory before it may be labelled tape-out-ready.
-# IO delay sweep is intentionally not repeated here — only after postroute and pex_sta.
-streamOut output_innovus.gds.gz \
-	-mapFile $pdk_path/PlaceRoute/Innovus/Techfiles/9M_2Mx_5Cx_1Jx_1Ox_LB/22FDSOI_9M_2Mx_5Cx_1Jx_1Ox_LB_edi2gds_colored.layermap \
-	-merge [list "$logic_lib_path/gds/gf22nsdvlogl20hdl116a.gds"]
-saveNetlist output_innovus.v
-saveNetlist -phys output_innovus_phys.v
+# ---- Outputs ----
+# Colorless layermap, matching the LVS setup that the pnr/ flow uses.
+streamOut ${design}.gds2 \
+	-mapFile $pdk_path/PlaceRoute/Innovus/Techfiles/9M_2Mx_5Cx_1Jx_1Ox_LB/22FDSOI_9M_2Mx_5Cx_1Jx_1Ox_LB_edi2gds_colorless.layermap \
+	-merge [list "$logic_lib_path/gds/gf22nsdllogl20hdl116a.gds"]
+write_lef_abstract -stripePin -PGPinLayers {4} ${design}.lef
+saveNetlist ${design}.pnr.v
+saveNetlist ${design}.pnr.phys.v -phys
+
+# DEF feeds extraction/run_quantus.sh; SDF feeds gate_sim/run_xcelium.sh.
+defOut -netlist -routing ${design}.def
+
+setAnalysisMode -setup
+set_analysis_view -setup view_slow -hold view_slow
+write_sdf -view view_slow ${design}_WC.sdf
+setAnalysisMode -hold
+set_analysis_view -setup view_fast -hold view_fast
+write_sdf -view view_fast ${design}_BC.sdf
+
 exit

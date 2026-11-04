@@ -1,11 +1,24 @@
-# Golden 3 GHz GF22FDX DSP implementation setup.
-# Top: DAC_prdig_top_wrapper (sync i_sreset_n + flattened i_ports, flattened
-# i_FDF_inputs_0..4, dig 1b-DAC BUF/INV outputs) around DAC_prdig_top from rtl_v19.
+# ---------------------------------------------------------------------------
+# dwa_encoder GF22FDX implementation setup.
+#
+# Adapted from a 3 GHz DSP example flow. Two things changed that matter:
+#
+#  1. Library. The example used the ULVT/SLVT library
+#     (20hd/hdl/ulvt, gf22nsdvlogl20hdl116a, cell prefix HDBSLT20_). This
+#     design's netlist is HDBLVT20_*, i.e. the LVT library
+#     (20hd/hdl/lvt, gf22nsdllogl20hdl116a). Mixing them makes init_design
+#     fail with unresolved cells, so every path below is the LVT one.
+#  2. The example's init_lef_file listed 9M_2Mx_5Cx_1Jx_1Ox_LB_cts_NDR.lef,
+#     which is not in this directory. It is dropped, along with the cts_2w2s
+#     non-default rule that came from it.
+# ---------------------------------------------------------------------------
 
-set logic_lib_path /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/ulvt/6.01a
-set pdk_path /tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1
+set design      "dwa_encoder"
+set logic_lib_path /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a
+set pdk_path    /tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1
+set lib_prefix  "HDBLVT20"
+
 set flow_root [file normalize [file dirname [info script]]]
-# Single parent for all flow reports (timing/IO/genus/pnr/signoff/pex_sta).
 set reports_root [file join $flow_root reports]
 file mkdir $reports_root
 proc reports_dir {args} {
@@ -21,72 +34,73 @@ proc reports_dir {args} {
 set init_lef_file [list \
 	$pdk_path/PlaceRoute/Innovus/Techfiles/9M_2Mx_5Cx_1Jx_1Ox_LB/22FDSOI_9M_2Mx_5Cx_1Jx_1Ox_LB_116cpp_ATVG1_tech.lef \
 	$pdk_path/PlaceRoute/Innovus/Techfiles/9M_2Mx_5Cx_1Jx_1Ox_LB/22FDSOI_9M_2Mx_5Cx_1Jx_1Ox_LB_ATVG1_NDR.lef \
-	$logic_lib_path/lef/5.8/gf22nsdvlogl20hdl116a_9M_2Mx_5Cx_1Jx_1Ox_LB.lef \
-	$logic_lib_path/lef/5.8/gf22nsdvlogl20hdl116a.lef \
-	[file join $flow_root 9M_2Mx_5Cx_1Jx_1Ox_LB_cts_NDR.lef]]
+	$logic_lib_path/lef/5.8/gf22nsdllogl20hdl116a_9M_2Mx_5Cx_1Jx_1Ox_LB.lef \
+	$logic_lib_path/lef/5.8/gf22nsdllogl20hdl116a.lef]
 
-set rtl_root [file join $flow_root .. rtl_v25]
-set rtl_list [list \
-	[file join $rtl_root dac_pkg.svh] \
-	[file join $rtl_root DAC_prdig_LFSR.sv] \
-	[file join $rtl_root DAC_prdig_DDS.sv] \
-	[file join $rtl_root dem_non_seg_sb.v] \
-	[file join $rtl_root dem_seg_sb.v] \
-	[file join $rtl_root dem.v] \
-	[file join $rtl_root DAC_prdig_DEM.sv] \
-	[file join $rtl_root DAC_prdig_DEM_sk_delay_chain.sv] \
-	[file join $rtl_root DAC_prdig_FDF_polyphase.sv] \
-	[file join $rtl_root DAC_prdig_FDF.sv] \
-	[file join $rtl_root DAC_prdig_SBQ_comb_logic.sv] \
-	[file join $rtl_root DAC_prdig_CC_input_srq.sv] \
-	[file join $rtl_root DAC_prdig_CC_multiplier.sv] \
-	[file join $rtl_root DAC_prdig_CC_update.sv] \
-	[file join $rtl_root DAC_prdig_CC_to_RES_EST.sv] \
-	[file join $rtl_root DAC_prdig_RES_EST_bank.sv] \
-	[file join $rtl_root DAC_prdig_RES_EST_adder.sv] \
-	[file join $rtl_root DAC_prdig_RES_EST_output_srq.sv] \
-	[file join $rtl_root DAC_prdig_CDAC_enc.sv] \
-	[file join $rtl_root DAC_prdig_1b_DAC_delay_chain.sv] \
-	[file join $rtl_root DAC_prdig_CLK_PHASE.sv] \
-	[file join $rtl_root DAC_prdig_top.sv] \
-	[file join $rtl_root DAC_prdig_top_wrapper.sv]]
-set rtl_top DAC_prdig_top_wrapper
-set cpu_usage_num 32
+# Liberty. The working pnr/ flow reads uncompressed copies out of $HOME/lib.
+# Point these at the PDK's own liberty directory instead if you prefer; the
+# corner names must stay SSG 0.72 V / 125 C and FFG 0.88 V / -40 C, which is
+# the 0.8 V nominal LVT corner pair, NOT the 0.9 V ULVT pair the example used.
+set worst_timing_lib /home/ysaravanan/lib/gf22nsdllogl20hdl116a_SSG_0P72V_0P00V_0P00V_0P00V_125C.lib
+set best_timing_lib  /home/ysaravanan/lib/gf22nsdllogl20hdl116a_FFG_0P88V_0P00V_0P00V_0P00V_M40C.lib
 
-# Interface port contract (resolved after elabor/init — design must exist).
-# Used by constraints_nS_pF*.tcl, sweep_io_windows.tcl, report_io_*.tcl.
-# Clock: i_sclk. Synced boundary inputs: i_sreset_n, flattened i_ports_*.
-# i_FDF_inputs is async at the wrapper (no synchronizers).
-set clock_port i_sclk
-set sync_input_globs [list "i_ports_*" "i_sreset_n*"]
+# Interface. 8 thermometer inputs, 8 thermometer outputs, clk, sync reset.
+set clock_port  clk
+set reset_port  reset
+set data_inputs  {therm_in[0] therm_in[1] therm_in[2] therm_in[3] therm_in[4] therm_in[5] therm_in[6] therm_in[7]}
+set data_outputs {therm_out[0] therm_out[1] therm_out[2] therm_out[3] therm_out[4] therm_out[5] therm_out[6] therm_out[7]}
 
-# NOTE: get_db -if expressions must stay on one line (Genus SDC TUI-180).
-proc get_sync_input_names {} {
-	global sync_input_globs clock_port
-	set names {}
-	foreach g $sync_input_globs {
-		set hit [get_db [get_db ports -if ".direction == \"in\" && .name == \"$g\""] .name]
-		foreach p $hit {
-			if {$p ne $clock_port} {
-				lappend names $p
+# Die/core. The validated pnr/ run used a 15 x 15 um core with 3 um margins and
+# came out DRC clean. The power mesh here is heavier, so grow both numbers
+# together if addRing/addStripe/sroute complains about room.
+set core_width  15
+set core_height 15
+set core_margin 3.0
+
+set cpu_usage_num 8
+
+# ---------------------------------------------------------------------------
+# Library cell discovery.
+#
+# Cell suffix conventions differ between the two libraries: the ULVT example
+# hardcoded names like HDBSLT20_BUF_S_8 and HDBSLT20_FILL128, while the LVT
+# library uses forms like HDBLVT20_INV_0P75 and HDBLVT20_FILL_8. Rather than
+# guess, ask the loaded library what exists. Call these only after init_design.
+# ---------------------------------------------------------------------------
+
+# Base cells whose name matches any of $patterns, as a plain name list.
+proc lib_cells_matching {patterns} {
+	set out {}
+	foreach pat $patterns {
+		foreach c [get_db base_cells $pat] {
+			set n [get_db $c .name]
+			if {[lsearch -exact $out $n] < 0} {
+				lappend out $n
 			}
 		}
 	}
-	return [lsort -unique $names]
+	return [lsort $out]
 }
 
-proc get_output_port_names {} {
-	return [get_db [get_db ports -if {.direction == "out"}] .name]
-}
-
-proc get_async_input_names {} {
-	global clock_port
-	set sync [get_sync_input_names]
-	set async {}
-	foreach p [get_db [get_db ports -if {.direction == "in"}] .name] {
-		if {$p eq $clock_port} { continue }
-		if {[lsearch -exact $sync $p] >= 0} { continue }
-		lappend async $p
+# Error out with a readable message instead of letting a later command fail on
+# an empty cell list.
+proc lib_cells_required {what patterns} {
+	set hits [lib_cells_matching $patterns]
+	if {[llength $hits] == 0} {
+		error "no $what cells found in the loaded library for patterns: $patterns"
 	}
-	return $async
+	puts "INFO: $what cells -> $hits"
+	return $hits
+}
+
+# True only if every named cell is present. Used to gate setEndCapMode, whose
+# corner/edge cell set is not identical between the two libraries.
+proc lib_cells_all_exist {names} {
+	foreach n $names {
+		if {[llength [get_db base_cells $n]] == 0} {
+			puts "WARN: library cell $n not found"
+			return 0
+		}
+	}
+	return 1
 }

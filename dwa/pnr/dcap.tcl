@@ -8,5 +8,6 @@ globalNetConnect VDD -type tiehi -pin VDD -inst *
 globalNetConnect VSS -type tielo -pin VSS -inst *
 globalNetConnect VDD -inst * -override -pin VNW_N -type pgpin
 globalNetConnect VSS -inst * -override -pin VPW_P -type pgpin
+applyGlobalNets
 
 sroute

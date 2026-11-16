@@ -6,8 +6,13 @@ timeDesign -preplace -prefix preplace
 clearGlobalNets
 globalNetConnect VDD -type pgpin -pin VDD -inst * -verbose
 globalNetConnect VSS -type pgpin -pin VSS -inst * -verbose
-globalNetConnect VDD -type pgpin -pin VNW_N -inst * -verbose
-globalNetConnect VSS -type pgpin -pin VPW_P -inst * -verbose
+# globalNetConnect VDD -type pgpin -pin VNW_N -inst * -verbose
+# globalNetConnect VSS -type pgpin -pin VPW_P -inst * -verbose
+
+foreach pat {U* shift_reg_* DCAP_* TAPSS_* FILL* FE_*} {
+	globalNetConnect VDD -type pgpin -pin VNW_N -inst $pat -override
+	globalNetConnect VDD -type pgpin -pin VPW_P -inst $pat -override
+}
 applyGlobalNets
 
 addRing -nets {VDD VSS} -type core_rings -follow core -layer {top M1 bottom M1 left M2 right M2} -width {top 0.5 bottom 0.5 left 0.5 right 0.5} -spacing {top 0.5 bottom 0.5 left 0.5 right 0.5} -offset {top 0.5 bottom 0.5 left 0.5 right 0.5} -center 0 -threshold 0 -jog_distance 0 -snap_wire_center_to_grid None

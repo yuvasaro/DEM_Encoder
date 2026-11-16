@@ -11,7 +11,7 @@ globalNetConnect VSS -type pgpin -pin VSS -inst * -verbose
 
 foreach pat {U* shift_reg_* DCAP_* TAPSS_* FILL* FE_*} {
 	globalNetConnect VDD -type pgpin -pin VNW_N -inst $pat -override
-	globalNetConnect VDD -type pgpin -pin VPW_P -inst $pat -override
+	globalNetConnect VSS -type pgpin -pin VPW_P -inst $pat -override
 }
 applyGlobalNets
 

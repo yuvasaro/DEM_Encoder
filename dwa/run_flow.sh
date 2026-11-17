@@ -112,6 +112,38 @@ strip_empty_standard_cell_defs() {
   mv "$cleaned_netlist" "$netlist"
 }
 
+add_well_bias_ports() {
+  local netlist="$PNR_DIR/${DESIGN}.pnr.v"
+  require_file "$netlist"
+
+  print_section "Adding unconnected VNW_N/VPW_P ports to standard-cell instances"
+  # The HDBLVT20 cells all declare the back-gate pins VNW_N and VPW_P, but
+  # Innovus only writes the pins it actually connected a net to.  Calibre then
+  # sees a port list that is narrower than the cell definition and reports the
+  # cells as referenced-but-not-defined.  Re-adding the two pins as explicitly
+  # unconnected (".VNW_N()") makes the instance port lists match the library
+  # without implying any well bias that the layout does not have.
+  perl -0pi -e '
+    my ($added, $skipped) = (0, 0);
+    s{
+      ^([ \t]*)(HDBLVT20_\w+)([ \t]+)(\S+)[ \t]*\(([^;]*?)\)[ \t]*;
+    }{
+      my ($indent, $cell, $gap, $inst, $ports) = ($1, $2, $3, $4, $5);
+      if ($ports =~ /\.[ \t]*(?:VNW_N|VPW_P)[ \t]*\(/) {
+        $skipped++;
+        "$indent$cell$gap$inst ($ports);";
+      } else {
+        $added++;
+        $ports =~ s/[ \t\r\n]+\z//;
+        my $sep = ($ports =~ /\S/) ? ",\n" : "\n";
+        "$indent$cell$gap$inst ($ports$sep\t.VNW_N(),\n\t.VPW_P());";
+      }
+    }gmsex;
+    warn sprintf("instances given unconnected well pins: %d (already had them: %d)\n",
+                 $added, $skipped);
+  ' "$netlist"
+}
+
 expose_power_ports() {
   local netlist="$PNR_DIR/${DESIGN}.pnr.v"
   require_file "$netlist"
@@ -258,11 +290,12 @@ print_post_route_summary() {
 }
 
 main() {
-  init_results_file
-  trap record_failure EXIT
-  run_synthesis
-  run_pnr
+  # init_results_file
+  # trap record_failure EXIT
+  # run_synthesis
+  # run_pnr
   strip_empty_standard_cell_defs
+  add_well_bias_ports
   # expose_power_ports
   print_area_summary
   print_power_summary

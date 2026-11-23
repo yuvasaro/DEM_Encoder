@@ -24,3 +24,28 @@ INCLUDE "dwa_encoder.boxes.cal"
 // harmless but makes it easy to forget which one is live.
 //
 // LVS HCELL LIST "gf22nsdllogl20hdl116a.hcell"
+
+// ---------------------------------------------------------------------------
+// Last remaining item on the 23 Nov 13:20 run, which was otherwise clean
+// (all 24 cells CORRECT, zero discrepancies):
+//
+//   Error: Components with non-identical signal pins.
+//     Layout  HDBLVT20_DCAP_V4_5 (5 pins): vdd vss vpw_p vnw_n 10
+//     Source  HDBLVT20_DCAP_V4_5 (4 pins): vdd vss vpw_p vnw_n
+//
+// The boxed decaps pick up a fifth layout port named "10". Abutted decaps
+// share diffusion, so an internal node reaches the cell boundary and Calibre
+// gives it an auto-generated numeric name. DCAP_V4_8 is not affected -- those
+// instances happen not to abut another decap, which is what confirms the
+// cause. The node is an internal decap node carrying no signal.
+//
+// Calibre already says it ignores such pins for the comparison ("Pins that do
+// not appear in all corresponding cells ... are ignored"), which is why every
+// cell still passes. This setting stops it being raised as an error, because
+// "10" is an auto-generated rather than a real name.
+//
+// It must come AFTER the deck include above, or the deck's own value wins.
+// If the next run still reports the error, revert this to a comment and waive
+// the item instead -- the comparison itself is clean either way.
+LVS IGNORE TRIVIAL NAMED PORTS YES
+// ---------------------------------------------------------------------------

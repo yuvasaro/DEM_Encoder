@@ -152,10 +152,11 @@ def read_nutascii(path):
 
         nvars = _header_int(head, "Variables")
         npts = _header_int(head, "Points")
-        # The block header is a line that is just "Variables:". Splitting on
-        # the bare string instead matches "No. Variables: 20" first and hands
-        # back header text, which is what made this read nothing at all.
-        m = re.search(r'^[ \t]*Variables:[ \t]*$', head, re.M)
+        # Anchor on a line STARTING with "Variables:", which keeps it clear of
+        # the "No. Variables: 20" count line a few lines above. Do not also
+        # require end-of-line: Spectre puts the first variable on the same
+        # line, as "Variables:\t0\ttime\ts".
+        m = re.search(r'^[ \t]*Variables:[ \t]*', head, re.M)
         if not m:
             continue
         names = _variable_names(head[m.end():], nvars)

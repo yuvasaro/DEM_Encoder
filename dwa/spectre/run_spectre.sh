@@ -45,12 +45,27 @@ fi
 
 mkdir -p logs psf outputs
 
+# Cadence tool setup puts its own bundled libpython on LD_LIBRARY_PATH, which
+# makes the system python3 link against a mismatched libpython:
+#   python3: symbol lookup error: python3: undefined symbol: _Py_LegacyLocaleDetected
+# Spectre still needs that variable, so drop it only for the Python steps.
+# Override the interpreter with PYTHON=... if the default is not the one you want.
+PY="${PYTHON:-python3}"
+py() { env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$PY" "$@"; }
+
+if ! py -c 'import sys; sys.exit(0)' 2>/dev/null; then
+  echo "error: '$PY' does not run even with LD_LIBRARY_PATH cleared." >&2
+  echo "       Set PYTHON to a working interpreter, e.g." >&2
+  echo "         PYTHON=/usr/bin/python3 ./run_spectre.sh ..." >&2
+  exit 1
+fi
+
 echo "== patching DSPF (well pins -> VSS) =="
-./patch_dspf.py "$dspf" dwa_encoder.patched.dspf
+py ./patch_dspf.py "$dspf" dwa_encoder.patched.dspf
 
 echo
 echo "== generating stimulus =="
-./gen_stimulus.py "$vectors" stimulus.scs \
+py ./gen_stimulus.py "$vectors" stimulus.scs \
   --vdd "$vdd" --start "$start" --count "$count" \
   --cycles-per-vector "$cpv" \
   --emit-vectors "outputs/slice.txt"
@@ -74,7 +89,7 @@ spectre dwa_encoder_tb.scs \
 
 echo
 echo "== sampling therm_out =="
-./sample_outputs.py ./psf --vectors outputs/slice.txt --vdd "$vdd" \
+py ./sample_outputs.py ./psf --vectors outputs/slice.txt --vdd "$vdd" \
   --cycles-per-vector "$cpv" --out outputs/dwa_encoder_spectre_outputs.txt || {
     echo "   sampling failed -- raw data is still in ./psf" >&2
   }

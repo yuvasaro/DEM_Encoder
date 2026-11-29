@@ -1,0 +1,121 @@
+# Post-layout Spectre simulation — dwa_encoder
+
+Drives the Quantus-extracted netlist with the same DAC-level vectors the
+gate-level flow uses, samples `therm_out` on the same clock edges, and checks it
+against the DWA reference model.
+
+## Run
+
+```sh
+./run_spectre.sh                                      # 200 samples, 0.8 V
+./run_spectre.sh --vectors ../../testvectors/dsm_outvec_test_2500_1.txt
+./run_spectre.sh --start 250000 --count 500           # a window further in
+./run_spectre.sh --vdd 0.72                           # SSG corner voltage
+```
+
+`run_spectre.sh` patches the DSPF, generates the stimulus, keeps the transient
+stop time in step with it, runs Spectre, and samples the result. Nothing in here
+needs to be edited by hand for an ordinary run.
+
+## Files
+
+| file | role |
+|---|---|
+| `patch_dspf.py` | ties the floating well pins to VSS, audits for other floating pins, prints the port order |
+| `gen_stimulus.py` | vector file → `stimulus.scs` PWL sources, plus the matching slice for the gate-level run |
+| `dwa_encoder_tb.scs` | the testbench: models, library cells, DSPF, supplies, DUT, `tran` |
+| `sample_outputs.py` | raw file → `# cycle input_level therm_in therm_out`, checked against the reference model |
+| `run_spectre.sh` | the whole sequence |
+| `inspect_dspf.sh` | what a DSPF contains; useful after a re-extraction |
+| `stimulus.scs`, `outputs/` | generated — not hand-edited |
+
+## The DSPF needs patching
+
+This is the part that is easy to get wrong. Quantus writes every cell's `VNW_N`
+and `VPW_P` as a dangling per-instance node:
+
+```
+XU71 U71:A1 U71:A2 U71:VNW_N U71:VPW_P VDD VSS U71:X HDBLVT20_AOI22_0P5
+```
+
+Those nodes appear nowhere else in the file — no net record, no R, no C. The
+pins are `physical_connection : device_layer` in the Liberty, so they are never
+routed; the `TAPSS` strap makes the connection in silicon, which is also why
+Calibre was happy. Handed to Spectre unpatched, all 140 bulk terminals float and
+the run either aborts for want of a DC path to ground or returns nonsense.
+
+`patch_dspf.py` rewrites them to VSS — what the silicon does — into a separate
+file, leaving the Quantus output untouched. It then re-reads its own output and
+reports any instance pin that still connects to nothing, so a future
+re-extraction that changes something shows up immediately.
+
+## What the 23 Nov extraction contains
+
+- 20 ports: `clk reset therm_in<7:0> therm_out<7:0> VDD VSS`, MSB first
+- `BUSBIT <>`, so nodes are `therm_in<7>`, not `therm_in[7]`
+- 70 `X` instances — exactly the 70 logic cells in `dwa_encoder.pnr.v`; the 273
+  decap, filler, tap and endcap instances are correctly absent
+- 1555 R, 1383 C, **all on signal nets**
+
+That last point is a real limit: there is not one parasitic on VDD or VSS, so
+the supplies in the testbench are ideal and this run says nothing about IR drop
+or supply-coupled jitter. Use the PGV / EM-IR flow in `dwa/pnr_v2/em_ir` for
+that.
+
+## Vector length
+
+`testvectors/*.txt` hold 1,000,000 samples each. At 20 ns per sample that is
+20 ms of transient on a netlist with ~2900 parasitic elements — weeks of CPU,
+not hours. So:
+
+- **Spectre** runs a window (`--start` / `--count`). Its job is confirming the
+  extracted timing on representative data. Start at 200 samples, see what the
+  wall clock does, and scale from there; drop `errpreset` from `conservative`
+  to `moderate` before going past a few thousand.
+- **Gate level** runs the whole stream. With the SDF annotated it carries the
+  post-layout delays and handles 1,000,000 cycles, which is where spectral
+  analysis of the DEM belongs.
+
+`run_spectre.sh` writes the exact window it simulated to `outputs/slice.txt`, so
+the gate-level run can be given the identical samples:
+
+```sh
+../gate_sim/run_xcelium.sh --batch --no-waves \
+    --vectors outputs/slice.txt --cycles 200 \
+    --out outputs/slice_gate.txt
+diff outputs/slice_gate.txt outputs/dwa_encoder_spectre_outputs.txt
+```
+
+`--cycles` is not optional there: `gate_tb.sv` caps `max_cycles` at 128 even
+when a vector file is supplied.
+
+## One sample per clock, or two
+
+`gate_tb.sv`'s `apply_and_sample` does `@(negedge)` set, `@(negedge)` sample,
+which holds each input across **two** rising edges — so the shift register
+advances twice per sample. That is self-consistent, because its reference model
+advances the same way, but it is not the DWA algorithm's real behaviour.
+
+`--cycles-per-vector` defaults to 2 so the Spectre and gate-level runs stay
+comparable as they are today. For a modulator output stream the correct rate is
+`--cycles-per-vector 1`, and `gate_tb.sv` needs the matching change before the
+two can be diffed again.
+
+## Timing contract
+
+```
+10 ns clock, starting low   rising  edges at 5, 15, 25 ... ns
+                            falling edges at 10, 20, 30 ... ns
+reset high from t=0, released on the 3rd falling edge (30 ns)
+sample k drives therm_in from 40 + 20k ns, held 20 ns
+therm_out sampled at 49.5 + 20k ns  (0.5 ns before the next falling edge)
+therm_in[i] = (level > i)
+```
+
+## Corners
+
+`--vdd` sets both the supplies and the stimulus levels. 0.8 V is nominal;
+0.72 V and 0.88 V match the SSG and FFG timing libs. The model section is
+`section=tt` in the testbench — change it there for a device corner, and
+confirm the name the wrapper offers with `grep -n '^section'` on
+`design_wrapper.lib.scs`.

@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+#
+# Post-layout Spectre run for dwa_encoder.
+#
+#   ./run_spectre.sh                                     # 200 samples, 0.8 V
+#   ./run_spectre.sh --vectors ../../testvectors/dsm_outvec_test_250_1.txt
+#   ./run_spectre.sh --start 10000 --count 500           # a slice further in
+#   ./run_spectre.sh --vdd 0.72                          # SSG corner voltage
+#   ./run_spectre.sh --cycles-per-vector 1               # true DWA rate
+#
+# The testvectors/ files hold 1,000,000 samples each. Simulating all of one is
+# 20 ms of transient on a netlist with ~2900 parasitic elements: not feasible.
+# --count takes a window; the gate-level run covers the full stream.
+#
+set -euo pipefail
+cd "$(dirname "$0")"
+
+vectors="../../testvectors/dsm_outvec_test_250_1.txt"
+vdd="0.8"
+dspf="../extraction/dwa_encoder.dspf"
+start=0
+count=200
+cpv=2
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --vectors)            vectors="$2"; shift 2 ;;
+    --vdd)                vdd="$2";     shift 2 ;;
+    --dspf)               dspf="$2";    shift 2 ;;
+    --start)              start="$2";   shift 2 ;;
+    --count)              count="$2";   shift 2 ;;
+    --cycles-per-vector)  cpv="$2";     shift 2 ;;
+    -h|--help)            sed -n '2,16p' "$0"; exit 0 ;;
+    --)                   shift; break ;;
+    *)                    echo "unknown option: $1" >&2; exit 1 ;;
+  esac
+done
+
+[ -f "$vectors" ] || { echo "error: no vector file at $vectors" >&2; exit 1; }
+if [ ! -f "$dspf" ]; then
+  echo "error: no DSPF at $dspf" >&2
+  echo "       run dwa/extraction/run_quantus.sh first, or pass --dspf" >&2
+  exit 1
+fi
+
+mkdir -p logs psf outputs
+
+echo "== patching DSPF (well pins -> VSS) =="
+./patch_dspf.py "$dspf" dwa_encoder.patched.dspf
+
+echo
+echo "== generating stimulus =="
+./gen_stimulus.py "$vectors" stimulus.scs \
+  --vdd "$vdd" --start "$start" --count "$count" \
+  --cycles-per-vector "$cpv" \
+  --emit-vectors "outputs/slice.txt"
+
+# gen_stimulus.py records the stop time it needs; keep the netlist in step.
+stop_ns="$(sed -n 's#^// stop_ns = ##p' stimulus.scs)"
+[ -n "$stop_ns" ] || { echo "error: no stop_ns marker in stimulus.scs" >&2; exit 1; }
+perl -pi -e "s/\bstop=[0-9.]+n\b/stop=${stop_ns}n/" dwa_encoder_tb.scs
+echo "   tran stop set to ${stop_ns} ns"
+
+# Supplies follow --vdd; the stimulus levels already do.
+perl -pi -e "s/^(parameters vdd_val=).*/\${1}${vdd}/" dwa_encoder_tb.scs
+
+echo
+echo "== running spectre =="
+spectre dwa_encoder_tb.scs \
+  -format nutascii \
+  -raw ./psf \
+  +log ./logs/dwa_encoder_spectre.log \
+  "$@"
+
+echo
+echo "== sampling therm_out =="
+./sample_outputs.py ./psf --vectors outputs/slice.txt --vdd "$vdd" \
+  --cycles-per-vector "$cpv" --out outputs/dwa_encoder_spectre_outputs.txt || {
+    echo "   sampling failed -- raw data is still in ./psf" >&2
+  }
+
+echo
+echo "raw data : ./psf"
+echo "log      : ./logs/dwa_encoder_spectre.log"
+echo "sampled  : outputs/dwa_encoder_spectre_outputs.txt"
+echo
+echo "Compare against the gate-level run on the identical slice:"
+echo "  ../gate_sim/run_xcelium.sh --batch --no-waves \\"
+echo "      --vectors $PWD/outputs/slice.txt --cycles $count \\"
+echo "      --out $PWD/outputs/slice_gate.txt"
+echo "  diff outputs/slice_gate.txt outputs/dwa_encoder_spectre_outputs.txt"

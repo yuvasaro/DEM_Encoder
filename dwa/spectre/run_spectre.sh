@@ -111,22 +111,28 @@ perl -pi -e "s/(design_wrapper\.lib\.scs\" section=)\S+/\${1}${section}/" dwa_en
 echo "   model section: ${section}"
 
 echo
+# -raw means different things per format: psfascii / psfbin write a DIRECTORY
+# of per-analysis files, nutascii writes a single FILE. Handing nutascii a path
+# that is already a directory gives
+#   ERROR (CMI-2011): Unable to open the raw file `./psf'.
+raw="./psf/dwa_encoder.raw"
+
 echo "== running spectre =="
 spectre dwa_encoder_tb.scs \
   -format nutascii \
-  -raw ./psf \
+  -raw "$raw" \
   +log ./logs/dwa_encoder_spectre.log \
   "$@"
 
 echo
 echo "== sampling therm_out =="
-py ./sample_outputs.py ./psf --vectors outputs/slice.txt --vdd "$vdd" \
+py ./sample_outputs.py "$raw" --vectors outputs/slice.txt --vdd "$vdd" \
   --cycles-per-vector "$cpv" --out outputs/dwa_encoder_spectre_outputs.txt || {
-    echo "   sampling failed -- raw data is still in ./psf" >&2
+    echo "   sampling failed -- raw data is still at $raw" >&2
   }
 
 echo
-echo "raw data : ./psf"
+echo "raw data : $raw"
 echo "log      : ./logs/dwa_encoder_spectre.log"
 echo "sampled  : outputs/dwa_encoder_spectre_outputs.txt"
 echo

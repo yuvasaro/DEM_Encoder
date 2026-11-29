@@ -78,7 +78,7 @@ simulator lang=spectre
 //    patch_dspf.py ties them to VSS and reports any pin still floating.
 //----------------------------------------------------------------------------
 simulator lang=spice
-.include "dwa_encoder.patched.dspf"
+.include "dwa_encoder.sim.dspf"
 simulator lang=spectre
 
 //----------------------------------------------------------------------------

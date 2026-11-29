@@ -50,7 +50,8 @@ re-simulating:
 | file | role |
 |---|---|
 | `prep_cell_netlist.py` | strips the device subcircuits the PDK models already define, and reports parameter mismatches |
-| `patch_dspf.py` | ties the floating well pins to VSS, audits for other floating pins, prints the port order |
+| `patch_dspf.py` | reorders cell pins into library order, ties the floating well pins to VSS, audits |
+| `check_port_order.py` | compares the DSPF's pin order against the library's, cell by cell |
 | `gen_stimulus.py` | vector file → `stimulus.scs` PWL sources, plus the matching slice for the gate-level run |
 | `dwa_encoder_tb.scs` | the testbench: models, library cells, DSPF, supplies, DUT, `tran` |
 | `sample_outputs.py` | raw file → `# cycle input_level therm_in therm_out`, checked against the reference model |
@@ -111,8 +112,34 @@ script is newer, so the scan does not run every time.
 
 ## The DSPF needs patching
 
-This is the part that is easy to get wrong. Quantus writes every cell's `VNW_N`
-and `VPW_P` as a dangling per-instance node:
+Two faults, both fatal, both of which let the simulation run to completion and
+produce flat outputs rather than erroring.
+
+### 1. Cell pin order
+
+Quantus writes each instance's connections in the order it got the pins from
+the **LEF**. Spectre binds a subcircuit call **positionally** against the
+`.subckt` line in the library netlist. For this library those orders disagree:
+
+```
+DSPF     A1 A2 B1 B2 VNW_N VPW_P VDD   VSS   X
+library  A1 A2 B1 B2 VDD   VSS   VPW_P VNW_N X
+```
+
+So the cell's `VDD` port receives the well node, every cell is unpowered, and
+`therm_out` sits at a few hundred microvolts for the whole run. Nothing warns
+you: the subcircuit call has the right number of arguments.
+
+The DSPF names every connection after its pin (`U71:A1`), so the correct order
+can be *rebuilt* rather than guessed. `patch_dspf.py --lib <library.lvs>` does
+exactly that, and prints the before/after order for every cell type it moved.
+`--lib` is required for this reason; `check_port_order.py` reports the
+comparison on its own if you want to see it first.
+
+### 2. Floating wells
+
+Quantus writes every cell's `VNW_N` and `VPW_P` as a dangling per-instance
+node:
 
 ```
 XU71 U71:A1 U71:A2 U71:VNW_N U71:VPW_P VDD VSS U71:X HDBLVT20_AOI22_0P5
@@ -128,6 +155,13 @@ the run either aborts for want of a DC path to ground or returns nonsense.
 file, leaving the Quantus output untouched. It then re-reads its own output and
 reports any instance pin that still connects to nothing, so a future
 re-extraction that changes something shows up immediately.
+
+### If the outputs come out flat
+
+`sample_outputs.py` prints a per-node activity summary whenever the comparison
+fails (or on `--report`): min, max and transition count for everything saved.
+Inputs switching but outputs not means the stimulus is fine and the fault is
+inside the DUT — pin order first.
 
 ## What the 23 Nov extraction contains
 

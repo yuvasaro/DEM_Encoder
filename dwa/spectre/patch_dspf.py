@@ -1,89 +1,203 @@
 #!/usr/bin/env python3
-"""Make a Quantus DSPF simulatable, and audit it for floating nodes.
+"""Make a Quantus DSPF simulatable: reorder cell pins, tie the wells, audit.
 
-Quantus extracts signal nets only. The standard cells' well pins (VNW_N,
-VPW_P) are declared `physical_connection : device_layer` in the Liberty, which
-means they are never routed -- the connection is made in silicon by the TAPSS
-well strap. Innovus therefore leaves them unconnected, LVS is happy (Calibre
-reads the wells straight out of the GDS), and Quantus writes each one as a
-per-instance dangling node:
+TWO problems, both fatal, both invisible until the outputs come out flat.
 
-    XU71 U71:A1 U71:A2 U71:VNW_N U71:VPW_P VDD VSS U71:X HDBLVT20_AOI22_0P5
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+1. PIN ORDER. Quantus writes each instance's connections in the order it got
+   the pins from the LEF. Spectre binds a subcircuit call POSITIONALLY against
+   the `.subckt` line in the library netlist. For this library those orders
+   disagree on the supply and well pins:
 
-Those nodes appear nowhere else in the file: no net record, no R, no C. Fed to
-Spectre as-is, every NMOS bulk and every PMOS bulk in the design floats, and
-the run either aborts with no DC path to ground or produces nonsense.
+     DSPF    A1 A2 B1 B2 VNW_N VPW_P VDD   VSS   X
+     library A1 A2 B1 B2 VDD   VSS   VPW_P VNW_N X
 
-This rewrites them to VSS, which is what the silicon does. Everything else is
-copied through untouched; the original file is never modified.
+   so the cell's VDD port receives the well node and the cell is unpowered.
+   The DSPF names every connection after its pin (`U71:A1`), so the right
+   order can be rebuilt by name rather than guessed. That is what --lib does,
+   and it is why --lib is not optional.
 
-  ./patch_dspf.py in.dspf out.dspf
+2. FLOATING WELLS. VNW_N and VPW_P are `physical_connection : device_layer`,
+   never routed -- the TAPSS strap makes the connection in silicon. Quantus
+   writes each as a dangling per-instance node that appears nowhere else, so
+   every bulk terminal floats and Spectre has no DC path to ground. They are
+   tied to VSS here, which is what the silicon does.
+
+The original file is never modified.
+
+  ./py patch_dspf.py <in.dspf> <out.dspf> --lib <library.lvs>
 """
+import argparse
 import re
 import sys
 from collections import Counter
 
 WELL_PINS = ("VNW_N", "VPW_P")
 WELL_TIE = "VSS"
+GLOBALS = {"VDD", "VSS", "0", "GND"}
+SUBCKT = re.compile(r'^\s*\.?subckt\s+(\S+)\s*(.*)$', re.I)
 
 
 def join_continuations(lines):
-    """Yield (text, n_source_lines) with DSPF '+' continuations folded in."""
-    buf, count = None, 0
+    buf = None
     for raw in lines:
         line = raw.rstrip("\n")
         if line.startswith("+"):
             buf = (buf or "") + " " + line[1:].strip()
-            count += 1
             continue
         if buf is not None:
-            yield buf, count
-        buf, count = line, 1
+            yield buf
+        buf = line
     if buf is not None:
-        yield buf, count
+        yield buf
+
+
+def library_ports(path):
+    """-> {cell: [port, ...]} in the order Spectre will bind them."""
+    out = {}
+    with open(path, errors="replace") as fh:
+        for line in join_continuations(fh):
+            m = SUBCKT.match(line)
+            if m:
+                out[m.group(1)] = m.group(2).split()
+    return out
+
+
+def rebuild(inst, cell, conns, ports):
+    """Reorder `conns` into `ports` order, by the pin names the DSPF encodes.
+
+    Returns (nodes, note) or (None, reason).
+    """
+    by_pin, leftover = {}, []
+    for c in conns:
+        if ":" in c:
+            head, pin = c.rsplit(":", 1)
+            if head == inst:
+                by_pin[pin.upper()] = c
+                continue
+        leftover.append(c)
+
+    nodes, unresolved = [], []
+    for port in ports:
+        p = port.upper()
+        if p in WELL_PINS:
+            nodes.append(WELL_TIE)          # tied, whatever the DSPF said
+        elif p in by_pin:
+            nodes.append(by_pin[p])
+        else:
+            # a global net carries its own name, so match the port by name
+            hit = next((c for c in leftover if c.upper() == p), None)
+            if hit is None:
+                unresolved.append(port)
+                nodes.append(None)
+            else:
+                leftover.remove(hit)
+                nodes.append(hit)
+
+    if unresolved:
+        return None, f"no connection for port(s) {', '.join(unresolved)}"
+    extra = [c for c in leftover if c.upper() not in GLOBALS]
+    if extra:
+        return None, f"connections left over: {', '.join(extra)}"
+    return nodes, None
 
 
 def main():
-    if len(sys.argv) != 3:
-        sys.exit(__doc__)
-    src, dst = sys.argv[1], sys.argv[2]
+    ap = argparse.ArgumentParser(
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=__doc__)
+    ap.add_argument("src")
+    ap.add_argument("dst")
+    ap.add_argument("--lib", help="library .lvs, for the authoritative port order")
+    ap.add_argument("--no-reorder", action="store_true",
+                    help="only tie the wells; leave pin order as Quantus wrote it")
+    a = ap.parse_args()
 
-    text = open(src).read()
+    ports = {}
+    if a.lib:
+        ports = library_ports(a.lib)
+        print(f"library     : {a.lib}  ({len(ports)} subcircuits)")
+    elif not a.no_reorder:
+        sys.exit("error: --lib is required.\n"
+                 "       Without the library's port order this cannot reorder the\n"
+                 "       cell pins, and Quantus's LEF order does not match it --\n"
+                 "       every cell ends up unpowered. Pass --no-reorder only if\n"
+                 "       you have already confirmed the two orders agree with\n"
+                 "       check_port_order.py.")
 
-    # The well-pin tokens only ever occur as <instance>:<pin> on X lines -- the
-    # audit below proves it rather than assuming it.
-    stray = [
-        (n, ln) for n, ln in enumerate(text.splitlines(), 1)
-        if any(p in ln for p in WELL_PINS)
-        and not ln[:1].upper() in ("X", "+")
-    ]
-    if stray:
-        print("warning: well pins outside instance lines, not rewritten:")
-        for n, ln in stray[:10]:
-            print(f"  {n}: {ln}")
+    out_lines, stats = [], Counter()
+    failures, reordered_cells = [], {}
 
-    pat = re.compile(r"\b[A-Za-z0-9_<>/\[\]]+:(?:%s)\b" % "|".join(WELL_PINS))
-    counts = Counter(m.group(0).rsplit(":", 1)[1] for m in pat.finditer(text))
-    patched = pat.sub(WELL_TIE, text)
+    with open(a.src, errors="replace") as fh:
+        for line in join_continuations(fh):
+            s = line.strip()
+            if not s or s[0] not in "Xx":
+                out_lines.append(line)
+                continue
+            toks = s.split()
+            if len(toks) < 3:
+                out_lines.append(line)
+                continue
+            inst, cell, conns = toks[0][1:], toks[-1], toks[1:-1]
+            stats["instances"] += 1
 
-    with open(dst, "w") as f:
-        f.write("* Well pins tied to %s by patch_dspf.py -- see that script for why.\n"
-                "* Source: %s\n" % (WELL_TIE, src))
-        f.write(patched)
+            if cell not in ports:
+                if ports:
+                    failures.append((inst, cell, "not defined in the library"))
+                # fall back to the old behaviour: tie the wells in place
+                new = [WELL_TIE if (":" in c and c.rsplit(":", 1)[1].upper()
+                                    in WELL_PINS) else c for c in conns]
+                stats["wells_tied"] += sum(1 for o, n in zip(conns, new) if o != n)
+                out_lines.append(f"{toks[0]} {' '.join(new)} {cell}")
+                continue
 
-    print(f"{src} -> {dst}")
-    for pin in WELL_PINS:
-        print(f"  {pin:6s} -> {WELL_TIE} : {counts.get(pin, 0)} pins")
+            nodes, why = rebuild(inst, cell, conns, ports[cell])
+            if nodes is None:
+                failures.append((inst, cell, why))
+                out_lines.append(line)
+                continue
 
-    audit(dst)
+            if nodes != conns:
+                stats["reordered"] += 1
+                reordered_cells.setdefault(
+                    cell, (list(conns), list(ports[cell])))
+            stats["wells_tied"] += sum(1 for p in ports[cell]
+                                       if p.upper() in WELL_PINS)
+            out_lines.append(f"{toks[0]} {' '.join(nodes)} {cell}")
+
+    with open(a.dst, "w") as f:
+        f.write(f"* Rewritten by patch_dspf.py -- see that script for why.\n")
+        f.write(f"* Source: {a.src}\n")
+        if ports:
+            f.write(f"* Pin order taken from {a.lib}\n")
+        f.write(f"* Well pins ({', '.join(WELL_PINS)}) tied to {WELL_TIE}\n*\n")
+        f.write("\n".join(out_lines) + "\n")
+
+    print(f"{a.src} -> {a.dst}")
+    print(f"  instances        : {stats['instances']}")
+    print(f"  reordered        : {stats['reordered']}")
+    print(f"  well pins tied   : {stats['wells_tied']}")
+
+    for cell, (was, now) in sorted(reordered_cells.items()):
+        print(f"    {cell}")
+        print(f"      DSPF order    : {' '.join(was)}")
+        print(f"      library order : {' '.join(now)}")
+
+    if failures:
+        print(f"\n  {len(failures)} instance(s) NOT rewritten:")
+        for inst, cell, why in failures[:20]:
+            print(f"    {inst} ({cell}): {why}")
+        print("  These are still wired in Quantus's order. Fix before trusting"
+              " the result.")
+
+    audit(a.dst)
+    return 1 if failures else 0
 
 
 def audit(path):
-    """Report the top ports, and any instance pin that still connects nowhere."""
+    """Report the top ports, and any instance pin that connects nowhere."""
     subckt_ports, instances, connected = [], [], set()
 
-    for line, _ in join_continuations(open(path)):
+    for line in join_continuations(open(path, errors="replace")):
         s = line.strip()
         if not s or s.startswith("*"):
             continue
@@ -95,13 +209,12 @@ def audit(path):
             toks = s.split()
             instances.append((toks[0], toks[-1], toks[1:-1]))
         elif head[:1] in ("R", "C"):
-            # Rname n1 n2 value  /  Cname n1 n2 value
             connected.update(s.split()[1:3])
 
     floating = Counter()
-    for inst, cell, pins in instances:
+    for _inst, cell, pins in instances:
         for p in pins:
-            if p not in connected and p != "0":
+            if p not in connected and p != "0" and p.upper() not in GLOBALS:
                 floating[cell] += 1
 
     print()
@@ -118,4 +231,4 @@ def audit(path):
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

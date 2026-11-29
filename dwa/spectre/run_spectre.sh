@@ -104,8 +104,11 @@ else
   echo
 fi
 
-echo "== patching DSPF (well pins -> VSS) =="
-py ./patch_dspf.py "$dspf" dwa_encoder.patched.dspf
+# --lib is what lets the patcher reorder each instance's pins into the
+# library's .subckt order. Quantus writes LEF order, which does not match, and
+# a positional bind then puts the well node on the cell's VDD port.
+echo "== patching DSPF (pin order + well pins) =="
+py ./patch_dspf.py "$dspf" dwa_encoder.sim.dspf --lib "$liblvs"
 
 echo
 echo "== generating stimulus =="

@@ -229,6 +229,56 @@ def sampler(names, points, bit):
 
 
 # --------------------------------------------------------------------------
+def activity(names, points, vdd):
+    """min / max / transition count for every saved node.
+
+    When therm_out comes out flat this is the first thing to look at: if the
+    inputs toggle and the outputs do not, the fault is inside the DUT; if the
+    inputs are flat too, the stimulus is not reaching it.
+    """
+    mid = vdd / 2.0
+    rows = []
+    for col, name in enumerate(names):
+        if col == 0:
+            continue
+        lo = hi = points[0][col]
+        prev = points[0][col] > mid
+        edges = 0
+        for pt in points:
+            v = pt[col]
+            if v < lo:
+                lo = v
+            if v > hi:
+                hi = v
+            cur = v > mid
+            if cur != prev:
+                edges += 1
+                prev = cur
+        rows.append((name, lo, hi, edges))
+
+    print()
+    print("  node          min        max     transitions")
+    for name, lo, hi, edges in rows:
+        flag = "   <-- never switches" if edges == 0 else ""
+        print(f"  {name:10s} {lo:9.4f}  {hi:9.4f}  {edges:8d}{flag}")
+
+    ins = [r for r in rows if r[0].startswith("tin")]
+    outs = [r for r in rows if r[0].startswith("tout")]
+    if ins and outs:
+        print()
+        if not any(r[3] for r in ins):
+            print("  The inputs never switch. The stimulus is not reaching the DUT:")
+            print("  check that stimulus.scs drives the same node names the XDUT")
+            print("  line connects, and that it is actually included.")
+        elif not any(r[3] for r in outs):
+            print("  The inputs switch but the outputs do not. The stimulus is")
+            print("  fine and the fault is inside the DUT. The usual cause is")
+            print("  cell pin order: Quantus writes each instance's pins in LEF")
+            print("  order, which need not match the .subckt port order in the")
+            print("  library netlist. Run:")
+            print("    ./py check_port_order.py <dspf> <library.lvs>")
+
+
 def main():
     ap = argparse.ArgumentParser(
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -239,6 +289,9 @@ def main():
     ap.add_argument("--vdd", type=float, default=0.8)
     ap.add_argument("--cycles-per-vector", type=int, default=2, choices=(1, 2))
     ap.add_argument("--out", default="outputs/dwa_encoder_spectre_outputs.txt")
+    ap.add_argument("--report", action="store_true",
+                    help="print the per-node activity summary even when the "
+                         "comparison passes")
     a = ap.parse_args()
 
     levels = [int(l.split("#", 1)[0]) for l in open(a.vectors)
@@ -284,6 +337,8 @@ def main():
 
     print(f"sampled  : {checked} cycles -> {a.out}")
     print(f"mismatches vs reference model: {errors}")
+    if errors or a.report:
+        activity(names, points, a.vdd)
     return 1 if errors else 0
 
 

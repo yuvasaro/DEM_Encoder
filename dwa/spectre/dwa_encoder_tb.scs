@@ -72,12 +72,17 @@ include "stimulus.scs"
 // 6. DUT. Positional, so the order has to match the DSPF .SUBCKT line; it does
 //    (patch_dspf.py prints that line every run, so a re-extraction that
 //    reorders the ports will be visible).
+//
+//    NODE NAMES: tin7..tin0 / tout7..tout0, not therm_in<7> and so on.
+//    Spectre's native language rejects < and > in an identifier -- only the
+//    SPICE-mode sections accept them, which is why the DSPF itself parses. The
+//    angle brackets belong to the subcircuit's own port names and stay inside
+//    it; what gets connected to those ports out here is ours to name, so the
+//    whole escaping problem goes away. The ORDER is what binds, nothing else.
 //----------------------------------------------------------------------------
 XDUT ( clk reset \
-       therm_in<7>  therm_in<6>  therm_in<5>  therm_in<4> \
-       therm_in<3>  therm_in<2>  therm_in<1>  therm_in<0> \
-       therm_out<7> therm_out<6> therm_out<5> therm_out<4> \
-       therm_out<3> therm_out<2> therm_out<1> therm_out<0> \
+       tin7  tin6  tin5  tin4  tin3  tin2  tin1  tin0 \
+       tout7 tout6 tout5 tout4 tout3 tout2 tout1 tout0 \
        VDD VSS ) dwa_encoder
 
 //----------------------------------------------------------------------------
@@ -90,8 +95,6 @@ tranOp tran stop=4040n errpreset=conservative
 
 saveOptions options save=selected
 save clk reset
-save therm_in<7>  therm_in<6>  therm_in<5>  therm_in<4>
-save therm_in<3>  therm_in<2>  therm_in<1>  therm_in<0>
-save therm_out<7> therm_out<6> therm_out<5> therm_out<4>
-save therm_out<3> therm_out<2> therm_out<1> therm_out<0>
+save tin7  tin6  tin5  tin4  tin3  tin2  tin1  tin0
+save tout7 tout6 tout5 tout4 tout3 tout2 tout1 tout0
 save Vvdd:p

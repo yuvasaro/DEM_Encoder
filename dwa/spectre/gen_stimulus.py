@@ -159,7 +159,9 @@ def main():
         f.write(f"Vreset (reset 0) vsource type=pwl wave="
                 f"{emit_wave(pwl(reset_pts, a.vdd))}\n")
         for i in range(WIDTH):
-            f.write(f"Vin{i}  (therm_in<{i}> 0) vsource type=pwl wave="
+            # tin{i}, not therm_in<{i}>: Spectre's native language rejects
+            # < and > in an identifier. See the DUT note in dwa_encoder_tb.scs.
+            f.write(f"Vin{i}  (tin{i} 0) vsource type=pwl wave="
                     f"{emit_wave(pwl(bit_pts[i], a.vdd))}\n")
         f.write(f"\n// stop_ns = {stop_ns:g}\n")
 

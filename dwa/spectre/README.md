@@ -52,7 +52,15 @@ re-extraction that changes something shows up immediately.
 ## What the 23 Nov extraction contains
 
 - 20 ports: `clk reset therm_in<7:0> therm_out<7:0> VDD VSS`, MSB first
-- `BUSBIT <>`, so nodes are `therm_in<7>`, not `therm_in[7]`
+- `BUSBIT <>`, so the subcircuit's own ports are `therm_in<7>`, not
+  `therm_in[7]`
+
+  Those angle brackets stay *inside* the subcircuit. Spectre's native language
+  rejects `<` and `>` in an identifier — only the SPICE-mode sections accept
+  them, which is why the DSPF parses but a `save therm_out<0>` does not. The
+  testbench therefore connects plainly-named nodes, `tin7..tin0` and
+  `tout7..tout0`, to those ports. Binding is positional, so the names out here
+  are free; the order is what has to be right.
 - 70 `X` instances — exactly the 70 logic cells in `dwa_encoder.pnr.v`; the 273
   decap, filler, tap and endcap instances are correctly absent
 - 1555 R, 1383 C, **all on signal nets**

@@ -123,12 +123,24 @@ def read_nutascii(path):
     return names, points
 
 
-def sampler(names, points, node):
+# The testbench names the outputs tout7..tout0 because Spectre's native
+# language rejects < and > in an identifier. Older raw files, and anything
+# produced from a SPICE-mode netlist, may use the bus spelling instead.
+OUT_NAMES = ("tout{i}", "therm_out<{i}>")
+
+
+def sampler(names, points, bit):
     """Return f(t_seconds) -> value, by zero-order hold on the sweep variable."""
-    try:
-        col = names.index(node)
-    except ValueError:
-        sys.exit(f"node {node!r} not saved. Saved nodes: {', '.join(names)}")
+    col = None
+    for pattern in OUT_NAMES:
+        node = pattern.format(i=bit)
+        if node in names:
+            col = names.index(node)
+            break
+    if col is None:
+        tried = " or ".join(repr(p.format(i=bit)) for p in OUT_NAMES)
+        sys.exit(f"output bit {bit} not saved (looked for {tried}). "
+                 f"Saved nodes: {', '.join(names)}")
     times = [p[0] for p in points]
     vals = [p[col] for p in points]
 
@@ -165,7 +177,7 @@ def main():
     print(f"raw file : {raw}  ({len(points)} points, {len(names)} variables)")
 
     mid = a.vdd / 2.0
-    samp = [sampler(names, points, f"therm_out<{i}>") for i in range(WIDTH)]
+    samp = [sampler(names, points, i) for i in range(WIDTH)]
     expected = reference(levels, a.cycles_per_vector)
 
     cpv = a.cycles_per_vector

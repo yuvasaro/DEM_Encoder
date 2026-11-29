@@ -122,8 +122,47 @@ therm_in[i] = (level > i)
 
 ## Corners
 
-`--vdd` sets both the supplies and the stimulus levels. 0.8 V is nominal;
-0.72 V and 0.88 V match the SSG and FFG timing libs. The model section is
-`section=tt` in the testbench — change it there for a device corner, and
-confirm the name the wrapper offers with `grep -n '^section'` on
-`design_wrapper.lib.scs`.
+`--vdd` sets both the supplies and the stimulus levels; `--section` sets the
+model corner. 0.8 V is nominal, and 0.72 V / 0.88 V match the SSG and FFG
+timing libs:
+
+```sh
+./run_spectre.sh --section tt_post                 # nominal (default)
+./run_spectre.sh --section ssg_post --vdd 0.72     # slow
+./run_spectre.sh --section ffg_post --vdd 0.88     # fast
+```
+
+### Why the sections end in `_post`
+
+Every corner in `design_wrapper.lib.scs` comes in four flavours, and the suffix
+is about **extraction, not process**:
+
+| suffix | meaning |
+|---|---|
+| `_post` | the netlist already carries extracted parasitics, so the model leaves them out |
+| `_pre` | no extraction, so the model adds its own estimates |
+| `_preRonly` | extraction gave C but not R — model adds R |
+| `_preConly` | extraction gave R but not C — model adds C |
+
+With a DSPF, `_pre` double-counts and `_post` is correct. `run_spectre.sh`
+warns if `--section` is given something without the `_post` suffix.
+
+### A caveat on `_post` here
+
+`_post` assumes the netlist carries *all* the extracted parasitics. This one
+does not: Quantus ran on DEF + LEF, so it extracted the **inter-cell routing
+only**. The cells themselves come from `gf22nsdllogl20hdl116a.lvs`, which is a
+schematic-level LVS netlist with no intra-cell parasitics at all. So cell-
+internal delay is optimistic — the routing is modelled, the inside of each gate
+is not.
+
+If the library ships an extracted cell netlist, including that instead closes
+the gap. Worth a look:
+
+```sh
+ls /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/
+```
+
+Until then, treat the Spectre numbers as a check on the routing RC against the
+SDF, not as an absolute timing signoff — signoff stays with the Liberty data,
+which was characterised from the vendor's own extracted cells.

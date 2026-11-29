@@ -5,7 +5,7 @@
 #   ./run_spectre.sh                                     # 200 samples, 0.8 V
 #   ./run_spectre.sh --vectors ../../testvectors/dsm_outvec_test_250_1.txt
 #   ./run_spectre.sh --start 10000 --count 500           # a slice further in
-#   ./run_spectre.sh --vdd 0.72                          # SSG corner voltage
+#   ./run_spectre.sh --vdd 0.72 --section ssg_post       # SSG corner
 #   ./run_spectre.sh --cycles-per-vector 1               # true DWA rate
 #
 # The testvectors/ files hold 1,000,000 samples each. Simulating all of one is
@@ -21,6 +21,7 @@ dspf="../extraction/dwa_encoder.dspf"
 start=0
 count=200
 cpv=2
+section="tt_post"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -30,6 +31,7 @@ while [ $# -gt 0 ]; do
     --start)              start="$2";   shift 2 ;;
     --count)              count="$2";   shift 2 ;;
     --cycles-per-vector)  cpv="$2";     shift 2 ;;
+    --section)            section="$2"; shift 2 ;;
     -h|--help)            sed -n '2,16p' "$0"; exit 0 ;;
     --)                   shift; break ;;
     *)                    echo "unknown option: $1" >&2; exit 1 ;;
@@ -78,6 +80,16 @@ echo "   tran stop set to ${stop_ns} ns"
 
 # Supplies follow --vdd; the stimulus levels already do.
 perl -pi -e "s/^(parameters vdd_val=).*/\${1}${vdd}/" dwa_encoder_tb.scs
+
+# Model corner. The _post suffix matters as much as the process letters: it
+# tells the models the netlist already carries extracted parasitics.
+case "$section" in
+  *_post) ;;
+  *) echo "warning: section '$section' is not a _post section. With a DSPF" >&2
+     echo "         that double-counts parasitics -- did you mean ${section}_post?" >&2 ;;
+esac
+perl -pi -e "s/(design_wrapper\.lib\.scs\" section=)\S+/\${1}${section}/" dwa_encoder_tb.scs
+echo "   model section: ${section}"
 
 echo
 echo "== running spectre =="

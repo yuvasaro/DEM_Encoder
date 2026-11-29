@@ -29,11 +29,22 @@ parameters vdd_val=0.8
 //----------------------------------------------------------------------------
 // 1. Device models.
 //    Path pattern from dwa/pnr_v2/em_ir/scripts/gen_pgv.tcl:100, pdk_path from
-//    dwa/pnr_v2/setup.tcl:18. Confirm the section name offered by the wrapper:
-//      grep -n '^section' <that file>
-//    tt / ss / ff are the usual spellings; some wrappers use statistical names.
+//    dwa/pnr_v2/setup.tcl:18.
+//
+//    SECTION: every corner in this wrapper comes in _pre / _post / _preRonly /
+//    _preConly flavours. That suffix is about EXTRACTION, not process:
+//      _post      netlist already carries extracted parasitics, so the model
+//                 leaves them out -- the right choice with a DSPF
+//      _pre       no extraction, so the model adds its own estimates
+//      _preRonly  extraction supplied C but not R (model adds R)
+//      _preConly  extraction supplied R but not C (model adds C)
+//    Picking _pre with a DSPF double-counts; picking _post without one loses
+//    the parasitics entirely.
+//
+//    run_spectre.sh rewrites this line from --section (default tt_post).
+//    ssg_post and ffg_post are the corners matching the SSG / FFG timing libs.
 //----------------------------------------------------------------------------
-include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design_wrapper.lib.scs" section=tt
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design_wrapper.lib.scs" section=tt_post
 
 //----------------------------------------------------------------------------
 // 2. Standard-cell subcircuits -- the same file v2lvs reads for LVS, so the

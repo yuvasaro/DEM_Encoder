@@ -85,42 +85,112 @@ def norm(name):
     return n.replace("[", "<").replace("]", ">")
 
 
-def read_nutascii(path):
-    """-> (names, [[v0, v1, ...] per point]) with names[0] the sweep variable."""
-    text = open(path, errors="replace").read()
-    head, _, body = text.partition("Values:")
-    if not body:
-        sys.exit(f"{path}: no 'Values:' section -- not a Nutmeg-ASCII raw file")
+def _plots(text):
+    """Split a Nutmeg-ASCII file into its plots. Spectre writes more than one:
+    the operating point is a 1-point plot alongside the transient."""
+    marks = [m.start() for m in re.finditer(r'^\s*Plotname:', text, re.M)]
+    if not marks:
+        return [text]
+    marks.append(len(text))
+    return [text[marks[i]:marks[i + 1]] for i in range(len(marks) - 1)]
 
-    nvars = int(re.search(r'No\.\s*Variables:\s*(\d+)', head).group(1))
-    npts = int(re.search(r'No\.\s*Points:\s*(\d+)', head).group(1))
-    if "complex" in re.search(r'Flags:\s*(.*)', head).group(1):
-        sys.exit(f"{path}: complex data -- this is not a transient result")
 
-    vhead = head.partition("Variables:")[2]
+def _header_int(head, key, default=None):
+    m = re.search(r'No\.\s*%s:\s*(\d+)' % key, head, re.I)
+    if m:
+        return int(m.group(1))
+    if default is None:
+        return None
+    return default
+
+
+def _variable_names(vhead, nvars):
+    """Read the Variables block.
+
+    Layouts differ between writers and versions: the index may start at 0 or
+    at 1, or be absent; separators may be tabs or spaces; and the block may
+    carry blank lines. Take the name positionally rather than trusting the
+    index, which is what made an earlier version of this read nothing at all.
+    """
     names = []
     for line in vhead.splitlines():
-        m = re.match(r'\s*(\d+)\s+(\S+)', line)
-        if m and int(m.group(1)) == len(names):
-            names.append(norm(m.group(2)))
-    if len(names) != nvars:
-        sys.exit(f"{path}: found {len(names)} variable names, header says {nvars}")
-
-    toks = body.split()
-    points, i = [], 0
-    while i < len(toks) and len(points) < npts:
-        i += 1                               # point index
-        row = toks[i:i + nvars]
-        if len(row) < nvars:
+        toks = line.split()
+        if not toks:
+            continue
+        if toks[0].lstrip("-").isdigit() and len(toks) >= 2:
+            names.append(norm(toks[1]))       # "0  time  time"
+        else:
+            names.append(norm(toks[0]))       # "time  time"
+        if nvars and len(names) >= nvars:
             break
-        try:
-            points.append([float(v) for v in row])
-        except ValueError:
-            sys.exit(f"{path}: unparsable value near token {i}: {row}")
-        i += nvars
-    if not points:
-        sys.exit(f"{path}: no data points parsed")
-    return names, points
+    return names
+
+
+def _dump(path, text):
+    print(f"\n--- first 40 lines of {path} ---", file=sys.stderr)
+    for line in text.splitlines()[:40]:
+        print(f"  {line}", file=sys.stderr)
+    print("--- end ---\n", file=sys.stderr)
+
+
+def read_nutascii(path):
+    """-> (names, [[v0, v1, ...] per point]) with names[0] the sweep variable.
+
+    Returns the plot with the most points, which is the transient; the
+    operating-point plot in the same file has one.
+    """
+    text = open(path, errors="replace").read()
+    best = None
+
+    for chunk in _plots(text):
+        head, sep, body = chunk.partition("Values:")
+        if not sep:
+            continue
+        flags = re.search(r'Flags:\s*(.*)', head)
+        if flags and "complex" in flags.group(1).lower():
+            continue
+
+        nvars = _header_int(head, "Variables")
+        npts = _header_int(head, "Points")
+        # The block header is a line that is just "Variables:". Splitting on
+        # the bare string instead matches "No. Variables: 20" first and hands
+        # back header text, which is what made this read nothing at all.
+        m = re.search(r'^[ \t]*Variables:[ \t]*$', head, re.M)
+        if not m:
+            continue
+        names = _variable_names(head[m.end():], nvars)
+        if nvars and len(names) != nvars:
+            print(f"warning: plot declares {nvars} variables, "
+                  f"{len(names)} names read", file=sys.stderr)
+        if not names:
+            continue
+
+        toks = body.split()
+        points, i = [], 0
+        n = len(names)
+        while i < len(toks) and (npts is None or len(points) < npts):
+            # A leading point index is usual but not universal.
+            row = toks[i:i + n + 1]
+            if len(row) >= n + 1 and re.fullmatch(r'\d+', row[0]):
+                row = row[1:]
+                i += n + 1
+            else:
+                row = toks[i:i + n]
+                i += n
+            if len(row) < n:
+                break
+            try:
+                points.append([float(v) for v in row])
+            except ValueError:
+                break
+        if points and (best is None or len(points) > len(best[1])):
+            best = (names, points)
+
+    if best is None:
+        _dump(path, text)
+        sys.exit(f"{path}: could not read any plot. The header above shows what "
+                 f"the file actually looks like.")
+    return best
 
 
 # The testbench names the outputs tout7..tout0 because Spectre's native

@@ -128,9 +128,19 @@ that.
 not hours. So:
 
 - **Spectre** runs a window (`--start` / `--count`). Its job is confirming the
-  extracted timing on representative data. Start at 200 samples, see what the
-  wall clock does, and scale from there; drop `errpreset` from `conservative`
-  to `moderate` before going past a few thousand.
+  extracted timing on representative data.
+
+  Measured on this design: **200 samples took 413 s**, about 9.8 ns of
+  transient per second of CPU at `errpreset=conservative`, 207 MB peak.
+
+  | window | transient | wall clock |
+  |---|---|---|
+  | 200 | 4 µs | 7 min |
+  | 2,000 | 40 µs | ~1.1 h |
+  | 20,000 | 400 µs | ~11 h |
+  | 1,000,000 | 20 ms | ~24 days |
+
+  Drop `errpreset` to `moderate` before going past a few thousand.
 - **Gate level** runs the whole stream. With the SDF annotated it carries the
   post-layout delays and handles 1,000,000 cycles, which is where spectral
   analysis of the DEM belongs.

@@ -5,4 +5,4 @@ logs/
 outputs/
 .DS_Store
 stimulus.scs
-cells.spectre.scs
+cells.prepped.lvs

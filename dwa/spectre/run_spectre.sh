@@ -69,15 +69,15 @@ fi
 # The cell netlist redefines device subcircuits the PDK models own, which is
 # fatal to Spectre. Strip them once; the result only changes when the library
 # or this script does.
-if [ ! -f cells.spectre.scs ] \
-   || [ "$liblvs" -nt cells.spectre.scs ] \
-   || [ prep_cell_netlist.py -nt cells.spectre.scs ]; then
+if [ ! -f cells.prepped.lvs ] \
+   || [ "$liblvs" -nt cells.prepped.lvs ] \
+   || [ prep_cell_netlist.py -nt cells.prepped.lvs ]; then
   echo "== preparing cell netlist =="
   [ -f "$liblvs" ] || { echo "error: no library netlist at $liblvs" >&2; exit 1; }
-  py ./prep_cell_netlist.py "$liblvs" cells.spectre.scs --models-dir "$modelsdir"
+  py ./prep_cell_netlist.py "$liblvs" cells.prepped.lvs --models-dir "$modelsdir"
   echo
 else
-  echo "== cell netlist up to date (cells.spectre.scs) =="
+  echo "== cell netlist up to date (cells.prepped.lvs) =="
   echo
 fi
 

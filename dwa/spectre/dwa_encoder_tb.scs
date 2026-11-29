@@ -56,9 +56,16 @@ include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/model
 //    treats a redefinition as a fatal SFE-3. prep_cell_netlist.py writes this
 //    copy with the colliding definitions removed and the cells untouched; the
 //    header of the generated file lists exactly what it dropped.
+//
+//    The generated file is NOT called .scs. Spectre picks a netlist language
+//    per file and treats that extension as "Spectre language", whatever the
+//    including file set `simulator lang` to -- every .subckt in it then fails
+//    with SFE-679. It is .lvs like its source, and it also declares
+//    `simulator lang=spice` on its own first line, so neither the name nor
+//    the include context can get it wrong.
 //----------------------------------------------------------------------------
 simulator lang=spice
-.include "cells.spectre.scs"
+.include "cells.prepped.lvs"
 simulator lang=spectre
 
 //----------------------------------------------------------------------------

@@ -42,11 +42,18 @@ subcircuit with the same name has already been defined in line `110' of
 .../Models/Spectre/models/./././tdndsx.scs
 ```
 
-`prep_cell_netlist.py` writes `cells.spectre.scs`: the same file with the
+`prep_cell_netlist.py` writes `cells.prepped.lvs`: the same file with the
 colliding definitions removed and every `HDBLVT20_*` cell untouched. The
 collisions are *found* by scanning the PDK model tree, not hard-coded, so a PDK
 or library update that adds another one is handled without editing anything.
 References to the dropped names are kept — the PDK supplies the definitions.
+
+The output is deliberately **not** named `.scs`. Spectre picks a netlist
+language per file and treats that extension as "Spectre language" whatever the
+including file set `simulator lang` to, so every `.subckt` in it fails with
+SFE-679. The generated file keeps the `.lvs` extension and declares
+`simulator lang=spice` on its own first line, so neither the name nor the
+include context can get it wrong.
 
 It also reports where the `.lvs` passes a device parameter the PDK subcircuit
 does not declare:
@@ -70,7 +77,7 @@ If it isn't 116 nm, the library and the model wrapper are a version mismatch and
 that is worth raising before trusting any absolute timing number out of this
 flow.
 
-`run_spectre.sh` rebuilds `cells.spectre.scs` only when the library or the
+`run_spectre.sh` rebuilds `cells.prepped.lvs` only when the library or the
 script is newer, so the scan does not run every time.
 
 ## The DSPF needs patching

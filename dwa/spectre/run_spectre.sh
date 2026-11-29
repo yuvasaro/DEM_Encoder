@@ -22,6 +22,8 @@ start=0
 count=200
 cpv=2
 section="tt_post"
+liblvs="/tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/lvs/gf22nsdllogl20hdl116a.lvs"
+modelsdir="/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -32,6 +34,8 @@ while [ $# -gt 0 ]; do
     --count)              count="$2";   shift 2 ;;
     --cycles-per-vector)  cpv="$2";     shift 2 ;;
     --section)            section="$2"; shift 2 ;;
+    --lib)                liblvs="$2";  shift 2 ;;
+    --models-dir)         modelsdir="$2"; shift 2 ;;
     -h|--help)            sed -n '2,16p' "$0"; exit 0 ;;
     --)                   shift; break ;;
     *)                    echo "unknown option: $1" >&2; exit 1 ;;
@@ -60,6 +64,21 @@ if ! py -c 'import sys; sys.exit(0)' 2>/dev/null; then
   echo "       Set PYTHON to a working interpreter, e.g." >&2
   echo "         PYTHON=/usr/bin/python3 ./run_spectre.sh ..." >&2
   exit 1
+fi
+
+# The cell netlist redefines device subcircuits the PDK models own, which is
+# fatal to Spectre. Strip them once; the result only changes when the library
+# or this script does.
+if [ ! -f cells.spectre.scs ] \
+   || [ "$liblvs" -nt cells.spectre.scs ] \
+   || [ prep_cell_netlist.py -nt cells.spectre.scs ]; then
+  echo "== preparing cell netlist =="
+  [ -f "$liblvs" ] || { echo "error: no library netlist at $liblvs" >&2; exit 1; }
+  py ./prep_cell_netlist.py "$liblvs" cells.spectre.scs --models-dir "$modelsdir"
+  echo
+else
+  echo "== cell netlist up to date (cells.spectre.scs) =="
+  echo
 fi
 
 echo "== patching DSPF (well pins -> VSS) =="

@@ -21,6 +21,7 @@ needs to be edited by hand for an ordinary run.
 
 | file | role |
 |---|---|
+| `prep_cell_netlist.py` | strips the device subcircuits the PDK models already define, and reports parameter mismatches |
 | `patch_dspf.py` | ties the floating well pins to VSS, audits for other floating pins, prints the port order |
 | `gen_stimulus.py` | vector file → `stimulus.scs` PWL sources, plus the matching slice for the gate-level run |
 | `dwa_encoder_tb.scs` | the testbench: models, library cells, DSPF, supplies, DUT, `tran` |
@@ -28,6 +29,49 @@ needs to be edited by hand for an ordinary run.
 | `run_spectre.sh` | the whole sequence |
 | `inspect_dspf.sh` | what a DSPF contains; useful after a re-extraction |
 | `stimulus.scs`, `outputs/` | generated — not hand-edited |
+
+## The cell netlist needs preparing
+
+`gf22nsdllogl20hdl116a.lvs` is written for Calibre, which wants every device
+subcircuit defined in the one file. So it defines `tdndsx` and `reopnpcres` —
+which the PDK models define too. Spectre treats a redefinition as fatal:
+
+```
+ERROR (SFE-3): Cannot create subcircuit definition `tdndsx' because a
+subcircuit with the same name has already been defined in line `110' of
+.../Models/Spectre/models/./././tdndsx.scs
+```
+
+`prep_cell_netlist.py` writes `cells.spectre.scs`: the same file with the
+colliding definitions removed and every `HDBLVT20_*` cell untouched. The
+collisions are *found* by scanning the PDK model tree, not hard-coded, so a PDK
+or library update that adds another one is handled without editing anything.
+References to the dropped names are kept — the PDK supplies the definitions.
+
+It also reports where the `.lvs` passes a device parameter the PDK subcircuit
+does not declare:
+
+```
+  parameters the PDK does not declare (Spectre will warn SFE-103 ...):
+    lvtnfet: passed cpp  | declared l, nf, w
+```
+
+That is a **warning, not an error** — Spectre drops the value and uses its own
+default. `cpp` is the contacted poly pitch, 116 nm for this library (the
+`116a` in its name). If the PDK's `lvtnfet` defaults to a different pitch, the
+layout-dependent effects are being modelled for the wrong geometry and the
+delays will be off by a systematic amount. Check what the default is:
+
+```sh
+grep -rn 'subckt lvtnfet' /tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/
+```
+
+If it isn't 116 nm, the library and the model wrapper are a version mismatch and
+that is worth raising before trusting any absolute timing number out of this
+flow.
+
+`run_spectre.sh` rebuilds `cells.spectre.scs` only when the library or the
+script is newer, so the scan does not run every time.
 
 ## The DSPF needs patching
 

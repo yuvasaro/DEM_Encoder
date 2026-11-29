@@ -47,11 +47,18 @@ parameters vdd_val=0.8
 include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design_wrapper.lib.scs" section=tt_post
 
 //----------------------------------------------------------------------------
-// 2. Standard-cell subcircuits -- the same file v2lvs reads for LVS, so the
+// 2. Standard-cell subcircuits, from the same file v2lvs reads for LVS, so the
 //    cells simulated here are exactly the ones LVS signed off.
+//
+//    NOT the .lvs directly. That file is written for Calibre, which needs
+//    every device subcircuit defined in the one file, so it also defines
+//    tdndsx and reopnpcres -- which the PDK models define too, and Spectre
+//    treats a redefinition as a fatal SFE-3. prep_cell_netlist.py writes this
+//    copy with the colliding definitions removed and the cells untouched; the
+//    header of the generated file lists exactly what it dropped.
 //----------------------------------------------------------------------------
 simulator lang=spice
-.include "/tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/lvs/gf22nsdllogl20hdl116a.lvs"
+.include "cells.spectre.scs"
 simulator lang=spectre
 
 //----------------------------------------------------------------------------

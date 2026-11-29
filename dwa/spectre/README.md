@@ -17,6 +17,34 @@ against the DWA reference model.
 stop time in step with it, runs Spectre, and samples the result. Nothing in here
 needs to be edited by hand for an ordinary run.
 
+## Running the Python tools directly
+
+Not `./sample_outputs.py ...` — use `./py`:
+
+```sh
+./py sample_outputs.py ./psf/dwa_encoder.raw --vectors outputs/slice.txt
+```
+
+Sourcing the Cadence environment puts its own bundled `libpython` on
+`LD_LIBRARY_PATH`, and the system `python3` then links against a mismatched one
+and dies before running a line:
+
+```
+python3: symbol lookup error: python3: undefined symbol: _Py_LegacyLocaleDetected
+```
+
+A shebang cannot avoid this — the dynamic linker has already failed by the time
+Python would start. `./py` clears the variable for the Python process only;
+Spectre still needs it, so it is not cleared in your shell. `PYTHON=... ./py`
+picks a different interpreter. `run_spectre.sh` goes through the same wrapper.
+
+To redo just the sampling on the raw file from the last run, without
+re-simulating:
+
+```sh
+./run_spectre.sh --sample-only
+```
+
 ## Files
 
 | file | role |
@@ -27,6 +55,7 @@ needs to be edited by hand for an ordinary run.
 | `dwa_encoder_tb.scs` | the testbench: models, library cells, DSPF, supplies, DUT, `tran` |
 | `sample_outputs.py` | raw file → `# cycle input_level therm_in therm_out`, checked against the reference model |
 | `run_spectre.sh` | the whole sequence |
+| `py` | launches the Python tools with the Cadence library path out of the way |
 | `inspect_dspf.sh` | what a DSPF contains; useful after a re-extraction |
 | `stimulus.scs`, `outputs/` | generated — not hand-edited |
 

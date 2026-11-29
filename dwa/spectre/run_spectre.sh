@@ -7,6 +7,8 @@
 #   ./run_spectre.sh --start 10000 --count 500           # a slice further in
 #   ./run_spectre.sh --vdd 0.72 --section ssg_post       # SSG corner
 #   ./run_spectre.sh --cycles-per-vector 1               # true DWA rate
+#   ./run_spectre.sh --sample-only                       # re-read the last
+#                                                        # raw file, no re-sim
 #
 # The testvectors/ files hold 1,000,000 samples each. Simulating all of one is
 # 20 ms of transient on a netlist with ~2900 parasitic elements: not feasible.
@@ -21,6 +23,7 @@ dspf="../extraction/dwa_encoder.dspf"
 start=0
 count=200
 cpv=2
+sample_only=0
 section="tt_post"
 liblvs="/tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/lvs/gf22nsdllogl20hdl116a.lvs"
 modelsdir="/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models"
@@ -36,34 +39,54 @@ while [ $# -gt 0 ]; do
     --section)            section="$2"; shift 2 ;;
     --lib)                liblvs="$2";  shift 2 ;;
     --models-dir)         modelsdir="$2"; shift 2 ;;
+    --sample-only)        sample_only=1; shift ;;
     -h|--help)            sed -n '2,16p' "$0"; exit 0 ;;
     --)                   shift; break ;;
     *)                    echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
 
-[ -f "$vectors" ] || { echo "error: no vector file at $vectors" >&2; exit 1; }
-if [ ! -f "$dspf" ]; then
-  echo "error: no DSPF at $dspf" >&2
-  echo "       run dwa/extraction/run_quantus.sh first, or pass --dspf" >&2
-  exit 1
+# --sample-only re-reads an existing raw file, so it needs neither of these.
+if [ "$sample_only" != 1 ]; then
+  [ -f "$vectors" ] || { echo "error: no vector file at $vectors" >&2; exit 1; }
+  if [ ! -f "$dspf" ]; then
+    echo "error: no DSPF at $dspf" >&2
+    echo "       run dwa/extraction/run_quantus.sh first, or pass --dspf" >&2
+    exit 1
+  fi
 fi
 
 mkdir -p logs psf outputs
+
+# -raw means different things per format: psfascii / psfbin write a DIRECTORY
+# of per-analysis files, nutascii writes a single FILE. Handing nutascii a path
+# that is already a directory gives
+#   ERROR (CMI-2011): Unable to open the raw file `./psf'.
+raw="./psf/dwa_encoder.raw"
 
 # Cadence tool setup puts its own bundled libpython on LD_LIBRARY_PATH, which
 # makes the system python3 link against a mismatched libpython:
 #   python3: symbol lookup error: python3: undefined symbol: _Py_LegacyLocaleDetected
 # Spectre still needs that variable, so drop it only for the Python steps.
 # Override the interpreter with PYTHON=... if the default is not the one you want.
-PY="${PYTHON:-python3}"
-py() { env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "$PY" "$@"; }
+py() { ./py "$@"; }
 
 if ! py -c 'import sys; sys.exit(0)' 2>/dev/null; then
-  echo "error: '$PY' does not run even with LD_LIBRARY_PATH cleared." >&2
+  echo "error: '${PYTHON:-python3}' does not run even with LD_LIBRARY_PATH cleared." >&2
   echo "       Set PYTHON to a working interpreter, e.g." >&2
   echo "         PYTHON=/usr/bin/python3 ./run_spectre.sh ..." >&2
   exit 1
+fi
+
+# Re-read the raw file from a previous run. Nothing is rebuilt and spectre is
+# not started, so a sampling bug costs nothing to retry.
+if [ "$sample_only" = 1 ]; then
+  [ -f "$raw" ] || { echo "error: no raw file at $raw to sample" >&2; exit 1; }
+  [ -f outputs/slice.txt ] || { echo "error: no outputs/slice.txt from a previous run" >&2; exit 1; }
+  echo "== sampling therm_out (no re-simulation) =="
+  py ./sample_outputs.py "$raw" --vectors outputs/slice.txt --vdd "$vdd" \
+    --cycles-per-vector "$cpv" --out outputs/dwa_encoder_spectre_outputs.txt
+  exit $?
 fi
 
 # The cell netlist redefines device subcircuits the PDK models own, which is
@@ -111,12 +134,6 @@ perl -pi -e "s/(design_wrapper\.lib\.scs\" section=)\S+/\${1}${section}/" dwa_en
 echo "   model section: ${section}"
 
 echo
-# -raw means different things per format: psfascii / psfbin write a DIRECTORY
-# of per-analysis files, nutascii writes a single FILE. Handing nutascii a path
-# that is already a directory gives
-#   ERROR (CMI-2011): Unable to open the raw file `./psf'.
-raw="./psf/dwa_encoder.raw"
-
 echo "== running spectre =="
 spectre dwa_encoder_tb.scs \
   -format nutascii \

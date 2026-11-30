@@ -55,6 +55,8 @@ re-simulating:
 | `gen_stimulus.py` | vector file → `stimulus.scs` PWL sources, plus the matching slice for the gate-level run |
 | `dwa_encoder_tb.scs` | the testbench: models, library cells, DSPF, supplies, DUT, `tran` |
 | `sample_outputs.py` | raw file → `# cycle input_level therm_in therm_out`, checked against the reference model |
+| `measure_power.py` | raw file → charge, energy and average power, from the supply current the testbench already saves |
+| `gen_extracted_cells.py` | builds the cell netlist from the library's extracted `.spx` cells, with a port-order guard |
 | `run_spectre.sh` | the whole sequence |
 | `py` | launches the Python tools with the Cadence library path out of the way |
 | `inspect_dspf.sh` | what a DSPF contains; useful after a re-extraction |
@@ -193,6 +195,165 @@ the supplies in the testbench are ideal and this run says nothing about IR drop
 or supply-coupled jitter. Use the PGV / EM-IR flow in `dwa/pnr_v2/em_ir` for
 that.
 
+## Power
+
+The testbench has saved the supply branch current all along — `save Vvdd:p` is
+the last line of `dwa_encoder_tb.scs` — so a transient you have already paid
+for holds the data. `measure_power.py` reads it, and `run_spectre.sh` now calls
+it at the end of every run. To get a number out of the last run without
+re-simulating:
+
+```bash
+./run_spectre.sh --sample-only
+```
+
+It integrates the current over the vector window with the trapezoid rule on the
+simulator's own time points, and reports charge, energy, average power, mean
+and peak current, and a quiescent-current floor. The window starts at the first
+vector and ends at the last, so the three reset cycles and the operating-point
+solution are excluded — both draw current that is not representative.
+`--per-sample` additionally writes per-sample energy and a mean-energy-by-input
+-level table, which is the thing to look at across the backoff sweep: a DWA
+encoder's activity depends on the input level, so the `_100` vectors should
+come out markedly cheaper than the `_1` ones.
+
+### What the number does not include
+
+Each of these biases it the same way — downward — so treat the result as a
+lower bound on cell power:
+
+- **The outputs are unloaded.** `tout7..tout0` drive nothing here, so the
+  charge that would go into the next stage's input capacitance is absent. How
+  much this matters depends entirely on what the encoder actually drives.
+- **The supplies are ideal.** Quantus extracted signal nets only; there is not
+  one R or C on VDD or VSS, and `Vvdd`/`Vvss` are ideal sources. Supply-network
+  loss and IR drop are not in here at all — that is what the Voltus flow in
+  `dwa/pnr_v2/em_ir` is for.
+- **Cell-internal parasitics are missing** unless you pass `--extracted`.
+  See *Cell interiors* below — this one is fixable without extracting
+  anything.
+
+And the corner matters more for power than for function: the default
+`tt_post` at 25 °C is a much lower-leakage condition than the SSG 0.72 V 125 °C
+library the Innovus `report_power` run used. Those two numbers are not
+comparable. For a worst-case figure, `--section ssg_post --vdd 0.72`.
+
+### Cell interiors
+
+The design DSPF holds inter-cell routing only, and not because of a setting:
+`dwa/extraction/quantus.cmd` reads
+
+```
+input_db -type def -lef_file_list { ... gf22nsdllogl20hdl116a.lef }
+```
+
+A LEF abstract is a cell boundary, pin shapes and routing blockages. It has no
+geometry inside a cell, so Quantus could not have extracted intra-cell
+parasitics even in principle. The cell interiors then come from
+`gf22nsdllogl20hdl116a.lvs`, the LVS reference netlist: ideal transistors
+joined by ideal wires. And `_post` tells the models not to add their own
+estimates, so inside each cell there is no parasitic R or C from either source
+— only what the device model computes for itself.
+
+There is nothing to extract, because the foundry already did it. The library
+ships per-cell StarRC netlists, one per cell per corner:
+
+```
+.../6.01a/netlists/extracted/{fdsoitt,fdsoiff,fdsoiss}/HDBLVT20_<cell>.spx
+```
+
+Each `.spx` is a DSPF 1.3 wrapped in a `.subckt` whose port list is the same as
+the `.lvs` one — verified, which is why the patched DSPF stays valid unchanged.
+`dwa/virtuoso/hdb_lvt20_fdsoitt_all.scs` is an existing wrapper that includes
+all 1463 of them; the flow instead includes only the 18 types this design uses.
+
+```bash
+./run_spectre.sh --extracted
+```
+
+The RC corner follows `--section`: `tt*` → `fdsoitt`, `ss*` → `fdsoiss`,
+`ff*` → `fdsoiff`, so the device and parasitic corners cannot be mixed by
+accident. `--extracted-dir` overrides it.
+
+`gen_extracted_cells.py` **refuses to write** if any `.spx` port order differs
+from the `.lvs` order that `patch_dspf.py` just bound the instances against. A
+positional bind against the wrong order is the failure that made every output
+read `00000000`, and it produces no error of its own — so it is checked rather
+than assumed, every run.
+
+Expect this to matter more for delay than for power: dynamic power is dominated
+by device gate capacitance and inter-cell routing, both of which were already
+in there. It is `--extracted` that makes a *timing* claim defensible.
+
+### Cross-check against Innovus
+
+`dwa/pnr/dwa_encoder.post_route.power.rpt` reports 21.4 µW, but read its header
+before quoting it:
+
+```
+*       User-Defined Activity : N.A.
+*       Activity File: N.A.
+*       Sequential Element Activity: 0.200000
+*       Primary Input Activity: 0.200000
+```
+
+No activity file — Innovus assumed 20 % switching on every net. For this design
+that assumption is the whole question rather than a detail, since the encoder's
+activity is set by the input signal amplitude. The same is true of the
+`tree_encoder` report (25.7 µW), so the two cannot be compared with each other
+either.
+
+To replace the assumption with measurement, dump a VCD from the gate-level run
+and feed it back:
+
+```bash
+../gate_sim/run_xcelium.sh --vectors ../../testvectors/dsm_outvec_test_250_1.txt \
+    --cycles 100000 --waves
+```
+
+then in Innovus, against the post-route database:
+
+```tcl
+read_activity_file -format VCD -scope gate_tb/dut waves/dwa_gate.vcd
+report_power -outfile dwa_encoder.vcd_power.rpt
+```
+
+That is the practical way to cover 100 k–1 M samples and to get the per-cell
+and leakage breakdown; Spectre is the way to confirm that the number it gives
+is right. Use them together rather than choosing.
+
+## Area
+
+Spectre cannot tell you anything about area — it has no geometry. The numbers
+come from Innovus `summaryReport`, already in the repo:
+
+| | dwa_encoder | tree_encoder |
+|---|---|---|
+| logic cells | 70 | 38 |
+| **standard-cell area, logic only** | **30.568 µm²** | **25.307 µm²** |
+| standard-cell area, incl. physical | 102.061 µm² | 44.516 µm² |
+| core area | 102.061 µm² | 51.866 µm² |
+| chip area | 231.796 µm² | 127.646 µm² |
+| core density, physical cells excluded | 29.95 % | 48.79 % |
+| cell rows | 13 | 9 |
+
+From `dwa/pnr/dwa_encoder.post_route.summary.rpt` and
+`tree/pnr/tree_encoder.post_route.summary.rpt`.
+
+**Quote the logic-only row.** The rest is not comparable between these two
+runs, because the two floorplans were not built the same way. `dwa_encoder`
+carries a full physical infrastructure — 7 `TAPSS`, an endcap ring
+(`CAPL9`/`CAPR9`/`CAPBM1`/`CAPTM1`, 156 instances), 67 fillers and 43 decaps,
+filling the core to 100 % effective utilisation. `tree_encoder` has 31 decaps
+and *nothing else*: no taps, no endcaps, no fillers. So its core looks dense
+(48.8 %) and its chip looks small largely because the overhead that
+`dwa_encoder` pays is absent rather than cheaper.
+
+Worth settling before either number goes in a report: the missing `TAPSS` in
+`tree_encoder` is what straps both wells to VSS in this flip-well LVT library.
+Either that layout is relying on taps from outside its own boundary, or the
+tree P&R script is missing the tap-insertion step that `dwa/pnr` has.
+
 ## Vector length
 
 `testvectors/*.txt` hold 1,000,000 samples each. At 20 ns per sample that is
@@ -289,13 +450,8 @@ schematic-level LVS netlist with no intra-cell parasitics at all. So cell-
 internal delay is optimistic — the routing is modelled, the inside of each gate
 is not.
 
-If the library ships an extracted cell netlist, including that instead closes
-the gap. Worth a look:
-
-```sh
-ls /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/
-```
-
-Until then, treat the Spectre numbers as a check on the routing RC against the
-SDF, not as an absolute timing signoff — signoff stays with the Liberty data,
-which was characterised from the vendor's own extracted cells.
+**It does ship them**, under `netlists/extracted/<corner>/`, so this gap is
+closed by `--extracted` rather than by a new extraction — see *Cell interiors*
+above. Without that flag, treat the Spectre numbers as a check on the routing
+RC against the SDF rather than as timing signoff; signoff stays with the
+Liberty data, which was characterised from these same extracted cells.

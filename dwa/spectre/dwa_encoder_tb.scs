@@ -63,6 +63,13 @@ include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/model
 //    with SFE-679. It is .lvs like its source, and it also declares
 //    `simulator lang=spice` on its own first line, so neither the name nor
 //    the include context can get it wrong.
+//
+//    run_spectre.sh rewrites the filename below. These cells are IDEAL --
+//    transistors joined by ideal wires, no parasitics inside the cell at all,
+//    because the design DSPF has none either (Quantus was handed a LEF
+//    abstract, which holds no geometry inside a cell). `--extracted` swaps in
+//    cells.extracted.lvs, built from the library's own StarRC-extracted .spx
+//    cells, which is the only way the cell interiors carry parasitics.
 //----------------------------------------------------------------------------
 simulator lang=spice
 .include "cells.prepped.lvs"

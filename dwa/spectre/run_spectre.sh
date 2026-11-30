@@ -7,8 +7,11 @@
 #   ./run_spectre.sh --start 10000 --count 500           # a slice further in
 #   ./run_spectre.sh --vdd 0.72 --section ssg_post       # SSG corner
 #   ./run_spectre.sh --cycles-per-vector 1               # true DWA rate
+#   ./run_spectre.sh --extracted                         # cell interiors with
+#                                                        # parasitics too
 #   ./run_spectre.sh --sample-only                       # re-read the last
-#                                                        # raw file, no re-sim
+#                                                        # raw file, no re-sim:
+#                                                        # checks AND power, free
 #
 # The testvectors/ files hold 1,000,000 samples each. Simulating all of one is
 # 20 ms of transient on a netlist with ~2900 parasitic elements: not feasible.
@@ -27,6 +30,14 @@ sample_only=0
 section="tt_post"
 liblvs="/tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/lvs/gf22nsdllogl20hdl116a.lvs"
 modelsdir="/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models"
+# The library ships StarRC-extracted per-cell netlists, one .spx per cell per
+# corner. --extracted uses them instead of the ideal LVS cells, which is the
+# only way the cell interiors get any parasitics at all: the design DSPF has
+# none, because Quantus was handed a LEF abstract that has no geometry inside
+# a cell. See the Power section of README.md.
+extracted=0
+extdir=""
+extroot="/tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/extracted"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -39,6 +50,9 @@ while [ $# -gt 0 ]; do
     --section)            section="$2"; shift 2 ;;
     --lib)                liblvs="$2";  shift 2 ;;
     --models-dir)         modelsdir="$2"; shift 2 ;;
+    --extracted)          extracted=1;  shift ;;
+    --extracted-dir)      extdir="$2"; extracted=1; shift 2 ;;
+    --extracted-root)     extroot="$2"; shift 2 ;;
     --sample-only)        sample_only=1; shift ;;
     -h|--help)            sed -n '2,16p' "$0"; exit 0 ;;
     --)                   shift; break ;;
@@ -84,9 +98,14 @@ if [ "$sample_only" = 1 ]; then
   [ -f "$raw" ] || { echo "error: no raw file at $raw to sample" >&2; exit 1; }
   [ -f outputs/slice.txt ] || { echo "error: no outputs/slice.txt from a previous run" >&2; exit 1; }
   echo "== sampling therm_out (no re-simulation) =="
+  rc=0
   py ./sample_outputs.py "$raw" --vectors outputs/slice.txt --vdd "$vdd" \
-    --cycles-per-vector "$cpv" --out outputs/dwa_encoder_spectre_outputs.txt
-  exit $?
+    --cycles-per-vector "$cpv" --out outputs/dwa_encoder_spectre_outputs.txt || rc=$?
+  echo
+  echo "== measuring power =="
+  py ./measure_power.py "$raw" --vectors outputs/slice.txt --vdd "$vdd" \
+    --cycles-per-vector "$cpv" --per-sample outputs/power_per_sample.txt || true
+  exit "$rc"
 fi
 
 # The cell netlist redefines device subcircuits the PDK models own, which is
@@ -104,11 +123,39 @@ else
   echo
 fi
 
+# The RC corner of the extracted cells follows the device corner from
+# --section, so the two cannot be mixed by accident.
+if [ "$extracted" = 1 ] && [ -z "$extdir" ]; then
+  case "$section" in
+    ss*) extdir="$extroot/fdsoiss" ;;
+    ff*) extdir="$extroot/fdsoiff" ;;
+    tt*) extdir="$extroot/fdsoitt" ;;
+    *)   echo "error: cannot map section '$section' to an extracted corner." >&2
+         echo "       Pass --extracted-dir explicitly." >&2
+         exit 1 ;;
+  esac
+fi
+
 # --lib is what lets the patcher reorder each instance's pins into the
 # library's .subckt order. Quantus writes LEF order, which does not match, and
 # a positional bind then puts the well node on the cell's VDD port.
 echo "== patching DSPF (pin order + well pins) =="
 py ./patch_dspf.py "$dspf" dwa_encoder.sim.dspf --lib "$liblvs"
+
+
+# Needs the patched DSPF, to include only the cell types actually instantiated
+# -- 18 files rather than the library's 1463. Refuses to write if any .spx
+# port order differs from the .lvs order patch_dspf.py just bound against.
+cellfile="cells.prepped.lvs"
+if [ "$extracted" = 1 ]; then
+  echo
+  echo "== building extracted cell netlist =="
+  py ./gen_extracted_cells.py dwa_encoder.sim.dspf cells.extracted.lvs \
+    --dir "$extdir" --lib "$liblvs" --models-dir "$modelsdir"
+  cellfile="cells.extracted.lvs"
+fi
+perl -pi -e "s/^(\.include \")cells\.[A-Za-z]+\.lvs/\${1}${cellfile}/" dwa_encoder_tb.scs
+echo "   cell netlist: ${cellfile}"
 
 echo
 echo "== generating stimulus =="
@@ -152,9 +199,19 @@ py ./sample_outputs.py "$raw" --vectors outputs/slice.txt --vdd "$vdd" \
   }
 
 echo
+echo "== measuring power =="
+# The supply current has been saved all along (`save Vvdd:p` in the testbench);
+# this reads it. Does not re-simulate, so it costs nothing to re-run.
+py ./measure_power.py "$raw" --vectors outputs/slice.txt --vdd "$vdd" \
+  --cycles-per-vector "$cpv" --per-sample outputs/power_per_sample.txt || {
+    echo "   power measurement failed -- raw data is still at $raw" >&2
+  }
+
+echo
 echo "raw data : $raw"
 echo "log      : ./logs/dwa_encoder_spectre.log"
 echo "sampled  : outputs/dwa_encoder_spectre_outputs.txt"
+echo "power    : outputs/power_per_sample.txt"
 echo
 echo "Compare against the gate-level run on the identical slice:"
 echo "  ../gate_sim/run_xcelium.sh --batch --no-waves \\"

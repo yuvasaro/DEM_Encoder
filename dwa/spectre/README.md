@@ -7,7 +7,8 @@ against the DWA reference model.
 ## Run
 
 ```sh
-./run_spectre.sh                                      # 200 samples, 0.8 V
+./run_spectre.sh                                      # 200 samples, 0.8 V,
+                                                      # 1 clock per sample
 ./run_spectre.sh --vectors ../../testvectors/dsm_outvec_test_2500_1.txt
 ./run_spectre.sh --start 250000 --count 500           # a window further in
 ./run_spectre.sh --vdd 0.72                           # SSG corner voltage
@@ -217,6 +218,56 @@ solution are excluded — both draw current that is not representative.
 encoder's activity depends on the input level, so the `_100` vectors should
 come out markedly cheaper than the `_1` ones.
 
+### Measured, 29 Nov
+
+200 samples of `dsm_outvec_test_250_1`, extracted cells, `tt_post`, 25 °C,
+0.8 V, 10 ns clock, two clocks per sample. 0 errors, 0 functional mismatches.
+
+| | |
+|---|---|
+| **average power** | **3.798 µW** |
+| energy per sample | 75.97 fJ |
+| energy per clock | 37.98 fJ (0.54 fJ per cell per clock) |
+| mean supply current | 4.75 µA |
+| peak supply current | 915 µA |
+| quiescent (leakage upper bound) | 0.063 µW, 1.7 % of average |
+
+Against `report_power`'s 21.4 µW: scale its dynamic term to 0.8 V and the
+measured value is 15 % of the assumed one, i.e. an average activity near 3 %
+rather than the 20 % it was told to assume. Its leakage is 13× the Spectre
+figure, which is what 125 °C SSG against 25 °C tt should look like. So the two
+are consistent, and the 21.4 µW is an artefact of the activity assumption.
+Closing that gap properly needs the VCD flow below.
+
+**The energy-vs-level table from that run is distorted by
+`--cycles-per-vector 2`.** Levels 4 and 8 came out at 44 and 54 fJ against
+72–92 fJ everywhere else, and they are exactly the two levels where two
+rotations return the pointer to where it started: the applied rotation is
+`level mod 8`, so level 4 moves +4 twice and level 8 does not move at all.
+Mean output Hamming distance for level 4 is 0.92 bits, against 3–6.8 for the
+others. In silicon at one clock per sample the pointer moves by `inc` and stays
+there, so this is an artefact of the testbench rate, not a property of the
+encoder. `measure_power.py` flags those levels, and
+`--cycles-per-vector` now **defaults to 1** in both this flow and
+`gate_tb.sv`, so the table above is the last one that will carry the artefact.
+The 3.798 µW total is not affected — the window covers every sample either
+way — but **a power-versus-amplitude claim needs a cpv=1 re-run.**
+
+### Cost of `--extracted`
+
+| | ideal cells | extracted cells |
+|---|---|---|
+| R + C elements | 2,938 | 117,175 |
+| nodes | — | 21,810 |
+| 200 samples | 6.9 min | 1 h 51 min |
+
+33 s per sample, 16× the ideal-cell run. 1000 samples is 9.3 h, and all four
+vectors at 1000 samples is about 37 h. Spectre suggests `++aps` itself, the run
+is single-threaded (CPU ≈ elapsed), and `errpreset=conservative` is flagged as
+a slowdown — so `++aps +mt` and `errpreset=moderate` are worth trying before
+committing to a long sweep. The full million-sample stream is 385 days and is
+the gate-level run's job, not this one.
+
 ### What the number does not include
 
 Each of these biases it the same way — downward — so treat the result as a
@@ -393,15 +444,19 @@ when a vector file is supplied.
 
 ## One sample per clock, or two
 
-`gate_tb.sv`'s `apply_and_sample` does `@(negedge)` set, `@(negedge)` sample,
-which holds each input across **two** rising edges — so the shift register
-advances twice per sample. That is self-consistent, because its reference model
-advances the same way, but it is not the DWA algorithm's real behaviour.
+`--cycles-per-vector` **defaults to 1**: one modulator sample per clock, the
+pointer advancing by `inc` and staying there. That is the DWA algorithm's real
+rate. `gate_tb.sv` takes `+cycles_per_vector` and defaults to the same, so the
+Spectre and gate-level runs stay directly diffable.
 
-`--cycles-per-vector` defaults to 2 so the Spectre and gate-level runs stay
-comparable as they are today. For a modulator output stream the correct rate is
-`--cycles-per-vector 1`, and `gate_tb.sv` needs the matching change before the
-two can be diffed again.
+`--cycles-per-vector 2` holds each input across **two** rising edges, so the
+shift register advances twice per sample. That is what `gate_tb.sv` did before
+the plusarg existed, and it is self-consistent — the reference model advances
+twice too — but the pointer then moves `2*inc`, and every level where that is
+`0 mod 8` lands back where it started. On an 8-wide DWA that is levels 4 and 8,
+and it is why the 29 Nov run put them at 44 and 54 fJ against 72–92 fJ for
+every other level. Pass it only to reproduce an old run; `measure_power.py`
+flags the affected levels when you do.
 
 ## Timing contract
 
@@ -409,8 +464,9 @@ two can be diffed again.
 10 ns clock, starting low   rising  edges at 5, 15, 25 ... ns
                             falling edges at 10, 20, 30 ... ns
 reset high from t=0, released on the 3rd falling edge (30 ns)
-sample k drives therm_in from 40 + 20k ns, held 20 ns
-therm_out sampled at 49.5 + 20k ns  (0.5 ns before the next falling edge)
+sample k drives therm_in from 40 + 10k ns, held 10 ns  (--cycles-per-vector 1)
+therm_out sampled at 49.5 + 10k ns  (0.5 ns before the next falling edge)
+  at --cycles-per-vector 2 the stride is 20 ns, the sampling offset unchanged
 therm_in[i] = (level > i)
 ```
 

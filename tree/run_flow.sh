@@ -112,6 +112,49 @@ strip_empty_standard_cell_defs() {
   mv "$cleaned_netlist" "$netlist"
 }
 
+tie_well_pins_to_vss() {
+  local netlist="$PNR_DIR/${DESIGN}.pnr.v"
+  require_file "$netlist"
+
+  print_section "Tying VNW_N/VPW_P to VSS on standard-cell instances"
+  # Innovus writes only the pins it put a net on, and the well pins are
+  # "physical_connection : device_layer" in the .lib -- no routable pin, so
+  # they never get a net.  Calibre extracts them anyway, straight from the
+  # GDS: HDBLVT20_TAPSS straps both wells to VSS through the well region, so
+  # every transistor bulk comes out on layout net VSS.  Without these pins in
+  # the Verilog, v2lvs emits no VNW_N=/VPW_P= and LVS reports one bulk
+  # connection missing per device (792 on the Nov 23 run, all tagged ":b").
+  #
+  # VNW_N exists on every cell in the library.  VPW_P does not: the top
+  # boundary caps HDBLVT20_CAPT1, CAPTM*, CAPTOUCL9*, CAPTOUCR9* have no
+  # P-well pin, so naming it on those would be an error.  CAPTLINC9*/CAPTRINC9*
+  # DO have it and must not be caught by that exception.
+  perl -0pi -e '
+    my ($n_both, $n_nwell, $skipped) = (0, 0, 0);
+    s{
+      ^([ \t]*)(HDBLVT20_\w+)([ \t]+)(\S+)[ \t]*\(([^;]*?)\)[ \t]*;
+    }{
+      my ($indent, $cell, $gap, $inst, $ports) = ($1, $2, $3, $4, $5);
+      my $no_pwell = ($cell =~ /^HDBLVT20_CAPT(?:1$|M|OUC[LR]9)/);
+      my $add = "";
+      $add .= "\n\t.VNW_N(VSS)" unless $ports =~ /\.[ \t]*VNW_N[ \t]*\(/;
+      $add .= "\n\t.VPW_P(VSS)" unless $no_pwell || $ports =~ /\.[ \t]*VPW_P[ \t]*\(/;
+      if ($add eq "") {
+        $skipped++;
+        "$indent$cell$gap$inst ($ports);";
+      } else {
+        $no_pwell ? $n_nwell++ : $n_both++;
+        $ports =~ s/[ \t\r\n]+\z//;
+        $add =~ s/^\n/,\n/ if $ports =~ /\S/;
+        $add =~ s/\n\t\.VPW_P/,\n\t.VPW_P/ if $add =~ /VNW_N.*VPW_P/s;
+        "$indent$cell$gap$inst ($ports$add);";
+      }
+    }gmsex;
+    warn sprintf("well pins tied to VSS: %d instances got VNW_N+VPW_P, %d got VNW_N only, %d already had them\n",
+                 $n_both, $n_nwell, $skipped);
+  ' "$netlist"
+}
+
 expose_power_ports() {
   local netlist="$PNR_DIR/${DESIGN}.pnr.v"
   require_file "$netlist"
@@ -263,6 +306,7 @@ main() {
   run_synthesis
   run_pnr
   strip_empty_standard_cell_defs
+  tie_well_pins_to_vss
   expose_power_ports
   print_area_summary
   print_power_summary

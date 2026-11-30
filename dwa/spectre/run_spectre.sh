@@ -6,7 +6,8 @@
 #   ./run_spectre.sh --vectors ../../testvectors/dsm_outvec_test_250_1.txt
 #   ./run_spectre.sh --start 10000 --count 500           # a slice further in
 #   ./run_spectre.sh --vdd 0.72 --section ssg_post       # SSG corner
-#   ./run_spectre.sh --cycles-per-vector 1               # true DWA rate
+#   ./run_spectre.sh --cycles-per-vector 2               # gate_tb's old
+#                                                        # 2-clock rate
 #   ./run_spectre.sh --extracted                         # cell interiors with
 #                                                        # parasitics too
 #   ./run_spectre.sh --sample-only                       # re-read the last
@@ -25,7 +26,7 @@ vdd="0.8"
 dspf="../extraction/dwa_encoder.dspf"
 start=0
 count=200
-cpv=2
+cpv=1
 sample_only=0
 section="tt_post"
 liblvs="/tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/lvs/gf22nsdllogl20hdl116a.lvs"
@@ -54,7 +55,7 @@ while [ $# -gt 0 ]; do
     --extracted-dir)      extdir="$2"; extracted=1; shift 2 ;;
     --extracted-root)     extroot="$2"; shift 2 ;;
     --sample-only)        sample_only=1; shift ;;
-    -h|--help)            sed -n '2,16p' "$0"; exit 0 ;;
+    -h|--help)            sed -n '2,19p' "$0"; exit 0 ;;
     --)                   shift; break ;;
     *)                    echo "unknown option: $1" >&2; exit 1 ;;
   esac

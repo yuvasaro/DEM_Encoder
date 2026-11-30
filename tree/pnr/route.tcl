@@ -22,11 +22,11 @@ optDesign -postRoute -setup -hold
 optDesign -postRoute -drv
 optDesign -postRoute -inc
 
-globalNetConnect VDD -type pgpin -pin VDD -all -verbose
-globalNetConnect VSS -type pgpin -pin VSS -all -verbose
-globalNetConnect VDD -type pgpin -pin VNW_N -all -verbose
-globalNetConnect VSS -type pgpin -pin VPW_P -all -verbose
-globalNetConnect VDD -type tiehi -all -verbose
-globalNetConnect VSS -type tielo -all -verbose
+# The VNW_N / VPW_P globalNetConnect lines that used to be here are gone, and
+# deliberately. This is a flip-well library: NMOS bulk is VNW_N, PMOS bulk is
+# VPW_P, and BOTH belong on VSS -- the old pair put VNW_N on VDD, which is
+# backwards. More to the point, both pins are "physical_connection :
+# device_layer" with no routable pin for Innovus to connect; HDBLVT20_TAPSS
+# straps them in the well region, in silicon. See initialFloorplan.tcl.
 
 saveDesign route.enc

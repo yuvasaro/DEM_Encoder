@@ -1,0 +1,149 @@
+// Post-layout Spectre testbench for tree_encoder.
+//
+// Driven by run_spectre.sh, which generates stimulus.scs, patches the DSPF and
+// keeps the tran stop time below in step with the stimulus. Do not run spectre
+// on this file by hand unless you have done those steps yourself.
+//
+//   ./run_spectre.sh --vectors ../../testvectors/dsm_outvec_test_250_1.txt \
+//                    --count 200
+//
+// This is dwa/spectre/dwa_encoder_tb.scs with the tree_encoder interface and
+// the same corner, cell-netlist and DSPF handling, which has been through a
+// full LVS-clean run. What is NOT carried over is the verification: the
+// numbers in the dwa file's header ("20 ports, 70 X lines, 1555 R and 1383 C")
+// were read off a real Quantus run. The equivalents here are PREDICTED from
+// tree/pnr/tree_encoder.pnr.v:
+//
+//   - 16 top-level ports: clk, reset, bin_in[3:0], therm_out[7:0], VDD, VSS,
+//     buses MSB first, in the order instantiated below
+//   - 38 logic X instances in 11 cell types, of which 7 are HDBLVT20_FDPQ_V2_1
+//     -- one sequencing flop per switching block. The 31 decaps in the June
+//     run's 69 instances should be absent from the DSPF, as the 273 physical
+//     cells are in dwa's. Re-running tree/pnr with the tap/endcap/filler
+//     steps now in initialFloorplan.tcl will raise the physical count without
+//     changing the 38.
+//
+// None of that is checked by Spectre, because section 6's DUT is bound
+// POSITIONALLY. check_tb_ports.py compares the two orders and run_spectre.sh
+// stops the run if they differ, which is the only thing standing between a
+// re-extraction that reorders the ports and a transient that runs to
+// completion with silently wrong outputs.
+//
+// KNOWN LIMIT: Quantus extracts signal nets only -- there is not one R or C on
+// VDD or VSS. The supplies below are therefore ideal and this run says nothing
+// about IR drop or supply-coupled jitter.
+
+simulator lang=spectre
+global 0
+
+parameters vdd_val=0.8
+
+//----------------------------------------------------------------------------
+// 1. Device models.
+//
+//    SECTION: every corner in this wrapper comes in _pre / _post / _preRonly /
+//    _preConly flavours. That suffix is about EXTRACTION, not process:
+//      _post      netlist already carries extracted parasitics, so the model
+//                 leaves them out -- the right choice with a DSPF
+//      _pre       no extraction, so the model adds its own estimates
+//      _preRonly  extraction supplied C but not R (model adds R)
+//      _preConly  extraction supplied R but not C (model adds C)
+//    Picking _pre with a DSPF double-counts; picking _post without one loses
+//    the parasitics entirely.
+//
+//    run_spectre.sh rewrites this line from --section (default tt_post).
+//    ssg_post and ffg_post are the corners matching the SSG / FFG timing libs.
+//----------------------------------------------------------------------------
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design_wrapper.lib.scs" section=tt_post
+
+//----------------------------------------------------------------------------
+// 2. Standard-cell subcircuits, from the same file v2lvs reads for LVS, so the
+//    cells simulated here are exactly the ones LVS signed off.
+//
+//    NOT the .lvs directly. That file is written for Calibre, which needs
+//    every device subcircuit defined in the one file, so it also defines
+//    tdndsx and reopnpcres -- which the PDK models define too, and Spectre
+//    treats a redefinition as a fatal SFE-3. prep_cell_netlist.py writes this
+//    copy with the colliding definitions removed and the cells untouched; the
+//    header of the generated file lists exactly what it dropped.
+//
+//    The generated file is NOT called .scs. Spectre picks a netlist language
+//    per file and treats that extension as "Spectre language", whatever the
+//    including file set `simulator lang` to -- every .subckt in it then fails
+//    with SFE-679. It is .lvs like its source, and it also declares
+//    `simulator lang=spice` on its own first line, so neither the name nor
+//    the include context can get it wrong.
+//
+//    run_spectre.sh rewrites the filename below. These cells are IDEAL --
+//    transistors joined by ideal wires, no parasitics inside the cell at all,
+//    because the design DSPF has none either (Quantus was handed a LEF
+//    abstract, which holds no geometry inside a cell). `--extracted` swaps in
+//    cells.extracted.lvs, built from the library's own StarRC-extracted .spx
+//    cells, which is the only way the cell interiors carry parasitics.
+//----------------------------------------------------------------------------
+simulator lang=spice
+.include "cells.prepped.lvs"
+simulator lang=spectre
+
+//----------------------------------------------------------------------------
+// 3. The extracted design, after patch_dspf.py.
+//
+//    The patch is not optional. Quantus writes every cell's VNW_N and VPW_P as
+//    a dangling per-instance node (U25:VNW_N and so on) because those pins are
+//    physical_connection : device_layer and never get routed -- the TAPSS strap
+//    makes the connection in silicon. Unpatched, every bulk terminal floats.
+//    patch_dspf.py ties them to VSS and reports any pin still floating.
+//
+//    tree/pnr/initialFloorplan.tcl places HDBLVT20_TAPSS; the June version of
+//    that script placed none, so a DSPF from before that fix has no strap in
+//    the layout either.
+//----------------------------------------------------------------------------
+simulator lang=spice
+.include "tree_encoder.sim.dspf"
+simulator lang=spectre
+
+//----------------------------------------------------------------------------
+// 4. Supplies. 0.8 V nominal; the timing libs bracket it at SSG 0.72 V and
+//    FFG 0.88 V. Both wells sit on VSS.
+//----------------------------------------------------------------------------
+Vvdd (VDD 0) vsource dc=vdd_val type=dc
+Vvss (VSS 0) vsource dc=0       type=dc
+
+//----------------------------------------------------------------------------
+// 5. Stimulus (generated -- do not hand-edit stimulus.scs).
+//----------------------------------------------------------------------------
+include "stimulus.scs"
+
+//----------------------------------------------------------------------------
+// 6. DUT. Positional, so the order has to match the DSPF .SUBCKT line.
+//    check_tb_ports.py is what confirms it does; run_spectre.sh calls it on
+//    every run, right after patch_dspf.py.
+//
+//    NODE NAMES: bin3..bin0 / tout7..tout0, not bin_in<3> and so on. Spectre's
+//    native language rejects < and > in an identifier -- only the SPICE-mode
+//    sections accept them, which is why the DSPF itself parses. The angle
+//    brackets belong to the subcircuit's own port names and stay inside it;
+//    what gets connected to those ports out here is ours to name, so the whole
+//    escaping problem goes away. The ORDER is what binds, nothing else.
+//
+//    bin_in is the extra-LSB code, not plain binary: the count the encoder
+//    sees is bin0 + bin1 + 2*bin2 + 4*bin3. gen_stimulus.py builds it.
+//----------------------------------------------------------------------------
+XDUT ( clk reset \
+       bin3  bin2  bin1  bin0 \
+       tout7 tout6 tout5 tout4 tout3 tout2 tout1 tout0 \
+       VDD VSS ) tree_encoder
+
+//----------------------------------------------------------------------------
+// 7. Analyses. run_spectre.sh rewrites stop= from the stop_ns marker that
+//    gen_stimulus.py leaves in stimulus.scs, so the two cannot drift apart.
+//    errpreset=conservative for short windows; drop to moderate for long runs.
+//----------------------------------------------------------------------------
+simulatorOptions options temp=25 tnom=25
+tranOp tran stop=2060n errpreset=conservative
+
+saveOptions options save=selected
+save clk reset
+save bin3  bin2  bin1  bin0
+save tout7 tout6 tout5 tout4 tout3 tout2 tout1 tout0
+save Vvdd:p

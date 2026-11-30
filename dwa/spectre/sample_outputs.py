@@ -287,7 +287,7 @@ def main():
     ap.add_argument("--vectors", required=True,
                     help="the slice file run_spectre.sh wrote")
     ap.add_argument("--vdd", type=float, default=0.8)
-    ap.add_argument("--cycles-per-vector", type=int, default=2, choices=(1, 2))
+    ap.add_argument("--cycles-per-vector", type=int, default=1, choices=(1, 2))
     ap.add_argument("--out", default="outputs/dwa_encoder_spectre_outputs.txt")
     ap.add_argument("--report", action="store_true",
                     help="print the per-node activity summary even when the "

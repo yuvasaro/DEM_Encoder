@@ -11,13 +11,18 @@ TIMING
   reset high from t=0, released on the 3rd falling edge (t = 30 ns)
   therm_in changes on a falling edge, held --cycles-per-vector clock periods
 
-  --cycles-per-vector 2 (default) reproduces gate_tb.sv exactly, so a Spectre
-  run and an Xcelium run on the same slice are directly comparable. Note that
-  gate_tb holds each input across TWO posedges, so the shift register advances
-  twice per sample. That is self-consistent (its reference model does the same)
-  but it is not the DWA algorithm's real one-sample-per-clock behaviour. For a
-  modulator output stream you want --cycles-per-vector 1, and gate_tb.sv needs
-  the same change before the two can be compared again.
+  --cycles-per-vector 1 (default) is the DWA algorithm's real rate: one
+  modulator sample per clock, the pointer advancing by inc and staying there.
+  gate_tb.sv defaults to the same, so a Spectre run and an Xcelium run on the
+  same slice stay directly comparable.
+
+  --cycles-per-vector 2 holds each input across TWO posedges, which is what
+  gate_tb.sv did before +cycles_per_vector existed. It is self-consistent --
+  the reference model advances twice too -- but the pointer then moves 2*inc
+  per sample, and every level where that is 0 mod 8 lands back where it
+  started. Levels 4 and 8 came out at 44 and 54 fJ against 72-92 fJ for every
+  other level on the 29 Nov run for exactly that reason. Do not read an
+  energy-vs-level curve off a cpv=2 run.
 
 WINDOWING
   testvectors/*.txt hold 1,000,000 samples each. At 20 ns per sample that is
@@ -108,9 +113,9 @@ def main():
                     help="skip this many samples (default 0)")
     ap.add_argument("--count", type=int, default=200,
                     help="number of samples to simulate (default 200)")
-    ap.add_argument("--cycles-per-vector", type=int, default=2, choices=(1, 2),
-                    help="clock periods each sample is held (default 2, "
-                         "matching gate_tb.sv)")
+    ap.add_argument("--cycles-per-vector", type=int, default=1, choices=(1, 2),
+                    help="clock periods each sample is held (default 1, the "
+                         "real DWA rate; gate_tb.sv defaults to the same)")
     ap.add_argument("--emit-vectors", metavar="PATH",
                     help="also write the slice as a vector file, so the "
                          "gate-level run can use the identical samples")

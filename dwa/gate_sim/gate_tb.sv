@@ -6,7 +6,14 @@ module gate_tb;
 
   localparam int WIDTH = 8;
   localparam int MAX_LEVEL = 8;
-  localparam time CLK_PERIOD = 10ns;
+  // realtime, not time: SAMPLE_MARGIN below is fractional in these units and
+  // an integral `time` would truncate it away.
+  localparam realtime CLK_PERIOD = 10ns;
+  // Sample this far BEFORE the falling edge that ends the sample. Same logic
+  // state that edge would show, and the same instant
+  // dwa/spectre/sample_outputs.py reads (SAMPLE_MARGIN_NS there), so the two
+  // output files line up sample for sample at either cycles_per_vector.
+  localparam realtime SAMPLE_MARGIN = 0.5ns;
 
   logic clk;
   logic reset;
@@ -17,6 +24,7 @@ module gate_tb;
   string vector_file;
   string output_file;
   int max_cycles;
+  int cycles_per_vector;
   int vector_fd;
   int output_fd;
   int errors;
@@ -142,7 +150,7 @@ module gate_tb;
       @(negedge clk);
       therm_in = level_to_therm(input_level);
 
-      @(negedge clk);
+      #(CLK_PERIOD - SAMPLE_MARGIN);
       expected = rotate_left(therm_in, ref_shift);
       $fdisplay(output_fd, "%0d %0d %08b %08b", cycle, input_level, therm_in, therm_out);
 
@@ -153,6 +161,21 @@ module gate_tb;
       end
 
       cycle++;
+
+      // cycles_per_vector == 1 is the DWA algorithm's real rate: one modulator
+      // sample per clock, the pointer advancing by inc and staying there. The
+      // loop's own @(negedge clk) is then the next sample's apply edge.
+      //
+      // cycles_per_vector == 2 holds the input across a SECOND posedge, which
+      // is what this testbench did before the plusarg existed. The pointer then
+      // moves 2*inc per sample, and any level where that is 0 mod 8 lands back
+      // where it started -- levels 4 and 8 on an 8-wide DWA. Self-consistent
+      // (ref_shift advances twice too) but not the real rate, and it flattens
+      // the energy-vs-level curve. Pass +cycles_per_vector=2 only to reproduce
+      // an old run.
+      if (cycles_per_vector == 2) begin
+        @(negedge clk);
+      end
     end
   endtask
 
@@ -195,6 +218,15 @@ module gate_tb;
     if (!$value$plusargs("cycles=%d", max_cycles)) begin
       max_cycles = 128;
     end
+
+    if (!$value$plusargs("cycles_per_vector=%d", cycles_per_vector)) begin
+      cycles_per_vector = 1;
+    end
+    if (cycles_per_vector != 1 && cycles_per_vector != 2) begin
+      $fatal(1, "+cycles_per_vector must be 1 or 2, got %0d", cycles_per_vector);
+    end
+    $display("cycles_per_vector = %0d clock period(s) per sample",
+             cycles_per_vector);
 
     if (!$value$plusargs("out=%s", output_file)) begin
       output_file = "outputs/dwa_gate_outputs.txt";

@@ -11,6 +11,11 @@
 # file is given, so without --cycles only the first 128 samples are simulated.
 # Always pass it when the vector file is longer than that.
 #
+# --cycles-per-vector is how many clock periods each sample is held. 1 (the
+# default) is the real DWA rate and matches dwa/spectre's default, so the two
+# output files are diffable. 2 reproduces this testbench's pre-plusarg
+# behaviour -- see the note in gate_tb.sv's apply_and_sample.
+#
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p outputs waves logs
@@ -19,6 +24,7 @@ vectors="./vectors_smoke.txt"
 out="./outputs/dwa_encoder_gate_outputs.txt"
 sdf="../pnr/dwa_encoder_WC.sdf"
 cycles=""
+cpv=""
 gui="+gui"
 waves="+waves"
 
@@ -27,11 +33,12 @@ while [ $# -gt 0 ]; do
     --vectors)  vectors="$2"; shift 2 ;;
     --out)      out="$2";     shift 2 ;;
     --cycles)   cycles="$2";  shift 2 ;;
+    --cycles-per-vector) cpv="$2"; shift 2 ;;
     --sdf)      sdf="$2";     shift 2 ;;
     --no-sdf)   sdf="";       shift ;;
     --batch)    gui="";       shift ;;
     --no-waves) waves="";     shift ;;
-    -h|--help)  sed -n '2,14p' "$0"; exit 0 ;;
+    -h|--help)  sed -n '2,19p' "$0"; exit 0 ;;
     --)         shift; break ;;
     *)          echo "unknown option: $1" >&2; exit 1 ;;
   esac
@@ -59,8 +66,10 @@ args=(
 [ -n "$waves" ]  && args+=("$waves")
 [ -n "$sdf" ]    && args+=("+sdf=$sdf")
 [ -n "$cycles" ] && args+=("+cycles=$cycles")
+[ -n "$cpv" ]    && args+=("+cycles_per_vector=$cpv")
 
 echo "vectors : $vectors"
 echo "output  : $out"
 echo "cycles  : ${cycles:-128 (gate_tb default)}"
+echo "cyc/vec : ${cpv:-1 (gate_tb default)}"
 exec xrun "${args[@]}"

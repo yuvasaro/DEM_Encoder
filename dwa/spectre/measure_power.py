@@ -39,7 +39,7 @@ import argparse
 import os
 import sys
 
-from sample_outputs import (CLK_PERIOD_NS, RESET_NEGEDGES, find_raw,
+from sample_outputs import (CLK_PERIOD_NS, RESET_NEGEDGES, WIDTH, find_raw,
                             read_nutascii)
 
 CURRENT_NAMES = ("Vvdd:p", "Vvdd:1", "I(Vvdd:p)", "Vvdd#p")
@@ -107,7 +107,7 @@ def main():
     ap.add_argument("--vectors", required=True,
                     help="the slice file run_spectre.sh wrote (outputs/slice.txt)")
     ap.add_argument("--vdd", type=float, default=0.8)
-    ap.add_argument("--cycles-per-vector", type=int, default=2, choices=(1, 2))
+    ap.add_argument("--cycles-per-vector", type=int, default=1, choices=(1, 2))
     ap.add_argument("--clk-period-ns", type=float, default=CLK_PERIOD_NS,
                     help="must match gen_stimulus.py (default %(default)s)")
     ap.add_argument("--per-sample", metavar="FILE",
@@ -196,11 +196,39 @@ def main():
             s1 = s0 + clk * cpv * 1e-9
             qk = abs(charge(window_points(times, cur, s0, s1)))
             by_level.setdefault(levels[k], []).append(a.vdd * qk)
+        # The rotation the encoder applies for a level is level mod 8, and it
+        # is applied once per clock. With two clocks per sample the pointer
+        # therefore moves 2*inc, and any level where that is 0 mod 8 leaves
+        # the pointer exactly where it started -- the output returns to
+        # (almost) the same code and the sample looks far cheaper than it is
+        # in silicon, where one clock per sample moves the pointer by inc and
+        # leaves it there. Verified against the 29 Nov 200-sample run: levels
+        # 4 and 8 were the only ones with zero net movement and the only two
+        # below 55 fJ, against 72-92 fJ for every other level.
         print()
-        print("  level   n   mean energy (fJ)")
+        print("  level  inc  net  n   mean energy (fJ)")
+        degenerate = []
         for lvl in sorted(by_level):
             es = by_level[lvl]
-            print(f"  {lvl:5d} {len(es):3d}   {sum(es)/len(es)*1e15:12.3f}")
+            inc = lvl % WIDTH
+            net = (cpv * inc) % WIDTH
+            flag = ""
+            if net == 0:
+                degenerate.append(lvl)
+                flag = "  <-- pointer does not move"
+            print(f"  {lvl:5d} {inc:4d} {net:4d} {len(es):3d}   "
+                  f"{sum(es)/len(es)*1e15:12.3f}{flag}")
+        if degenerate and cpv == 2:
+            print()
+            print(f"  Levels {', '.join(str(l) for l in degenerate)} are not "
+                  f"representative at --cycles-per-vector 2:")
+            print(f"  two rotations of inc bring the pointer back to where it "
+                  f"started, so the")
+            print(f"  output barely changes. At one clock per sample -- the "
+                  f"real DWA rate -- the")
+            print(f"  pointer moves by inc and stays there. Re-run with "
+                  f"--cycles-per-vector 1")
+            print(f"  before reading anything into the energy-vs-level curve.")
     return 0
 
 

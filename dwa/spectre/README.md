@@ -122,13 +122,22 @@ the **LEF**. Spectre binds a subcircuit call **positionally** against the
 `.subckt` line in the library netlist. For this library those orders disagree:
 
 ```
-DSPF     A1 A2 B1 B2 VNW_N VPW_P VDD   VSS   X
-library  A1 A2 B1 B2 VDD   VSS   VPW_P VNW_N X
+DSPF     A1  A2  B1    B2    VNW_N VPW_P VDD VSS X
+library  VDD VSS VPW_P VNW_N X     A1    A2  B1  B2
 ```
 
-So the cell's `VDD` port receives the well node, every cell is unpowered, and
-`therm_out` sits at a few hundred microvolts for the whole run. Nothing warns
-you: the subcircuit call has the right number of arguments.
+Confirmed against the real library on 29 Nov: **all 18 cell types, all 70
+instances**. The library puts the supplies first, then the output, then the
+inputs; Quantus writes inputs first and the output last. Nothing lines up.
+
+So the cell's `VDD` port receives a logic input, `A1` receives VSS, and the
+output port is driven by the well node. The design sits dead at a few hundred
+microvolts with ~0.45 mA flowing through the back-gates. Nothing warns you —
+the subcircuit call has the right number of arguments, and Spectre has no way
+to know the names were meant to line up.
+
+This is not specific to this design. Any DEF-based Quantus DSPF simulated
+against this library's `.lvs` has it.
 
 The DSPF names every connection after its pin (`U71:A1`), so the correct order
 can be *rebuilt* rather than guessed. `patch_dspf.py --lib <library.lvs>` does

@@ -44,8 +44,15 @@ INCLUDE "dwa_encoder.boxes.cal"
 // cell still passes. This setting stops it being raised as an error, because
 // "10" is an auto-generated rather than a real name.
 //
-// It must come AFTER the deck include above, or the deck's own value wins.
-// If the next run still reports the error, revert this to a comment and waive
-// the item instead -- the comparison itself is clean either way.
-LVS IGNORE TRIVIAL NAMED PORTS YES
+// TRIED AND IT DOES NOT HELP. On the 23 Nov 13:55 run the parameters block
+// confirmed "LVS IGNORE TRIVIAL NAMED PORTS YES" was active and the error was
+// unchanged -- the setting governs trivially-named ports in the netlist, not
+// the pin list of a boxed component type. Left commented so nobody retries it.
+//
+// LVS IGNORE TRIVIAL NAMED PORTS YES
+//
+// This item is waived instead. Standard practice for abutted decaps, and
+// Calibre excludes the non-corresponding pin from the comparison itself:
+// all 24 cells CORRECT, zero net / instance / connectivity / property
+// discrepancies.
 // ---------------------------------------------------------------------------

@@ -16,13 +16,31 @@
 # output files are diffable. 2 reproduces this testbench's pre-plusarg
 # behaviour -- see the note in gate_tb.sv's apply_and_sample.
 #
+# THE NETLIST. ../pnr/dwa_encoder.pnr.v is not simulatable. Innovus writes it
+# with `saveNetlist -phys`, so it instantiates the physical-only cells --
+# HDBLVT20_TAPSS, the FILLs, the DCAPs, the boundary CAPs -- whose Verilog
+# model is an empty module; and ../run_flow.sh then adds VDD/VSS/VNW_N/VPW_P
+# to every instance for LVS. xmelab rejects all of that:
+#
+#   xmelab: *E,CUVPOM (../pnr/dwa_encoder.pnr.v,2021|4): Port name 'VDD' of
+#   instance 'gate_tb.dut.TAPSS_2' is invalid or has multiple connections
+#
+# So this script derives a logical netlist into ./sim_netlist/ first and
+# elaborates that. --netlist <file> uses one you supply instead, e.g.
+# ../pnr/dwa_encoder.sim.v, which outputGen.tcl now writes directly with
+# `saveNetlist -excludeLeafCell` on the next P&R run.
+#
 set -euo pipefail
+# resolved before the cd, so --help can still read this file
+self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")"
-mkdir -p outputs waves logs
+mkdir -p outputs waves logs sim_netlist
 
+design="dwa_encoder"
 vectors="./vectors_smoke.txt"
-out="./outputs/dwa_encoder_gate_outputs.txt"
-sdf="../pnr/dwa_encoder_WC.sdf"
+out="./outputs/${design}_gate_outputs.txt"
+sdf="../pnr/${design}_WC.sdf"
+netlist=""
 cycles=""
 cpv=""
 gui="+gui"
@@ -34,17 +52,26 @@ while [ $# -gt 0 ]; do
     --out)      out="$2";     shift 2 ;;
     --cycles)   cycles="$2";  shift 2 ;;
     --cycles-per-vector) cpv="$2"; shift 2 ;;
+    --netlist)  netlist="$2"; shift 2 ;;
     --sdf)      sdf="$2";     shift 2 ;;
     --no-sdf)   sdf="";       shift ;;
     --batch)    gui="";       shift ;;
     --no-waves) waves="";     shift ;;
-    -h|--help)  sed -n '2,19p' "$0"; exit 0 ;;
+    -h|--help)  sed -n '2,32p' "$self"; exit 0 ;;
     --)         shift; break ;;
     *)          echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
 
 [ -f "$vectors" ] || { echo "error: no vector file at $vectors" >&2; exit 1; }
+
+if [ -z "$netlist" ]; then
+  netlist="./sim_netlist/${design}.sim.v"
+  echo "== deriving a simulation netlist from ../pnr/${design}.pnr.v =="
+  ./py ./make_sim_netlist.py "../pnr/${design}.pnr.v" -o "$netlist"
+  echo
+fi
+[ -f "$netlist" ] || { echo "error: no netlist at $netlist" >&2; exit 1; }
 
 args=(
   +access+rwc
@@ -53,14 +80,14 @@ args=(
   +xmtimescale+1ns/1ps
   +xmseq_udp_delay+20ps
   +xmoverride_timescale
-  -v ../pnr/dwa_encoder.pnr.v
+  -v "$netlist"
   -v /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/verilog/3.0/gf22nsdllogl20hdl116a.v
   -v /tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/verilog/rtl_primitives.v
   ./gate_tb.sv
   "+vectors=$vectors"
   "+out=$out"
   -xminitialize 0
-  -log ./logs/dwa_encoder_xrun.log
+  -log "./logs/${design}_xrun.log"
 )
 [ -n "$gui" ]    && args+=("$gui")
 [ -n "$waves" ]  && args+=("$waves")
@@ -68,6 +95,7 @@ args=(
 [ -n "$cycles" ] && args+=("+cycles=$cycles")
 [ -n "$cpv" ]    && args+=("+cycles_per_vector=$cpv")
 
+echo "netlist : $netlist"
 echo "vectors : $vectors"
 echo "output  : $out"
 echo "cycles  : ${cycles:-128 (gate_tb default)}"

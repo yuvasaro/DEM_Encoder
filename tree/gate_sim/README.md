@@ -2,17 +2,71 @@
 
 This directory runs the checked-in post-route tree encoder netlist with Xcelium.
 
-The gate netlist instantiates `HDBLVT20_*` GF22 standard cells, so set the
-standard-cell Verilog model before running if the script cannot auto-detect it:
-
 ```sh
-export STD_CELL_VERILOG=/path/to/gf22nsdllogl20hdl116a.v
-./run_xcelium.sh --vectors vectors_smoke.txt --waves
+./run_xcelium.sh --vectors vectors_smoke.txt --batch
 ```
 
-If `../pnr/tree_encoder_WC.sdf` exists, the testbench annotates it automatically.
-Use `--require-sdf` to make that mandatory, or `--no-sdf` for a zero-delay
-post-PnR netlist smoke test.
+`run_xcelium.sh` elaborates against the GF22 cell library at the hard-coded
+PDK path and annotates `../pnr/tree_encoder_WC.sdf`. `--sdf <file>` picks a
+different one and `--no-sdf` gives a zero-delay post-PnR smoke test.
+
+## The netlist it simulates is not the one P&R wrote
+
+`../pnr/tree_encoder.pnr.v` cannot be elaborated, for two reasons that both
+come from it being the **LVS** netlist:
+
+* Innovus writes it with `saveNetlist -phys`, so it instantiates the
+  physical-only cells — the TAPSS well straps, the FILLs, the DCAPs and the
+  boundary CAPs. Their Verilog model in `gf22nsdllogl20hdl116a.v` is an empty
+  module with no ports.
+* `../run_flow.sh`'s `tie_well_pins_to_vss()` then puts
+  `.VNW_N(VSS)`/`.VPW_P(VSS)` on every `HDBLVT20_*` instance, next to the
+  `.VDD`/`.VSS` Innovus already wrote, so v2lvs emits the bulk connections
+  LVS wants. The simulation models have no supply ports either.
+
+Elaboration therefore dies with one error per pin per physical instance:
+
+```
+xmelab: *E,CUVPOM (../pnr/tree_encoder.pnr.v,NNNN|4): Port name 'VDD' of
+instance 'gate_tb.dut.FILLER_0_12' is invalid or has multiple connections ...
+```
+
+(This only surfaced once `strip_empty_standard_cell_defs()` started removing
+the leaf-cell stubs Innovus writes. That removal is right — the stubs are
+empty, and left in place they shadow the real library models and the design
+simulates as a bag of unconnected wires — but with the stubs gone the
+physical cells resolve against the library, where the port lists do not
+match.)
+
+So `run_xcelium.sh` derives a logical netlist first:
+
+```sh
+./py make_sim_netlist.py ../pnr/tree_encoder.pnr.v -o sim_netlist/tree_encoder.sim.v
+```
+
+`make_sim_netlist.py` reads the port list of each cell out of
+`gf22nsdllogl20hdl116a.v`, drops every instance whose model has no ports, and
+drops every connection naming a port the model does not declare. If the
+library is not readable it falls back to a rule: drop `HDBLVT20_FILL*`,
+`_DCAP*`, `_TAPSS` and the boundary `_CAP*`, strip `VDD`/`VSS`/`VNW_N`/`VPW_P`
+from the rest. What is left is the logic, with the two `inout` supply ports
+taken off the top-level module. It prints what it dropped, so check that
+count against `../pnr/tree_encoder.post_route.summary.rpt` the first time.
+
+Note that the checked-in tree netlist predates the floorplan fix and has no
+TAPSS at all; re-run P&R before reading anything into its cell counts.
+
+The permanent fix is in `../pnr/outputGen.tcl`, which now also runs
+
+```tcl
+saveNetlist ${design}.sim.v -excludeLeafCell
+```
+
+After the next P&R run, use that directly and skip the script:
+
+```sh
+./run_xcelium.sh --netlist ../pnr/tree_encoder.sim.v --batch
+```
 
 Input vector files contain one decimal input level per line, from `0` through
 `8`. The testbench converts each level to the encoded `bin_in`, checks that

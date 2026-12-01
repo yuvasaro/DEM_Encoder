@@ -76,26 +76,34 @@ against the DWA reference model, and writes sampled vectors to
 line, in the format the testbench reads directly:
 
 ```sh
-for v in ../../testvectors/dsm_outvec_test_*.txt; do
-  n=$(basename "$v" .txt)
-  ./run_xcelium.sh --batch --no-waves --vectors "$v" --cycles 1000000 \
-                   --out "./outputs/${n}_gate.txt"
-done
+./run_all_vectors.sh
 ```
 
-`--cycles 1000000` is not optional: `gate_tb.sv` defaults `max_cycles` to 128
-even when a vector file is given, so without it you simulate the first 128
-samples and declare PASS. `--no-waves` likewise -- a 1 M-cycle VCD of this
-design runs to tens of GB.
+`run_all_vectors.sh` is a wrapper, and it exists so the loop does not have to
+be typed at a shell prompt -- it runs the same whether your login shell is
+bash, zsh, csh or tcsh, because the kernel reads its `#!` line. It derives the
+simulation netlist once, runs one Xcelium job per vector file with
+`--cycles 1000000 --batch --no-waves`, keeps going if one fails, and exits
+with the number of files that did. Name specific files to run a subset, and
+put run_xcelium.sh options after `--`:
+
+```sh
+./run_all_vectors.sh ../../testvectors/dsm_outvec_test_250_1.txt -- --max-errors 0
+```
+
+Driving `run_xcelium.sh` directly instead, `--cycles 1000000` is not
+optional: `gate_tb.sv` defaults `max_cycles` to 128 even when a vector file is
+given, so without it you simulate the first 128 samples and declare PASS.
+`--no-waves` likewise -- a 1 M-cycle VCD of this design runs to tens of GB.
 
 Two things exist for runs this long:
 
 * `+max_errors` (`--max-errors N`, default 20, 0 to disable) stops the run
   after N mismatches. Unbounded, a broken netlist prints a million `$display`
   lines, which costs hours and buries the first failure.
-* The Xcelium log is named after `--out`, so the loop above leaves one log per
-  vector file in `logs/` instead of four runs overwriting each other. `--log`
-  sets it explicitly.
+* The Xcelium log is named after `--out`, so a run over several vector files
+  leaves one log per file in `logs/` instead of overwriting a single one.
+  `--log` sets it explicitly.
 
 ## One sample per clock, or two
 

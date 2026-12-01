@@ -11,6 +11,14 @@
 # file is given, so without --cycles only the first 128 samples are simulated.
 # Always pass it when the vector file is longer than that.
 #
+# --max-errors caps how many mismatches the testbench reports before it gives
+# up (default 20, 0 for no cap). On a 1 M-sample stream an unbounded run would
+# print a million $display lines, which costs hours and buries the first
+# failure -- the one you actually want.
+#
+# The Xcelium log is named after --out, so a loop over several vector files
+# leaves one log per run instead of overwriting a single one. --log overrides.
+#
 # --cycles-per-vector is how many clock periods each sample is held. 1 (the
 # default) is the real DWA rate and matches dwa/spectre's default, so the two
 # output files are diffable. 2 reproduces this testbench's pre-plusarg
@@ -41,8 +49,10 @@ vectors="./vectors_smoke.txt"
 out="./outputs/${design}_gate_outputs.txt"
 sdf="../pnr/${design}_WC.sdf"
 netlist=""
+log=""
 cycles=""
 cpv=""
+maxerr=""
 gui="+gui"
 waves="+waves"
 
@@ -52,18 +62,26 @@ while [ $# -gt 0 ]; do
     --out)      out="$2";     shift 2 ;;
     --cycles)   cycles="$2";  shift 2 ;;
     --cycles-per-vector) cpv="$2"; shift 2 ;;
+    --max-errors) maxerr="$2"; shift 2 ;;
     --netlist)  netlist="$2"; shift 2 ;;
+    --log)      log="$2";     shift 2 ;;
     --sdf)      sdf="$2";     shift 2 ;;
     --no-sdf)   sdf="";       shift ;;
     --batch)    gui="";       shift ;;
     --no-waves) waves="";     shift ;;
-    -h|--help)  sed -n '2,32p' "$self"; exit 0 ;;
+    -h|--help)  sed -n '2,40p' "$self"; exit 0 ;;
     --)         shift; break ;;
     *)          echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
 
 [ -f "$vectors" ] || { echo "error: no vector file at $vectors" >&2; exit 1; }
+
+# One log per output file, so a loop over several vector files does not leave
+# only the last run's log behind.
+if [ -z "$log" ]; then
+  log="./logs/$(basename "${out%.*}")_xrun.log"
+fi
 
 if [ -z "$netlist" ]; then
   netlist="./sim_netlist/${design}.sim.v"
@@ -87,17 +105,20 @@ args=(
   "+vectors=$vectors"
   "+out=$out"
   -xminitialize 0
-  -log "./logs/${design}_xrun.log"
+  -log "$log"
 )
 [ -n "$gui" ]    && args+=("$gui")
 [ -n "$waves" ]  && args+=("$waves")
 [ -n "$sdf" ]    && args+=("+sdf=$sdf")
 [ -n "$cycles" ] && args+=("+cycles=$cycles")
 [ -n "$cpv" ]    && args+=("+cycles_per_vector=$cpv")
+[ -n "$maxerr" ] && args+=("+max_errors=$maxerr")
 
 echo "netlist : $netlist"
 echo "vectors : $vectors"
 echo "output  : $out"
 echo "cycles  : ${cycles:-128 (gate_tb default)}"
 echo "cyc/vec : ${cpv:-1 (gate_tb default)}"
+echo "max err : ${maxerr:-20 (gate_tb default)}"
+echo "log     : $log"
 exec xrun "${args[@]}"

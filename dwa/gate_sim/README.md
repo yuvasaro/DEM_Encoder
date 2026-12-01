@@ -70,6 +70,33 @@ Input vector files contain one decimal input level per line, from `0` through
 against the DWA reference model, and writes sampled vectors to
 `outputs/dwa_encoder_gate_outputs.txt`.
 
+## Long runs over the DSM vector files
+
+`../../testvectors/dsm_outvec_test_*.txt` hold 1,000,000 levels each, one per
+line, in the format the testbench reads directly:
+
+```sh
+for v in ../../testvectors/dsm_outvec_test_*.txt; do
+  n=$(basename "$v" .txt)
+  ./run_xcelium.sh --batch --no-waves --vectors "$v" --cycles 1000000 \
+                   --out "./outputs/${n}_gate.txt"
+done
+```
+
+`--cycles 1000000` is not optional: `gate_tb.sv` defaults `max_cycles` to 128
+even when a vector file is given, so without it you simulate the first 128
+samples and declare PASS. `--no-waves` likewise -- a 1 M-cycle VCD of this
+design runs to tens of GB.
+
+Two things exist for runs this long:
+
+* `+max_errors` (`--max-errors N`, default 20, 0 to disable) stops the run
+  after N mismatches. Unbounded, a broken netlist prints a million `$display`
+  lines, which costs hours and buries the first failure.
+* The Xcelium log is named after `--out`, so the loop above leaves one log per
+  vector file in `logs/` instead of four runs overwriting each other. `--log`
+  sets it explicitly.
+
 ## One sample per clock, or two
 
 `+cycles_per_vector` sets how many clock periods each input level is held;

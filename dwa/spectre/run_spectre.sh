@@ -19,6 +19,8 @@
 # --count takes a window; the gate-level run covers the full stream.
 #
 set -euo pipefail
+# resolved before the cd, so --help can still read this file
+self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")"
 
 vectors="../../testvectors/dsm_outvec_test_250_1.txt"
@@ -55,7 +57,7 @@ while [ $# -gt 0 ]; do
     --extracted-dir)      extdir="$2"; extracted=1; shift 2 ;;
     --extracted-root)     extroot="$2"; shift 2 ;;
     --sample-only)        sample_only=1; shift ;;
-    -h|--help)            sed -n '2,19p' "$0"; exit 0 ;;
+    -h|--help)            sed -n '2,19p' "$self"; exit 0 ;;
     --)                   shift; break ;;
     *)                    echo "unknown option: $1" >&2; exit 1 ;;
   esac

@@ -25,6 +25,7 @@ module gate_tb;
   string output_file;
   int max_cycles;
   int cycles_per_vector;
+  int max_errors;
   int vector_fd;
   int output_fd;
   int errors;
@@ -115,6 +116,25 @@ module gate_tb;
     end
   endtask
 
+  // A mismatch at sample 3 and a mismatch at sample 900000 are usually the
+  // same bug. On a 1 M-sample stream, printing every one of them costs hours
+  // of wall clock and buries the first failure, which is the one worth
+  // reading. Stop at the cap instead. +max_errors=0 removes it.
+  task automatic check_error_budget();
+    begin
+      if (max_errors != 0 && errors >= max_errors) begin
+        $display("Reached +max_errors=%0d at cycle %0d; stopping here.",
+                 max_errors, cycle);
+        if (have_vectors) begin
+          $fclose(vector_fd);
+        end
+        $fclose(output_fd);
+        $fatal(1, "FAIL: tree post-PnR gate simulation found %0d error(s) in the first %0d cycle(s)",
+               errors, cycle);
+      end
+    end
+  endtask
+
   task automatic apply_and_sample(input int input_level);
     int actual_ones;
     begin
@@ -122,6 +142,7 @@ module gate_tb;
         $display("ERROR: input level %0d is outside supported range 0..%0d",
                  input_level, MAX_LEVEL);
         errors++;
+        check_error_budget();
         return;
       end
 
@@ -143,10 +164,12 @@ module gate_tb;
         $display("ERROR cycle=%0d input=%0d bin_in=%04b actual=%08b contains X/Z",
                  cycle, input_level, bin_in, therm_out);
         errors++;
+        check_error_budget();
       end else if (actual_ones != input_level) begin
         $display("ERROR cycle=%0d input=%0d bin_in=%04b expected_ones=%0d actual_ones=%0d actual=%08b",
                  cycle, input_level, bin_in, input_level, actual_ones, therm_out);
         errors++;
+        check_error_budget();
       end
 
       cycle++;
@@ -206,8 +229,21 @@ module gate_tb;
     if (cycles_per_vector != 1 && cycles_per_vector != 2) begin
       $fatal(1, "+cycles_per_vector must be 1 or 2, got %0d", cycles_per_vector);
     end
+
+    if (!$value$plusargs("max_errors=%d", max_errors)) begin
+      max_errors = 20;
+    end
+    if (max_errors < 0) begin
+      $fatal(1, "+max_errors must be >= 0, got %0d", max_errors);
+    end
     $display("cycles_per_vector = %0d clock period(s) per sample",
              cycles_per_vector);
+    if (max_errors == 0) begin
+      $display("max_errors = 0: every mismatch will be reported");
+    end else begin
+      $display("max_errors = %0d: the run stops after that many mismatches",
+               max_errors);
+    end
 
     if (!$value$plusargs("out=%s", output_file)) begin
       output_file = "outputs/tree_gate_outputs.txt";

@@ -72,7 +72,7 @@ include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/model
 //    cells, which is the only way the cell interiors carry parasitics.
 //----------------------------------------------------------------------------
 simulator lang=spice
-.include "cells.prepped.lvs"
+.include "cells.extracted.lvs"
 simulator lang=spectre
 
 //----------------------------------------------------------------------------
@@ -123,7 +123,7 @@ XDUT ( clk reset \
 //    errpreset=conservative for short windows; drop to moderate for long runs.
 //----------------------------------------------------------------------------
 simulatorOptions options temp=25 tnom=25
-tranOp tran stop=4040n errpreset=conservative
+tranOp tran stop=2004n errpreset=conservative
 
 saveOptions options save=selected
 save clk reset

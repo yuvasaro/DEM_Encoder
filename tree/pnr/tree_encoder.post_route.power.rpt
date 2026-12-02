@@ -2,7 +2,7 @@
 *	Innovus 23.11-s109_1 (64bit) 04/22/2024 16:01 (Linux 3.10.0-693.el7.x86_64)
 *	
 *
-* 	Date & Time:	2026-Nov-30 23:58:04 (2026-Dec-01 07:58:04 GMT)
+* 	Date & Time:	2026-Dec-02 12:14:46 (2026-Dec-02 20:14:46 GMT)
 *
 *----------------------------------------------------------------------------------------
 *
@@ -43,42 +43,42 @@
 
 Total Power 
 -----------------------------------------------------------------------------------------
-Total Internal Power:        0.02076191 	   80.7979%
-Total Switching Power:       0.00416535 	   16.2101%
-Total Leakage Power:         0.00076883 	    2.9920%
-Total Power:                 0.02569609 
+Total Internal Power:        0.02076186 	   80.8143%
+Total Switching Power:       0.00416051 	   16.1945%
+Total Leakage Power:         0.00076847 	    2.9912%
+Total Power:                 0.02569084 
 -----------------------------------------------------------------------------------------
 
 
 Group                           Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-Sequential                       0.01625   0.0008184    0.000305     0.01737       67.59 
+Sequential                       0.01625   0.0008184    0.000305     0.01737       67.61 
 Macro                                  0           0           0           0           0 
 IO                                     0           0           0           0           0 
-Physical-Only                          0           0   8.928e-07   8.928e-07    0.003475 
-Combinational                   0.004517    0.003347   0.0004629    0.008327        32.4 
+Physical-Only                          0           0   5.315e-07   5.315e-07    0.002069 
+Combinational                   0.004517    0.003342   0.0004629    0.008322       32.39 
 Clock (Combinational)                  0           0           0           0           0 
 Clock (Sequential)                     0           0           0           0           0 
 -----------------------------------------------------------------------------------------
-Total                            0.02076    0.004165   0.0007688      0.0257         100 
+Total                            0.02076    0.004161   0.0007685     0.02569         100 
 -----------------------------------------------------------------------------------------
 
 
 Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-VDD                      0.72    0.02076    0.004165   0.0007688      0.0257         100 
+VDD                      0.72    0.02076    0.004161   0.0007685     0.02569         100 
 
 
 -----------------------------------------------------------------------------------------
 *	Power Distribution Summary: 
 *                Highest Average Power: s1_1_sequencing_logic_inst_seq_q_reg (HDBLVT20_FDPQ_V2_1):         0.002506 
 *                Highest Leakage Power: s2_1_sequencing_logic_inst_seq_q_reg (HDBLVT20_FDPQ_V2_1):        4.357e-05 
-*          Total Cap:      6.22986e-14 F
-*          Total instances in design:    72
+*          Total Cap:      6.22384e-14 F
+*          Total instances in design:    52
 *          Total instances in design with no power:     0
 *          Total instances in design with no activity:     0
-*          Total Fillers and Decap:    34
+*          Total Fillers and Decap:    14
 -----------------------------------------------------------------------------------------
 

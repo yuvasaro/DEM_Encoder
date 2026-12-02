@@ -1,0 +1,26 @@
+// Local LVS rule file for tree_encoder.
+//
+// Point Calibre Interactive's "LVS Rules File" at THIS file instead of the
+// PDK deck. It pulls in the foundry deck unchanged and then adds the project's
+// own SVRF on top, which is how LVS BOX statements get into the run -- the
+// H-Cells field in the GUI takes a cell list, not SVRF, so the box file has
+// no field of its own.
+//
+// Copy this next to the run directory and fix the two paths below if your
+// PDK or output locations differ.
+//
+//   run dir : /localsim/ysaravanan/lvs/gf22nsdllogl20hdl116a/tree_encoder
+//   deck    : from dwa/pnr_v2/setup.tcl  ->  pdk_path = /tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1
+//
+// The foundry deck first: it defines the layers, devices and connectivity
+// everything else depends on.
+INCLUDE "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/LVS/Calibre/cmos22fdsoi.lvs.cal"
+
+// Then the project's box list. After the deck, so these are not overridden.
+INCLUDE "tree_encoder.boxes.cal"
+
+// The hcell list can be set here instead of in the GUI's H-Cells tab. Leave
+// it commented if you prefer the GUI field -- setting it in both places is
+// harmless but makes it easy to forget which one is live.
+//
+// LVS HCELL LIST "gf22nsdllogl20hdl116a.hcell"

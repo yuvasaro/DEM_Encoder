@@ -218,40 +218,118 @@ solution are excluded — both draw current that is not representative.
 encoder's activity depends on the input level, so the `_100` vectors should
 come out markedly cheaper than the `_1` ones.
 
-### Measured, 29 Nov
+### Reporting rate
 
-200 samples of `dsm_outvec_test_250_1`, extracted cells, `tt_post`, 25 °C,
-0.8 V, 10 ns clock, two clocks per sample. 0 errors, 0 functional mismatches.
+The stimulus clock is 10 ns, which is `CLK_PERIOD_NS` in `gen_stimulus.py` and
+nothing more — not a spec, not read from anywhere. The design is constrained
+at **1 ns** (`set clock_cycle 1` in `../pnr/constraints/dwa_encoder.sdc`) and
+closes post-route with 0.230 ns of slack, so it is built for 1 GHz and the
+testbench exercises it at a tenth of that.
 
-| | |
-|---|---|
-| **average power** | **3.798 µW** |
-| energy per sample | 75.97 fJ |
-| energy per clock | 37.98 fJ (0.54 fJ per cell per clock) |
-| mean supply current | 4.75 µA |
-| peak supply current | 915 µA |
-| quiescent (leakage upper bound) | 0.063 µW, 1.7 % of average |
+`measure_power.py` therefore reports twice: as measured, and projected to the
+design clock. The projection separates the two terms first, because only one
+of them scales:
 
-Against `report_power`'s 21.4 µW: scale its dynamic term to 0.8 V and the
-measured value is 15 % of the assumed one, i.e. an average activity near 3 %
-rather than the 20 % it was told to assume. Its leakage is 13× the Spectre
-figure, which is what 125 °C SSG against 25 °C tt should look like. So the two
-are consistent, and the 21.4 µW is an artefact of the activity assumption.
-Closing that gap properly needs the VCD flow below.
+```
+P(f) = (E_sample - P_leak x T_sample) x f_sample + P_leak
+```
 
-**The energy-vs-level table from that run is distorted by
-`--cycles-per-vector 2`.** Levels 4 and 8 came out at 44 and 54 fJ against
-72–92 fJ everywhere else, and they are exactly the two levels where two
-rotations return the pointer to where it started: the applied rotation is
-`level mod 8`, so level 4 moves +4 twice and level 8 does not move at all.
-Mean output Hamming distance for level 4 is 0.92 bits, against 3–6.8 for the
-others. In silicon at one clock per sample the pointer moves by `inc` and stays
-there, so this is an artefact of the testbench rate, not a property of the
-encoder. `measure_power.py` flags those levels, and
-`--cycles-per-vector` now **defaults to 1** in both this flow and
-`gate_tb.sv`, so the table above is the last one that will carry the artefact.
-The 3.798 µW total is not affected — the window covers every sample either
-way — but **a power-versus-amplitude claim needs a cpv=1 re-run.**
+Multiplying the total by ten instead would inflate the leakage term tenfold.
+`--target-clock-ns` changes the target, `0` skips the projection.
+
+The projection assumes dynamic energy per sample does not depend on the rate.
+That is exact for charging and discharging capacitance and approximate for
+short-circuit and glitch energy, which grow once edges arrive before the
+previous ones have settled. A measured 1 GHz figure needs a run with
+`CLK_PERIOD_NS = 1`, which also shortens the transient tenfold — 2000 samples
+would be about an hour rather than nine.
+
+**Quote fJ per sample.** It is the rate-free figure; µW is meaningless without
+saying at what clock.
+
+### Running at the design clock
+
+`--clock-ns` sets the stimulus clock, and everything downstream follows it:
+the stimulus, the `tran stop`, the sampling instant and the power window.
+
+```sh
+./run_spectre.sh --extracted --count 2000 --clock-ns 1
+```
+
+That is the only way to **measure** at 1 GHz rather than project to it, and
+it is the *cheaper* run — 2000 samples is 2040 ns of transient instead of
+20040, so roughly an hour against nine.
+
+Two things move with the clock and one does not:
+
+- The sampling margin is a fraction of the period (`SAMPLE_MARGIN_FRAC = 0.05`
+  in `sample_outputs.py`, and the same constant in `gate_tb.sv`), so it is
+  0.5 ns at 10 ns and 50 ps at 1 ns. Both files derive it the same way, which
+  is what keeps the two output files diffable at any clock.
+- The lead-in is counted in clock edges, so reset releases at `3 x clk` and
+  the first vector lands at `4 x clk`.
+- Clock rise and fall stay at `TRANS_NS = 0.02` ns. A driver's slew does not
+  depend on the period, so this is deliberate — but at 1 ns it is 2% of the
+  period rather than 0.2%, and at much shorter periods it would need thought.
+
+Pass the same value to the gate-level run or the two files will not line up;
+`run_spectre.sh` prints the matching `run_xcelium.sh --clock-ns` command at
+the end of every run.
+
+A 1 ns run is a different claim from a 10 ns one. At 10 ns everything settles
+long before it is sampled, so a pass says the logic is right. At 1 ns, with
+0.230 ns of post-route slack, a pass says the logic is right *and* the
+extracted layout meets timing at the rate it was synthesised for — which STA
+asserts from library models but no transistor-level run has yet confirmed.
+
+### Measured, 2 Dec
+
+2000 samples of `dsm_outvec_test_250_1`, extracted cells, `tt_post`, 25 °C,
+0.8 V, 10 ns clock, one clock per sample. 0 mismatches against the reference
+model, and the gate-level run on the identical slice diffs clean.
+
+| | at the 10 ns stimulus clock | projected to the 1 ns design clock |
+|---|---|---|
+| **average power** | 4.582 µW | **45.25 µW** |
+| **energy per sample** | **45.816 fJ** | 45.816 fJ |
+| dynamic energy per sample | 45.190 fJ | 45.190 fJ |
+| leakage | 0.0626 µW, 1.4 % | 0.0626 µW, 0.14 % |
+| mean supply current | 5.727 µA | — |
+| peak supply current | 900.6 µA | — |
+
+Energy per sample is the number that carries across; 45.816 fJ over 70 logic
+cells is 0.65 fJ per cell per clock.
+
+#### Energy depends on the pointer increment, not the level
+
+| level | `inc` | n | mean energy (fJ) | `shift` flops toggling |
+|---|---|---|---|---|
+| 1 | 1 | 60 | 58.011 | 1.75 |
+| 2 | 2 | 248 | 45.199 | 1.50 |
+| 3 | 3 | 421 | 54.083 | 1.75 |
+| 4 | 4 | 529 | **29.097** | **1.00** |
+| 5 | 5 | 448 | 52.149 | 1.75 |
+| 6 | 6 | 234 | 50.664 | 1.50 |
+| 7 | 7 | 58 | 59.934 | 1.75 |
+| 8 | 0 | 2 | 43.037 | 0 (n=2, meaningless) |
+
+Level 4 costs half what level 7 does while turning on four elements instead of
+seven. `shift` is 3 bits and `inc` is the level, so `inc = 4` sets bit 2 and
+can never disturb bits 0–1: one flop toggles, no carry propagates into the
+adder's low bits. Every odd `inc` averages 1.75 toggling flops. The measured
+energies line up with that column and not with the element count.
+
+This holds *because the outputs are unloaded*. With no load on `therm_out`,
+flipping output bits is nearly free and the pointer arithmetic dominates. Add
+the DAC load and a term proportional to output Hamming distance appears on
+top, which would push level 4 back up — consecutive level-4 samples rotate
+`00001111` by four and invert all eight outputs.
+
+Against `report_power`'s 21.4 µW at 1 GHz, 0.72 V, SSG, with an assumed 0.2
+activity factor: scaling the projection to 0.72 V by V² gives about 37 µW. The
+two agree within 2×, which is as close as a statistical estimator with a
+guessed toggle rate gets to a run on real modulator output. The Spectre figure
+is the better one.
 
 ### Cost of `--extracted`
 

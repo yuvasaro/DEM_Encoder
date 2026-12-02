@@ -6,14 +6,31 @@ module gate_tb;
 
   localparam int WIDTH = 8;
   localparam int MAX_LEVEL = 8;
-  // realtime, not time: SAMPLE_MARGIN below is fractional in these units and
-  // an integral `time` would truncate it away.
-  localparam realtime CLK_PERIOD = 10ns;
-  // Sample this far BEFORE the falling edge that ends the sample. Same logic
-  // state that edge would show, and the same instant
-  // dwa/spectre/sample_outputs.py reads (SAMPLE_MARGIN_NS there), so the two
-  // output files line up sample for sample at either cycles_per_vector.
-  localparam realtime SAMPLE_MARGIN = 0.5ns;
+  // Clock period, from +clk_period_ps (default 10000 = 10 ns). This is a
+  // function rather than a variable because SystemVerilog defines no order
+  // between variable initialisers and initial blocks, and both the clock
+  // generator and the stimulus need the value at time 0.
+  //
+  // 10 ns is a relaxed rate that leaves plenty of settling time. The design
+  // is constrained at 1 ns in ../pnr/constraints/dwa_encoder.sdc, so
+  // +clk_period_ps=1000 runs it at the rate it was actually built for.
+  function automatic realtime clk_period();
+    int ps;
+    begin
+      if (!$value$plusargs("clk_period_ps=%d", ps)) begin
+        ps = 10000;
+      end
+      return ps * 1ps;
+    end
+  endfunction
+
+  // Sample this FRACTION of a period before the falling edge that ends the
+  // sample: the same logic state that edge would show, with settling margin.
+  // A fraction and not an absolute time, so it follows the clock down to
+  // 1 ns. dwa/spectre/sample_outputs.py uses the same number
+  // (SAMPLE_MARGIN_FRAC there), so the two output files line up sample for
+  // sample at either clock and either cycles_per_vector.
+  localparam real SAMPLE_MARGIN_FRAC = 0.05;
 
   logic clk;
   logic reset;
@@ -45,7 +62,7 @@ module gate_tb;
 
   initial begin
     clk = 1'b0;
-    forever #(CLK_PERIOD/2) clk = ~clk;
+    forever #(clk_period()/2) clk = ~clk;
   end
 
   function automatic logic [WIDTH-1:0] level_to_therm(input int level);
@@ -171,7 +188,7 @@ module gate_tb;
       @(negedge clk);
       therm_in = level_to_therm(input_level);
 
-      #(CLK_PERIOD - SAMPLE_MARGIN);
+      #(clk_period() * (1.0 - SAMPLE_MARGIN_FRAC));
       expected = rotate_left(therm_in, ref_shift);
       $fdisplay(output_fd, "%0d %0d %08b %08b", cycle, input_level, therm_in, therm_out);
 
@@ -254,6 +271,8 @@ module gate_tb;
     if (max_errors < 0) begin
       $fatal(1, "+max_errors must be >= 0, got %0d", max_errors);
     end
+    $display("clock period = %0t  (sampled %0t before the closing edge)",
+             clk_period(), clk_period() * SAMPLE_MARGIN_FRAC);
     $display("cycles_per_vector = %0d clock period(s) per sample",
              cycles_per_vector);
     if (max_errors == 0) begin

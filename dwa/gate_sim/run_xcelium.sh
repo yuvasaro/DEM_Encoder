@@ -19,6 +19,11 @@
 # The Xcelium log is named after --out, so a loop over several vector files
 # leaves one log per run instead of overwriting a single one. --log overrides.
 #
+# --clock-ns sets the clock period (default 10). The design is constrained at
+# 1 ns in ../pnr/constraints/dwa_encoder.sdc, so --clock-ns 1 runs it at the rate
+# it was built for; pass the same value to ../spectre/run_spectre.sh if you
+# mean to diff the two output files.
+#
 # --cycles-per-vector is how many clock periods each sample is held. 1 (the
 # default) is the real DWA rate and matches dwa/spectre's default, so the two
 # output files are diffable. 2 reproduces this testbench's pre-plusarg
@@ -53,6 +58,7 @@ log=""
 cycles=""
 cpv=""
 maxerr=""
+clockns=""
 gui="+gui"
 waves="+waves"
 
@@ -63,13 +69,14 @@ while [ $# -gt 0 ]; do
     --cycles)   cycles="$2";  shift 2 ;;
     --cycles-per-vector) cpv="$2"; shift 2 ;;
     --max-errors) maxerr="$2"; shift 2 ;;
+    --clock-ns) clockns="$2"; shift 2 ;;
     --netlist)  netlist="$2"; shift 2 ;;
     --log)      log="$2";     shift 2 ;;
     --sdf)      sdf="$2";     shift 2 ;;
     --no-sdf)   sdf="";       shift ;;
     --batch)    gui="";       shift ;;
     --no-waves) waves="";     shift ;;
-    -h|--help)  sed -n '2,40p' "$self"; exit 0 ;;
+    -h|--help)  sed -n '2,45p' "$self"; exit 0 ;;
     --)         shift; break ;;
     *)          echo "unknown option: $1" >&2; exit 1 ;;
   esac
@@ -113,6 +120,12 @@ args=(
 [ -n "$cycles" ] && args+=("+cycles=$cycles")
 [ -n "$cpv" ]    && args+=("+cycles_per_vector=$cpv")
 [ -n "$maxerr" ] && args+=("+max_errors=$maxerr")
+if [ -n "$clockns" ]; then
+  # the plusarg is in integer picoseconds; gate_tb.sv turns it back into time
+  clkps="$(awk -v ns="$clockns" 'BEGIN { printf "%d", ns * 1000 + 0.5 }')"
+  [ "$clkps" -gt 0 ] 2>/dev/null || { echo "error: --clock-ns $clockns is not a positive number of ns" >&2; exit 1; }
+  args+=("+clk_period_ps=$clkps")
+fi
 
 echo "netlist : $netlist"
 echo "vectors : $vectors"
@@ -120,5 +133,6 @@ echo "output  : $out"
 echo "cycles  : ${cycles:-128 (gate_tb default)}"
 echo "cyc/vec : ${cpv:-1 (gate_tb default)}"
 echo "max err : ${maxerr:-20 (gate_tb default)}"
+echo "clock   : ${clockns:-10} ns"
 echo "log     : $log"
 exec xrun "${args[@]}"

@@ -25,7 +25,12 @@ import sys
 WIDTH = 8
 CLK_PERIOD_NS = 10.0
 RESET_NEGEDGES = 3
-SAMPLE_MARGIN_NS = 0.5
+# Sampling margin as a FRACTION of the clock period, not an absolute time:
+# at the 10 ns stimulus clock this is the 0.5 ns it has always been, and it
+# stays sane when --clk-period-ns moves to the 1 ns the design is constrained
+# at. gate_tb.sv derives its SAMPLE_MARGIN the same way.
+SAMPLE_MARGIN_FRAC = 0.05
+SAMPLE_MARGIN_NS = CLK_PERIOD_NS * SAMPLE_MARGIN_FRAC
 
 
 # --------------------------------------------------------------------------
@@ -288,6 +293,12 @@ def main():
                     help="the slice file run_spectre.sh wrote")
     ap.add_argument("--vdd", type=float, default=0.8)
     ap.add_argument("--cycles-per-vector", type=int, default=1, choices=(1, 2))
+    ap.add_argument("--clk-period-ns", type=float, default=CLK_PERIOD_NS,
+                    metavar="NS",
+                    help="clock period the stimulus used; must match what "
+                         "gen_stimulus.py was given (default "
+                         f"{CLK_PERIOD_NS:g}). The sampling instant and the "
+                         "margin both follow it.")
     ap.add_argument("--out", default="outputs/dwa_encoder_spectre_outputs.txt")
     ap.add_argument("--report", action="store_true",
                     help="print the per-node activity summary even when the "
@@ -305,7 +316,9 @@ def main():
     expected = reference(levels, a.cycles_per_vector)
 
     cpv = a.cycles_per_vector
-    reset_drop = RESET_NEGEDGES * CLK_PERIOD_NS
+    clk = a.clk_period_ns
+    margin = clk * SAMPLE_MARGIN_FRAC
+    reset_drop = RESET_NEGEDGES * clk
     t_end = points[-1][0] * 1e9
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
@@ -313,8 +326,8 @@ def main():
     with open(a.out, "w") as f:
         f.write("# cycle input_level therm_in therm_out\n")
         for k, lvl in enumerate(levels):
-            vec_start = reset_drop + CLK_PERIOD_NS * (1 + k * cpv)
-            t_ns = vec_start + CLK_PERIOD_NS - SAMPLE_MARGIN_NS
+            vec_start = reset_drop + clk * (1 + k * cpv)
+            t_ns = vec_start + clk - margin
             if t_ns > t_end:
                 print(f"note: transient ended at {t_end:g} ns; "
                       f"samples {k}.. not covered", file=sys.stderr)

@@ -125,6 +125,14 @@ def main():
                     help="skip this many samples (default 0)")
     ap.add_argument("--count", type=int, default=200,
                     help="number of samples to simulate (default 200)")
+    ap.add_argument("--clk-period-ns", type=float, default=CLK_PERIOD_NS,
+                    metavar="NS",
+                    help="clock period to generate (default "
+                         f"{CLK_PERIOD_NS:g}). The design is constrained at "
+                         "1 ns in ../pnr/constraints/tree_encoder.sdc; 10 is a "
+                         "relaxed rate that leaves plenty of settling time. "
+                         "sample_outputs.py and measure_power.py must be "
+                         "given the same value -- run_spectre.sh does that.")
     ap.add_argument("--cycles-per-vector", type=int, default=1, choices=(1, 2),
                     help="clock periods each sample is held (default 1, the "
                          "rate the encoder is designed for; gate_tb.sv "
@@ -143,8 +151,9 @@ def main():
               f"{a.start}", file=sys.stderr)
 
     cpv = a.cycles_per_vector
-    reset_drop = RESET_NEGEDGES * CLK_PERIOD_NS   # falling edges at 10,20,30
-    vec_start = lambda k: PRE_NS + CLK_PERIOD_NS * (1 + k * cpv)
+    clk = a.clk_period_ns
+    reset_drop = RESET_NEGEDGES * clk   # falling edges at 10,20,30
+    vec_start = lambda k: PRE_NS + clk * (1 + k * cpv)
     stop_ns = vec_start(len(levels))
 
     if len(levels) > WARN_SAMPLES:
@@ -164,16 +173,16 @@ def main():
         f.write(f"// slice    : samples {a.start}..{a.start + len(levels) - 1} "
                 f"({len(levels)} of them)\n")
         f.write(f"// vdd      : {a.vdd} V\n")
-        f.write(f"// timing   : {CLK_PERIOD_NS:g} ns clock, reset released at "
+        f.write(f"// timing   : {clk:g} ns clock, reset released at "
                 f"{reset_drop:g} ns, first vector at {vec_start(0):g} ns, "
-                f"{cpv * CLK_PERIOD_NS:g} ns per sample\n")
+                f"{cpv * clk:g} ns per sample\n")
         f.write(f"// tran stop must be >= {stop_ns:g} ns\n\n")
         f.write("simulator lang=spectre\n\n")
         # The clock is a pulse source, not a PWL: one line instead of thousands
         # of points, and the edges stay exact however long the run is.
         f.write(f"Vclk   (clk   0) vsource type=pulse val0=0 val1={a.vdd} \\\n"
-                f"                 delay={CLK_PERIOD_NS / 2:g}n "
-                f"width={CLK_PERIOD_NS / 2:g}n period={CLK_PERIOD_NS:g}n \\\n"
+                f"                 delay={clk / 2:g}n "
+                f"width={clk / 2:g}n period={clk:g}n \\\n"
                 f"                 rise={TRANS_NS:g}n fall={TRANS_NS:g}n\n")
         f.write(f"Vreset (reset 0) vsource type=pwl wave="
                 f"{emit_wave(pwl(reset_pts, a.vdd))}\n")
@@ -197,7 +206,7 @@ def main():
     print(f"  reset released  : {reset_drop:g} ns")
     print(f"  first sample at : {vec_start(0):g} ns")
     print(f"  last  sample at : {vec_start(len(levels) - 1):g} ns")
-    print(f"  sample period   : {cpv * CLK_PERIOD_NS:g} ns "
+    print(f"  sample period   : {cpv * clk:g} ns "
           f"({cpv} clock period{'s' if cpv > 1 else ''} each)")
     if cpv == 2:
         print("  WARNING: at two clocks per sample the top-layer sequencing")

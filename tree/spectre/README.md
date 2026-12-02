@@ -194,6 +194,60 @@ re-running the measurement costs nothing.
 ./run_spectre.sh --sample-only
 ```
 
+### Running at the design clock
+
+`--clock-ns` sets the stimulus clock, and everything downstream follows it:
+the stimulus, the `tran stop`, the sampling instant and the power window.
+
+```sh
+./run_spectre.sh --extracted --count 2000 --clock-ns 1
+```
+
+That is the only way to **measure** at 1 GHz rather than project to it, and
+it is the *cheaper* run — 2000 samples is 2040 ns of transient instead of
+20040, so roughly an hour against nine.
+
+Two things move with the clock and one does not:
+
+- The sampling margin is a fraction of the period (`SAMPLE_MARGIN_FRAC = 0.05`
+  in `sample_outputs.py`, and the same constant in `gate_tb.sv`), so it is
+  0.5 ns at 10 ns and 50 ps at 1 ns. Both files derive it the same way, which
+  is what keeps the two output files diffable at any clock.
+- The lead-in is counted in clock edges, so reset releases at `3 x clk` and
+  the first vector lands at `4 x clk`.
+- Clock rise and fall stay at `TRANS_NS = 0.02` ns. A driver's slew does not
+  depend on the period, so this is deliberate — but at 1 ns it is 2% of the
+  period rather than 0.2%, and at much shorter periods it would need thought.
+
+Pass the same value to the gate-level run or the two files will not line up;
+`run_spectre.sh` prints the matching `run_xcelium.sh --clock-ns` command at
+the end of every run.
+
+A 1 ns run is a different claim from a 10 ns one. At 10 ns everything settles
+long before it is sampled, so a pass says the logic is right. At 1 ns, a pass says the logic is right *and* the
+extracted layout meets timing at the rate it was synthesised for — which STA
+asserts from library models but no transistor-level run has yet confirmed.
+
+### Reporting rate
+
+The stimulus clock is 10 ns, which is `CLK_PERIOD_NS` in `gen_stimulus.py` —
+a choice, not a spec. The design is constrained at **1 ns**
+(`set clock_cycle 1` in `../pnr/constraints/tree_encoder.sdc`), so the
+testbench runs it at a tenth of the rate it was built for.
+
+`measure_power.py` reports both: as measured, and projected to the design
+clock. Leakage does not scale with frequency and dynamic energy does, so the
+two are separated before scaling:
+
+```
+P(f) = (E_sample - P_leak x T_sample) x f_sample + P_leak
+```
+
+`--target-clock-ns` changes the target and `0` skips the projection. The
+projection assumes energy per sample is rate independent — exact for
+capacitive charge, approximate for short-circuit and glitch energy. **Quote fJ
+per sample**, which carries across rates; µW means nothing without the clock.
+
 `--per-sample` writes per-sample energy and a per-level table. In this encoder
 the energy for a level is **not a property of the level alone**: the same level
 lands on a different output code depending on which flop state it arrives at.

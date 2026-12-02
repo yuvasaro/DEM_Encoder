@@ -24,12 +24,34 @@ WHAT IS NOT MEASURED, and which way each one biases the number
     there is not one R on the supplies and the sources here are ideal.
     EXCLUDES supply-network loss. The Voltus flow in dwa/pnr_v2/em_ir is what
     covers that.
-  - Cell-internal parasitics are absent. The DSPF holds inter-cell routing
-    only, while the _post models assume the netlist carries everything.
-    UNDERSTATES dynamic power slightly.
+  - Cell-internal parasitics, UNLESS the run passed --extracted. The design
+    DSPF holds inter-cell routing only -- Quantus was handed a LEF abstract,
+    which has no geometry inside a cell -- so with the ideal .lvs cells there
+    is no parasitic R or C inside a cell from either source. --extracted
+    swaps in the foundry's per-cell StarRC .spx netlists, which do carry
+    them; pass --extracted to this script too and it stops claiming they are
+    missing. Without it: UNDERSTATES dynamic power slightly.
   - Corner. Whatever --section the run used; tt_post at 25 C by default, which
     is a far lower leakage condition than the SSG 0.72 V 125 C library the
     Innovus report_power run used. The two numbers are not comparable.
+
+REPORTING RATE
+  The stimulus runs a 10 ns clock, which is a choice in gen_stimulus.py, not a
+  spec. The design is constrained at 1 ns -- `set clock_cycle 1` in
+  ../pnr/constraints/dwa_encoder.sdc -- and closes with slack to spare. So the
+  measured average power is at a tenth of the rate the part was built for, and
+  this script also projects to the design clock (--target-clock-ns, 0 to skip).
+
+  The projection is not a multiplication of the total. Leakage does not scale
+  with frequency and dynamic energy does, so the two are separated first:
+
+      P(f) = (E_sample - P_leak * T_sample) * f_sample  +  P_leak
+
+  It assumes dynamic energy per sample is rate independent. That is right for
+  charging and discharging capacitance, and only approximately right for
+  short-circuit and glitch energy, which grow when edges arrive before the
+  previous ones have settled. A true number at the design clock needs a run
+  with CLK_PERIOD_NS set to 1.
 
 QUIESCENT CURRENT is a proxy, not a leakage measurement: the mean over clock
 periods of the minimum |I| within each period. Between edges the only draw is
@@ -110,6 +132,17 @@ def main():
     ap.add_argument("--cycles-per-vector", type=int, default=1, choices=(1, 2))
     ap.add_argument("--clk-period-ns", type=float, default=CLK_PERIOD_NS,
                     help="must match gen_stimulus.py (default %(default)s)")
+    ap.add_argument("--target-clock-ns", type=float, default=1.0,
+                    metavar="NS",
+                    help="also report power projected to this clock period, "
+                         "the rate the design is actually constrained at "
+                         "(default 1.0 ns = 1 GHz, from "
+                         "../pnr/constraints/dwa_encoder.sdc). 0 skips it.")
+    ap.add_argument("--extracted", action="store_true",
+                    help="the run used --extracted, so the cells carry the "
+                         "foundry's StarRC interiors. Only changes the "
+                         "caveat printed at the end; run_spectre.sh passes "
+                         "it for you.")
     ap.add_argument("--per-sample", metavar="FILE",
                     help="write per-sample energy, which is what shows the "
                          "activity dependence the backoff sweep is probing")
@@ -175,9 +208,45 @@ def main():
     if iq is not None:
         print(f"quiescent      : {iq*1e6:.4f} uA  -> {a.vdd*iq*1e6:.4f} uW "
               f"({100.0*a.vdd*iq/p:.1f}% of average) -- upper bound on leakage")
+    # Project to the clock the design is constrained at. Leakage is a
+    # current and does not care about the rate; dynamic energy per sample is
+    # what scales. Mixing the two -- multiplying the total by 10 -- would
+    # inflate the leakage term by the same factor.
+    tgt = a.target_clock_ns
+    if tgt and tgt > 0:
+        p_leak = a.vdd * iq if iq is not None else 0.0
+        t_sample_meas = clk * cpv * 1e-9
+        e_sample = e / nvec
+        e_dyn = e_sample - p_leak * t_sample_meas
+        if e_dyn < 0:
+            e_dyn = 0.0
+        t_sample_tgt = tgt * cpv * 1e-9
+        p_tgt = e_dyn / t_sample_tgt + p_leak
+        print()
+        print(f"AT THE DESIGN CLOCK ({tgt:g} ns, {1e3/tgt:.1f} MHz, "
+              f"{cpv} clock(s)/sample)")
+        print(f"  dynamic energy/sample : {e_dyn*1e15:.3f} fJ   "
+              f"(measured, less leakage over the sample window)")
+        if iq is not None:
+            print(f"  leakage power         : {p_leak*1e6:.4f} uW   "
+                  f"(does not scale with the clock)")
+        else:
+            print("  leakage power         : not measured, taken as 0")
+        print(f"  PROJECTED POWER       : {p_tgt*1e6:.3f} uW   "
+              f"({100.0*p_leak/p_tgt:.2f}% leakage)")
+        print("  Assumes energy/sample is rate independent -- true for")
+        print("  capacitive charge, approximate for short-circuit and glitch")
+        print(f"  energy. A measured number needs a run at a {tgt:g} ns clock.")
+
     print()
-    print("Unloaded outputs, ideal supplies, inter-cell parasitics only:")
-    print("this understates dynamic power. See the header of this script.")
+    if a.extracted:
+        print("Unloaded outputs and ideal supplies; cell interiors carry the")
+        print("foundry's extracted parasitics. Still a lower bound on cell")
+        print("power -- see the header of this script.")
+    else:
+        print("Unloaded outputs, ideal supplies, inter-cell parasitics only:")
+        print("this understates dynamic power. --extracted adds the cell")
+        print("interiors. See the header of this script.")
 
     if a.per_sample:
         os.makedirs(os.path.dirname(a.per_sample) or ".", exist_ok=True)

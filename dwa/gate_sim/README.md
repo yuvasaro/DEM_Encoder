@@ -105,6 +105,21 @@ Two things exist for runs this long:
   leaves one log per file in `logs/` instead of overwriting a single one.
   `--log` sets it explicitly.
 
+## Running at the design clock
+
+`--clock-ns` sets the testbench clock, passed through as `+clk_period_ps`.
+The default is 10 ns; the design is constrained at 1 ns. The sampling margin
+is a fraction of the period (`SAMPLE_MARGIN_FRAC`, 5%), the same constant
+`../spectre/sample_outputs.py` uses, so the two output files line up at any
+clock — but only if both are given the same `--clock-ns`.
+
+```sh
+./run_xcelium.sh --batch --no-waves --clock-ns 1 --vectors ../spectre/outputs/slice.txt --cycles 2000
+```
+
+Without SDF this changes nothing but the time axis. With it, a 1 ns period is
+a real timing check.
+
 ## One sample per clock, or two
 
 `+cycles_per_vector` sets how many clock periods each input level is held;

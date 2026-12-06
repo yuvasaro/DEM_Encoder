@@ -86,6 +86,11 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# measure_power.py only prints a different caveat; the cells themselves
+# are swapped further down.
+extractedflag=""
+[ "$extracted" = 1 ] && extractedflag="--extracted"
+
 # --sample-only re-reads an existing raw file, so it needs neither of these.
 if [ "$sample_only" != 1 ]; then
   [ -f "$vectors" ] || { echo "error: no vector file at $vectors" >&2; exit 1; }
@@ -132,7 +137,7 @@ if [ "$sample_only" = 1 ]; then
   echo "== measuring power =="
   py ./measure_power.py "$raw" --vectors outputs/slice.txt --vdd "$vdd" \
     --cycles-per-vector "$cpv" --clk-period-ns "$clockns" \
-  --target-clock-ns "$targetclk" \
+  --target-clock-ns "$targetclk" $extractedflag \
     --per-sample outputs/power_per_sample.txt || true
   exit "$rc"
 fi
@@ -244,7 +249,7 @@ echo "== measuring power =="
 # this reads it. Does not re-simulate, so it costs nothing to re-run.
 py ./measure_power.py "$raw" --vectors outputs/slice.txt --vdd "$vdd" \
   --cycles-per-vector "$cpv" --clk-period-ns "$clockns" \
-  --target-clock-ns "$targetclk" \
+  --target-clock-ns "$targetclk" $extractedflag \
   --per-sample outputs/power_per_sample.txt || {
     echo "   power measurement failed -- raw data is still at $raw" >&2
   }

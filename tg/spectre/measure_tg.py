@@ -33,6 +33,8 @@ POINTS = [
     ("MUXI2_V2_2 ref", "din", "ar", "qr", "4 fF"),
     ("MUX2_2 static", "din", "as", "qs", "4 fF"),
     ("3-TG chain", "din", "ac", "c3", "4 fF"),
+    ("3x MUXI2_V2_2", "din", "arc", "r3", "4 fF"),
+    ("3x MUX2_2", "din", "asc", "s3", "4 fF"),
 ]
 
 

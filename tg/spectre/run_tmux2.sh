@@ -3,7 +3,7 @@
 # Step 3: standalone characterisation of the custom TMUX2 cell.
 #
 #   ./run_tmux2.sh                      # tt, 0.8 V
-#   ./run_tmux2.sh --vdd 0.72 --section ssg
+#   ./run_tmux2.sh --vdd 0.72 --section ssg_pre
 #   ./run_tmux2.sh --measure-only       # re-read the last raw file, no re-sim
 #
 # PREREQUISITE: export your TMUX2 schematic to CDL and put it at
@@ -11,16 +11,18 @@
 # (Virtuoso CIW: File -> Export -> CDL; switch view list "auCdl schematic",
 #  stop view list "auCdl".)
 #
-# The model section here is a PRE-layout one (tt, not tt_post) because the
-# cell has no extracted parasitics yet. Once you have run PEX on the layout,
-# re-run with --section tt_post against the extracted subcircuit.
+# The model section here is a PRE-layout one (tt_pre) because the cell has no
+# extracted parasitics yet. There is no bare "tt" section in the wrapper: the
+# _pre / _post suffix states whether the netlist already carries parasitics.
+# Once you have run PEX on the layout, re-run with --section tt_post against
+# the extracted subcircuit.
 #
 set -euo pipefail
 self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")"
 
 vdd="0.8"
-section="tt"
+section="tt_pre"
 measure_only=0
 cdl="../cells/TMUX2.cdl"
 liblvs="/tools/tools2/pdk/globalfoundry/logic_synopsys/DesignWare_logic_libs/globalfoundaries22nhsda/20hd/hdl/lvt/6.01a/netlists/lvs/gf22nsdllogl20hdl116a.lvs"
@@ -75,8 +77,9 @@ fi
 # A _post section with no extracted netlist loses the parasitics entirely.
 case "$section" in
   *_post) echo "warning: '$section' is a POST-extraction section, but this" >&2
-          echo "         testbench has no extracted netlist. Use tt/ssg/ffg" >&2
-          echo "         until the cell has been through PEX." >&2 ;;
+          echo "         testbench has no extracted netlist. Use tt_pre," >&2
+          echo "         ssg_pre or ffg_pre until the cell has been through" >&2
+          echo "         PEX." >&2 ;;
 esac
 
 perl -pi -e "s/^(parameters vdd_val=).*/\${1}${vdd}/" tmux2_tb.scs

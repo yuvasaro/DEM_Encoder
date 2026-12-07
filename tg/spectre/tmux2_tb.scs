@@ -1,10 +1,16 @@
 // Standalone characterisation testbench for the custom TMUX2 cell.
 //
-// Driven by run_tmux2.sh. Pre-layout: section=tt, NOT tt_post -- there are no
-// extracted parasitics yet, so the model must add its own estimates. Picking
-// a _post section here would silently give you a cell with no parasitics at
-// all. (The opposite mistake from dwa/spectre, which has a DSPF and so needs
-// _post.)
+// Driven by run_tmux2.sh. Pre-layout: section=tt_pre.
+//
+// Every corner in design_wrapper.lib.scs comes in _pre / _post / _preRonly /
+// _preConly flavours and there is NO bare "tt" -- the suffix describes the
+// EXTRACTION state, not the process corner:
+//     _pre        no extraction, so the model adds its own estimates  <-- here
+//     _post       netlist already carries extracted parasitics
+//     _preRonly   extraction gave C but not R (model adds R)
+//     _preConly   extraction gave R but not C (model adds C)
+// Picking _post here would silently give you a cell with no parasitics at all.
+// dwa/spectre uses tt_post because it has a DSPF; this testbench does not.
 //
 // WHAT THIS MEASURES
 //   1. Function and levels: does Q reach both rails through the pass gate?
@@ -25,7 +31,7 @@ parameters vdd_val=0.8
 //----------------------------------------------------------------------------
 // 1. Device models. run_tmux2.sh rewrites the section from --section.
 //----------------------------------------------------------------------------
-include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design_wrapper.lib.scs" section=tt
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design_wrapper.lib.scs" section=tt_pre
 
 //----------------------------------------------------------------------------
 // 2. Library cells (for the driver inverters) and the custom cell.

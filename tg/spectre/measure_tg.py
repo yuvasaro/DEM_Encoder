@@ -84,6 +84,52 @@ def delays(t, vin, vout, level, max_delay):
     return mean(lh), mean(hl)
 
 
+# (label, supply current signal, that branch's output node)
+BRANCHES = [
+    ("3x TMUX2",      "Vdda:p", "c3"),
+    ("3x MUXI2_V2_2", "Vddb:p", "r3"),
+    ("3x MUX2_2",     "Vddc:p", "s3"),
+]
+
+
+def energy(t, i, vdd, t0):
+    """Supply energy from t0 to the end: vdd * |integral of i dt|, trapezoidal.
+
+    Each branch has its own supply at the same voltage, the same driver
+    inverter and the same 4 fF end load, so the load term is common and the
+    difference between branches is the cells.
+    """
+    q = 0.0
+    for k in range(1, len(t)):
+        if t[k] < t0:
+            continue
+        q += 0.5 * (i[k] + i[k - 1]) * (t[k] - t[k - 1])
+    return vdd * abs(q)
+
+
+def report_energy(names, points, t, vdd, t0, level):
+    rows = []
+    for label, cur, out in BRANCHES:
+        ci, vo = column(names, points, cur), column(names, points, out)
+        if ci is None or vo is None:
+            continue
+        n = len([c for c in crossings(t, vo, level) if c[0] >= t0])
+        e = energy(t, ci, vdd, t0)
+        rows.append((label, e, n, e / n if n else float("nan")))
+    if not rows:
+        return
+    print()
+    print(f"{'3-deep chain':<16} {'total E':>12} {'edges':>6} {'E/edge':>10}")
+    print("-" * 48)
+    for label, e, n, per in rows:
+        print(f"{label:<16} {e * 1e15:9.2f} fJ {n:6d} {per * 1e15:7.2f} fJ")
+    best = min(rows, key=lambda r: r[3])
+    print()
+    print(f"Lowest energy per edge: {best[0]}.  Same driver and same 4 fF load")
+    print("in every branch, so the load energy is common to all three and the")
+    print("spread is the cells themselves.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("raw")
@@ -124,6 +170,8 @@ def main():
     print("TG columns are the cell's own input -> output; tot includes the")
     print("driver inverter.  tpLH/tpHL name the OUTPUT edge, so an inverting")
     print("path (the driver, and MUXI2_V2_2) is handled correctly.  Times in ps.")
+    report_energy(names, points, t, a.vdd, a.settle_from, level)
+
     if missing:
         print(f"\nnot found in the raw file: {', '.join(missing)}", file=sys.stderr)
 

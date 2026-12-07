@@ -55,6 +55,14 @@ simulator lang=spectre
 Vvdd (VDD 0) vsource dc=vdd_val type=dc
 Vvss (VSS 0) vsource dc=0       type=dc
 
+// Each 3-deep chain gets its OWN supply node at the same voltage, so its
+// current can be integrated separately. Same driver inverter in each branch
+// and the same 4 fF end load, so the load energy is a common term and the
+// DIFFERENCE between the three is the cells themselves.
+Vdda (VDDA 0) vsource dc=vdd_val type=dc
+Vddb (VDDB 0) vsource dc=vdd_val type=dc
+Vddc (VDDC 0) vsource dc=vdd_val type=dc
+
 //----------------------------------------------------------------------------
 // 4. Stimulus.
 //
@@ -128,10 +136,10 @@ CS    (qs 0) capacitor c=4f
 //     Intermediate nodes carry only the next stage's input cap, as they do in
 //     the real splitting network. No buffering, which is the architecture's
 //     claim -- this transient is what tests whether that survives in 22FDX.
-XDRVC (VDD VSS VSS VSS ac din) HDBLVT20_INV_1
-XCH0  (ac  off c1 SA SNA VDD VSS VSS VSS) TMUX2
-XCH1  (c1  off c2 SA SNA VDD VSS VSS VSS) TMUX2
-XCH2  (c2  off c3 SA SNA VDD VSS VSS VSS) TMUX2
+XDRVC (VDDA VSS VSS VSS ac din) HDBLVT20_INV_1
+XCH0  (ac  off c1 SA SNA VDDA VSS VSS VSS) TMUX2
+XCH1  (c1  off c2 SA SNA VDDA VSS VSS VSS) TMUX2
+XCH2  (c2  off c3 SA SNA VDDA VSS VSS VSS) TMUX2
 CC    (c3 0) capacitor c=4f
 
 // --- 5e. The same 3-deep chain built from the two library cells -----------
@@ -140,16 +148,16 @@ CC    (c3 0) capacitor c=4f
 //     intermediate stages drive only the next cell's input capacitance, not
 //     the 4 fF end load, so they are faster than the single-stage figure.
 //     Measure all three chains identically instead of estimating two of them.
-XDRVRC (VDD VSS VSS VSS arc din) HDBLVT20_INV_1
-XRC0   (VDD VSS VSS VSS r1 arc off SB) HDBLVT20_MUXI2_V2_2
-XRC1   (VDD VSS VSS VSS r2 r1  off SB) HDBLVT20_MUXI2_V2_2
-XRC2   (VDD VSS VSS VSS r3 r2  off SB) HDBLVT20_MUXI2_V2_2
+XDRVRC (VDDB VSS VSS VSS arc din) HDBLVT20_INV_1
+XRC0   (VDDB VSS VSS VSS r1 arc off SB) HDBLVT20_MUXI2_V2_2
+XRC1   (VDDB VSS VSS VSS r2 r1  off SB) HDBLVT20_MUXI2_V2_2
+XRC2   (VDDB VSS VSS VSS r3 r2  off SB) HDBLVT20_MUXI2_V2_2
 CRC    (r3 0) capacitor c=4f
 
-XDRVSC (VDD VSS VSS VSS asc din) HDBLVT20_INV_1
-XSC0   (VDD VSS VSS VSS s1 asc off SB) HDBLVT20_MUX2_2
-XSC1   (VDD VSS VSS VSS s2 s1  off SB) HDBLVT20_MUX2_2
-XSC2   (VDD VSS VSS VSS s3 s2  off SB) HDBLVT20_MUX2_2
+XDRVSC (VDDC VSS VSS VSS asc din) HDBLVT20_INV_1
+XSC0   (VDDC VSS VSS VSS s1 asc off SB) HDBLVT20_MUX2_2
+XSC1   (VDDC VSS VSS VSS s2 s1  off SB) HDBLVT20_MUX2_2
+XSC2   (VDDC VSS VSS VSS s3 s2  off SB) HDBLVT20_MUX2_2
 CSC    (s3 0) capacitor c=4f
 
 //----------------------------------------------------------------------------
@@ -165,4 +173,4 @@ save q0 q1 q2 q3 q4
 save qb qr qs
 save c1 c2 c3
 save r1 r2 r3 s1 s2 s3
-save Vvdd:p
+save Vvdd:p Vdda:p Vddb:p Vddc:p

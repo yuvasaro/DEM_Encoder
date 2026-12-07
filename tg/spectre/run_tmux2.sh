@@ -47,7 +47,9 @@ py() { ./py "$@"; }
 
 if [ "$measure_only" = 1 ]; then
   [ -f "$raw" ] || { echo "error: no raw file at $raw" >&2; exit 1; }
-  exec py ./measure_tg.py "$raw" --vdd "$vdd"
+  # NOT `exec py ...`: exec bypasses shell functions and would look for an
+  # executable named "py" on PATH, which is not where it lives.
+  exec ./py ./measure_tg.py "$raw" --vdd "$vdd"
 fi
 
 [ -f "$cdl" ] || {

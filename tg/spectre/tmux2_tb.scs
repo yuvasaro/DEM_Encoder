@@ -115,6 +115,15 @@ XDRVR (VDD VSS VSS VSS ar din) HDBLVT20_INV_1
 XREF  (VDD VSS VSS VSS qr ar off SB) HDBLVT20_MUXI2_V2_2
 CR    (qr 0) capacitor c=4f
 
+// --- 5c2. Reference: the static CMOS mux, the one DC actually picks --------
+//     HDBLVT20_MUX2_2 is AOI-based (12 devices, no transmission gate). This is
+//     what your synthesised encoders are built from today, so it is the
+//     baseline the whole project is measured against.
+//     Port order:  (VDD VSS VPW_P VNW_N X D0 D1 S)
+XDRVS (VDD VSS VSS VSS as din) HDBLVT20_INV_1
+XREFS (VDD VSS VSS VSS qs as off SB) HDBLVT20_MUX2_2
+CS    (qs 0) capacitor c=4f
+
 // --- 5d. Three TGs in series: the tree critical path for 8 elements -------
 //     Intermediate nodes carry only the next stage's input cap, as they do in
 //     the real splitting network. No buffering, which is the architecture's
@@ -133,8 +142,8 @@ tranOp tran stop=10n errpreset=conservative
 
 saveOptions options save=selected
 save din
-save a0 a1 a2 a3 a4 ac ab ar
+save a0 a1 a2 a3 a4 ac ab ar as
 save q0 q1 q2 q3 q4
-save qb qr
+save qb qr qs
 save c1 c2 c3
 save Vvdd:p

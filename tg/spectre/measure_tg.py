@@ -31,6 +31,7 @@ POINTS = [
     ("A-path 16 fF", "din", "a4", "q4", "16 fF"),
     ("B-path  4 fF", "din", "ab", "qb", "4 fF"),
     ("MUXI2_V2_2 ref", "din", "ar", "qr", "4 fF"),
+    ("MUX2_2 static", "din", "as", "qs", "4 fF"),
     ("3-TG chain", "din", "ac", "c3", "4 fF"),
 ]
 

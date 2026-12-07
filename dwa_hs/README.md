@@ -90,13 +90,17 @@ mux, and 2.5x smaller than it (4 devices vs 10).
 proves them equivalent -- combinationally over all 8 shift values, and
 sequentially over 50,000 random levels. Passes; usage spread 0.004% of mean.
 
-The same comparison runs in simulation via `dwa_encoder_hs_tb.v`, which
-instantiates `dwa/syn/verilog/dwa_encoder.v` read-only beside the DUT. **Not
-yet run** -- no Verilog simulator on this machine.
+`xrun -f dwa_hs.f` runs the same comparison in simulation via
+`dwa_encoder_hs_tb.v`, which instantiates `dwa/syn/verilog/dwa_encoder.v`
+read-only beside the DUT. **Passes** (7 Dec 2026, Xcelium 23.09-s003): 20,000
+samples, no equivalence or conservation errors, usage spread 1 count in 10,015.
 
 ## Order of work
 
-1. ~~RTL, checked against `dwa/` on the same vectors~~ -- done in Python;
-   still to run under Xcelium.
-2. Schematic: 24 `TMUX2` + library popcount/adder/flops.
-3. Spectre, same harness and same vectors as `dwa/spectre`.
+1. ~~RTL, checked against `dwa/` on the same vectors~~ -- done, Python and
+   Xcelium agree.
+2. Schematic: 24 `TMUX2`. The popcount, pointer adder and flops are off the
+   output path and identical to `dwa/`, so they stay out of the comparison --
+   see `docs/TG_LAYOUT.md`.
+3. Spectre on the rotator alone, against the same path extracted from
+   `dwa/extraction`.

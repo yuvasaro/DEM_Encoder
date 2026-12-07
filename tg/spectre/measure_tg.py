@@ -56,17 +56,29 @@ def crossings(t, v, level):
     return out
 
 
-def delays(t, vin, vout, level):
-    """Mean rise/fall 50%-to-50% delay, input crossing -> next output crossing."""
+def delays(t, vin, vout, level, max_delay):
+    """Mean 50%-to-50% delay, classified by the OUTPUT edge: (tpLH, tpHL).
+
+    Pairs each input crossing with the next output crossing of EITHER
+    direction. Matching same-direction only breaks on an inverting path --
+    the driver inverter here, and MUXI2_V2_2 -- where it skips to the
+    following edge and reports half a stimulus period.
+
+    max_delay rejects a pair that spans to the next edge anyway, which is what
+    a missing or stuck output looks like.
+    """
     ci, co = crossings(t, vin, level), crossings(t, vout, level)
-    rise, fall = [], []
-    for ti, di in ci:
-        nxt = next((to for to, do in co if do == di and to >= ti), None)
+    lh, hl = [], []
+    for ti, _ in ci:
+        nxt = next(((to, do) for to, do in co if to >= ti), None)
         if nxt is None:
             continue
-        (rise if di > 0 else fall).append(nxt - ti)
+        to, do = nxt
+        if to - ti > max_delay:
+            continue
+        (lh if do > 0 else hl).append(to - ti)
     mean = lambda xs: sum(xs) / len(xs) if xs else float("nan")
-    return mean(rise), mean(fall)
+    return mean(lh), mean(hl)
 
 
 def main():
@@ -75,6 +87,8 @@ def main():
     ap.add_argument("--vdd", type=float, default=0.8)
     ap.add_argument("--settle-from", type=float, default=2e-9,
                     help="ignore the first N seconds when reading settled levels")
+    ap.add_argument("--max-delay", type=float, default=500e-12,
+                    help="reject an input/output pair further apart than this")
     a = ap.parse_args()
 
     names, points = read_nutascii(a.raw)
@@ -82,7 +96,7 @@ def main():
     level = a.vdd / 2.0
 
     print(f"{'point':<16} {'load':>6} {'Vhigh':>8} {'Vlow':>8} "
-          f"{'TG tpdr':>9} {'TG tpdf':>9} {'tot tpdr':>9} {'tot tpdf':>9}")
+          f"{'TG tpLH':>9} {'TG tpHL':>9} {'tot tpLH':>9} {'tot tpHL':>9}")
     print("-" * 82)
 
     missing = []
@@ -95,8 +109,8 @@ def main():
         tail = [v for tt, v in zip(t, vo) if tt >= a.settle_from]
         vhi, vlo = (max(tail), min(tail)) if tail else (float("nan"),) * 2
 
-        tg_r, tg_f = delays(t, vi, vo, level)
-        tt_r, tt_f = delays(t, vd, vo, level)
+        tg_r, tg_f = delays(t, vi, vo, level, a.max_delay)
+        tt_r, tt_f = delays(t, vd, vo, level, a.max_delay)
         ps = lambda x: f"{x * 1e12:8.2f}" if x == x else "     n/a"
         print(f"{label:<16} {load:>6} {vhi:8.4f} {vlo:8.4f} "
               f"{ps(tg_r)} {ps(tg_f)} {ps(tt_r)} {ps(tt_f)}")
@@ -105,7 +119,8 @@ def main():
     print(f"VDD = {a.vdd} V.  Vhigh should reach VDD and Vlow 0 -- a gap of a")
     print("threshold on either means a pass gate is not conducting both ways.")
     print("TG columns are the cell's own input -> output; tot includes the")
-    print("driver inverter.  Times in ps.")
+    print("driver inverter.  tpLH/tpHL name the OUTPUT edge, so an inverting")
+    print("path (the driver, and MUXI2_V2_2) is handled correctly.  Times in ps.")
     if missing:
         print(f"\nnot found in the raw file: {', '.join(missing)}", file=sys.stderr)
 

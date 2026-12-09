@@ -9,7 +9,7 @@ and timing can be compared on equal terms:
   barrel rotator.
 
 Both are constrained at **1 ns (1 GHz)** and close post-route with slack to
-spare. Everything below runs on the EDA server — the PDK is not on a laptop.
+spare.
 
 ---
 

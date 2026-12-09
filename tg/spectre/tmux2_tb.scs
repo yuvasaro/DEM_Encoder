@@ -1,0 +1,176 @@
+// Standalone characterisation testbench for the custom TMUX2 cell.
+//
+// Driven by run_tmux2.sh. Pre-layout: section=tt_pre.
+//
+// Every corner in design_wrapper.lib.scs comes in _pre / _post / _preRonly /
+// _preConly flavours and there is NO bare "tt" -- the suffix describes the
+// EXTRACTION state, not the process corner:
+//     _pre        no extraction, so the model adds its own estimates  <-- here
+//     _post       netlist already carries extracted parasitics
+//     _preRonly   extraction gave C but not R (model adds R)
+//     _preConly   extraction gave R but not C (model adds C)
+// Picking _post here would silently give you a cell with no parasitics at all.
+// dwa/spectre uses tt_post because it has a DSPF; this testbench does not.
+//
+// WHAT THIS MEASURES
+//   1. Function and levels: does Q reach both rails through the pass gate?
+//   2. Delay vs load, five points, A-path (S=1).
+//   3. B-path symmetry at one load point (S=0).
+//   4. A 3-deep TG chain -- the actual tree critical path for 8 elements,
+//      where Welz's high-speed switching block gives M preset TGs in series.
+//
+// Every load point gets its OWN driver inverter so the loads stay independent
+// and one transient covers all of them. No parameter sweep, so the raw file
+// has a single plot and measure_tg.py can read it without unpacking sweeps.
+
+simulator lang=spectre
+global 0
+
+parameters vdd_val=0.8
+
+//----------------------------------------------------------------------------
+// 1. Device models. run_tmux2.sh rewrites the section from --section.
+//----------------------------------------------------------------------------
+include "/tools/tools2/pdk/globalfoundry/22FDX-EXT/V1.0_4.1/Models/Spectre/models/design_wrapper.lib.scs" section=tt_pre
+
+//----------------------------------------------------------------------------
+// 2. Library cells (for the driver inverters) and the custom cell.
+//
+//    cells.prepped.lvs comes from dwa/spectre/prep_cell_netlist.py, which
+//    strips the device subcircuit definitions the PDK models already own --
+//    Spectre treats a redefinition as a fatal SFE-3.
+//
+//    TMUX2.cdl is YOUR auCdl export. Check its .SUBCKT line before trusting
+//    the port order in section 5; run_tmux2.sh prints it every run.
+//----------------------------------------------------------------------------
+simulator lang=spice
+.include "cells.prepped.lvs"
+.include "../cells/TMUX2.cdl"
+simulator lang=spectre
+
+//----------------------------------------------------------------------------
+// 3. Supplies. Both wells sit on VSS -- HDBLVT20_TAPSS is the only cell in the
+//    library that straps a well and it ties VNW_N and VPW_P to VSS.
+//----------------------------------------------------------------------------
+Vvdd (VDD 0) vsource dc=vdd_val type=dc
+Vvss (VSS 0) vsource dc=0       type=dc
+
+// Each 3-deep chain gets its OWN supply node at the same voltage, so its
+// current can be integrated separately. Same driver inverter in each branch
+// and the same 4 fF end load, so the load energy is a common term and the
+// DIFFERENCE between the three is the cells themselves.
+Vdda (VDDA 0) vsource dc=vdd_val type=dc
+Vddb (VDDB 0) vsource dc=vdd_val type=dc
+Vddc (VDDC 0) vsource dc=vdd_val type=dc
+
+//----------------------------------------------------------------------------
+// 4. Stimulus.
+//
+//    The selects are STATIC. That is the whole point of the architecture: both
+//    papers preset the gates from a register before the data arrives, so the
+//    measured path is an already-open pass gate and nothing else. Toggling S
+//    here would measure a different circuit than the one you are building.
+//----------------------------------------------------------------------------
+Vdin  (din 0) vsource type=pulse val0=0 val1=vdd_val delay=1n width=2n period=4n rise=20p fall=20p
+Vsa   (SA  0) vsource dc=vdd_val type=dc   // A-path select: TG-A open
+Vsna  (SNA 0) vsource dc=0       type=dc
+Vsb   (SB  0) vsource dc=0       type=dc   // B-path select: TG-B open
+Vsnb  (SNB 0) vsource dc=vdd_val type=dc
+Voff  (off 0) vsource dc=0       type=dc   // the idle input of each cell
+
+//----------------------------------------------------------------------------
+// 5. DUTs.
+//
+//    PORT ORDER IS POSITIONAL and must match your TMUX2.cdl .SUBCKT line:
+//        .SUBCKT TMUX2 A B Q S SN VDD VNW_N VPW_P VSS
+//    If your export ordered the pins differently, fix the lines below.
+//    HDBLVT20_INV_1 is  (VDD VSS VPW_P VNW_N X A)  -- X out, A in.
+//----------------------------------------------------------------------------
+
+// --- 5a. A-path, delay vs load -------------------------------------------
+XDRV0 (VDD VSS VSS VSS a0 din) HDBLVT20_INV_1
+XTG0  (a0 off q0 SA SNA VDD VSS VSS VSS) TMUX2
+C0    (q0 0) capacitor c=1f
+
+XDRV1 (VDD VSS VSS VSS a1 din) HDBLVT20_INV_1
+XTG1  (a1 off q1 SA SNA VDD VSS VSS VSS) TMUX2
+C1    (q1 0) capacitor c=2f
+
+XDRV2 (VDD VSS VSS VSS a2 din) HDBLVT20_INV_1
+XTG2  (a2 off q2 SA SNA VDD VSS VSS VSS) TMUX2
+C2    (q2 0) capacitor c=4f
+
+XDRV3 (VDD VSS VSS VSS a3 din) HDBLVT20_INV_1
+XTG3  (a3 off q3 SA SNA VDD VSS VSS VSS) TMUX2
+C3    (q3 0) capacitor c=8f
+
+XDRV4 (VDD VSS VSS VSS a4 din) HDBLVT20_INV_1
+XTG4  (a4 off q4 SA SNA VDD VSS VSS VSS) TMUX2
+C4    (q4 0) capacitor c=16f
+
+// --- 5b. B-path at 4 fF, to check the two legs match ---------------------
+XDRVB (VDD VSS VSS VSS ab din) HDBLVT20_INV_1
+XTGB  (off ab qb SB SNB VDD VSS VSS VSS) TMUX2
+CB    (qb 0) capacitor c=4f
+
+// --- 5c. Reference: the library's own TG mux, same load -------------------
+//     HDBLVT20_MUXI2_V2_2 is the one genuinely TG-based 2:1 in the library
+//     (input inverters + 2 TGs + select inverter). It restores, so it is NOT
+//     a drop-in for the preset-TG architecture -- but it is the honest
+//     "what does the library already give me" baseline.
+//     Port order:  (VDD VSS VPW_P VNW_N X D0 D1 S)
+XDRVR (VDD VSS VSS VSS ar din) HDBLVT20_INV_1
+XREF  (VDD VSS VSS VSS qr ar off SB) HDBLVT20_MUXI2_V2_2
+CR    (qr 0) capacitor c=4f
+
+// --- 5c2. Reference: the static CMOS mux, the one DC actually picks --------
+//     HDBLVT20_MUX2_2 is AOI-based (12 devices, no transmission gate). This is
+//     what your synthesised encoders are built from today, so it is the
+//     baseline the whole project is measured against.
+//     Port order:  (VDD VSS VPW_P VNW_N X D0 D1 S)
+XDRVS (VDD VSS VSS VSS as din) HDBLVT20_INV_1
+XREFS (VDD VSS VSS VSS qs as off SB) HDBLVT20_MUX2_2
+CS    (qs 0) capacitor c=4f
+
+// --- 5d. Three TGs in series: the tree critical path for 8 elements -------
+//     Intermediate nodes carry only the next stage's input cap, as they do in
+//     the real splitting network. No buffering, which is the architecture's
+//     claim -- this transient is what tests whether that survives in 22FDX.
+XDRVC (VDDA VSS VSS VSS ac din) HDBLVT20_INV_1
+XCH0  (ac  off c1 SA SNA VDDA VSS VSS VSS) TMUX2
+XCH1  (c1  off c2 SA SNA VDDA VSS VSS VSS) TMUX2
+XCH2  (c2  off c3 SA SNA VDDA VSS VSS VSS) TMUX2
+CC    (c3 0) capacitor c=4f
+
+// --- 5e. The same 3-deep chain built from the two library cells -----------
+//     This is the comparison that belongs in the write-up. Multiplying a
+//     single-stage number by three is wrong for a RESTORING cell: its
+//     intermediate stages drive only the next cell's input capacitance, not
+//     the 4 fF end load, so they are faster than the single-stage figure.
+//     Measure all three chains identically instead of estimating two of them.
+XDRVRC (VDDB VSS VSS VSS arc din) HDBLVT20_INV_1
+XRC0   (VDDB VSS VSS VSS r1 arc off SB) HDBLVT20_MUXI2_V2_2
+XRC1   (VDDB VSS VSS VSS r2 r1  off SB) HDBLVT20_MUXI2_V2_2
+XRC2   (VDDB VSS VSS VSS r3 r2  off SB) HDBLVT20_MUXI2_V2_2
+CRC    (r3 0) capacitor c=4f
+
+XDRVSC (VDDC VSS VSS VSS asc din) HDBLVT20_INV_1
+XSC0   (VDDC VSS VSS VSS s1 asc off SB) HDBLVT20_MUX2_2
+XSC1   (VDDC VSS VSS VSS s2 s1  off SB) HDBLVT20_MUX2_2
+XSC2   (VDDC VSS VSS VSS s3 s2  off SB) HDBLVT20_MUX2_2
+CSC    (s3 0) capacitor c=4f
+
+//----------------------------------------------------------------------------
+// 6. Analyses.
+//----------------------------------------------------------------------------
+simulatorOptions options temp=25 tnom=25
+tranOp tran stop=10n errpreset=conservative
+
+saveOptions options save=selected
+save din
+save a0 a1 a2 a3 a4 ac ab ar as arc asc
+save q0 q1 q2 q3 q4
+save qb qr qs
+save c1 c2 c3
+save r1 r2 r3 s1 s2 s3
+save Vvdd:p Vdda:p Vddb:p Vddc:p

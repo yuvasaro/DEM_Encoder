@@ -3,7 +3,7 @@
 Report : clock_gating
 Design : tree_encoder
 Version: V-2023.12-SP5
-Date   : Fri May 15 11:37:55 2026
+Date   : Tue Jun 16 10:56:56 2026
 ****************************************
 
 Information: Identification of clock-gating cells has not been performed. Pre-existing clock-gating cells will not be reported. (PWR-947)

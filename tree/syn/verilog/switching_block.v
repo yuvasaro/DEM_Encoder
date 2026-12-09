@@ -1,10 +1,11 @@
 // Medium-Speed Switching Block
 
-module switching_block(clk, x_in, x_out_top, x_out_bot);
+module switching_block(clk, reset, x_in, x_out_top, x_out_bot);
 
   parameter k = 3; // column number: input is k+1 bits, output is k bits
 
   input clk;
+  input reset;
   input [k:0] x_in;
 
   output [k-1:0] x_out_top;
@@ -18,8 +19,8 @@ module switching_block(clk, x_in, x_out_top, x_out_bot);
 
   assign odd = x_in[1] ^ x_in[0];
 
-  assign lsb_top = odd ? q : x_in[1];
-  assign lsb_bot = odd ? q_b : x_in[1];
+  assign lsb_top = (x_in[1] & x_in[0]) | (x_in[1] & q) | (x_in[0] & q);
+  assign lsb_bot = (x_in[1] & x_in[0]) | (x_in[1] & q_b) | (x_in[0] & q_b);
 
   generate
     if (k == 1) begin
@@ -33,6 +34,7 @@ module switching_block(clk, x_in, x_out_top, x_out_bot);
 
   sequencing_logic sequencing_logic_inst(
     .clk(clk),
+    .reset(reset),
     .odd(odd),
     .q(q),
     .q_b(q_b)

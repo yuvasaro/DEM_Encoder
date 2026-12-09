@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#
+# Run one of this directory's Python tools with the Cadence library path out of
+# the way.
+#
+#   ./py sample_outputs.py ./psf/tree_encoder.raw --vectors outputs/slice.txt
+#   ./py patch_dspf.py ../extraction/tree_encoder.dspf out.dspf
+#
+# Sourcing the Cadence tool environment puts its own bundled libpython on
+# LD_LIBRARY_PATH. The system python3 binary then links against a mismatched
+# libpython and dies before it runs a single line:
+#
+#   python3: symbol lookup error: python3: undefined symbol: _Py_LegacyLocaleDetected
+#
+# A shebang cannot avoid this -- the dynamic linker has already failed by the
+# time Python would start -- so the scripts have to be launched through here.
+# Spectre still needs LD_LIBRARY_PATH, which is why it is cleared only here and
+# not in your shell.
+#
+# PYTHON=/path/to/python3 ./py ...   picks a different interpreter.
+#
+set -euo pipefail
+exec env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH "${PYTHON:-python3}" "$@"

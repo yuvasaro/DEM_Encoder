@@ -2,7 +2,7 @@
 *	Innovus 23.11-s109_1 (64bit) 04/22/2024 16:01 (Linux 3.10.0-693.el7.x86_64)
 *	
 *
-* 	Date & Time:	2026-May-15 12:12:56 (2026-May-15 19:12:56 GMT)
+* 	Date & Time:	2026-Nov-23 12:51:53 (2026-Nov-23 20:51:53 GMT)
 *
 *----------------------------------------------------------------------------------------
 *
@@ -43,56 +43,42 @@
 
 Total Power 
 -----------------------------------------------------------------------------------------
-Total Internal Power:        0.01333115 	   56.9194%
-Total Switching Power:       0.00925504 	   39.5158%
-Total Leakage Power:         0.00083490 	    3.5647%
-Total Power:                 0.02342109 
+Total Internal Power:        0.01198130 	   55.9226%
+Total Switching Power:       0.00862813 	   40.2717%
+Total Leakage Power:         0.00081536 	    3.8057%
+Total Power:                 0.02142479 
 -----------------------------------------------------------------------------------------
 
 
 Group                           Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-Sequential                      0.005819   0.0009544    0.000133    0.006906       29.49 
+Sequential                      0.006821    0.000981   0.0001612    0.007963       37.17 
 Macro                                  0           0           0           0           0 
 IO                                     0           0           0           0           0 
-Physical-Only                          0           0   6.712e-07   6.712e-07    0.002866 
-Combinational                   0.005224    0.007225   0.0006567     0.01311       55.96 
+Physical-Only                          0           0   1.151e-06   1.151e-06    0.005371 
+Combinational                    0.00516    0.007647    0.000653     0.01346       62.83 
 Clock (Combinational)                  0           0           0           0           0 
-Clock (Sequential)              0.002289    0.001075   4.452e-05    0.003409       14.55 
+Clock (Sequential)                     0           0           0           0           0 
 -----------------------------------------------------------------------------------------
-Total                            0.01333    0.009255   0.0008349     0.02342         100 
+Total                            0.01198    0.008628   0.0008154     0.02142         100 
 -----------------------------------------------------------------------------------------
 
 
 Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-VDD                      0.72    0.01333    0.009255   0.0008349     0.02342         100 
-
-
-Clock                           Internal   Switching     Leakage       Total  Percentage 
-                                Power      Power         Power         Power  (%)        
------------------------------------------------------------------------------------------
-clk                             0.002289    0.001075   4.452e-05    0.003409       14.55 
------------------------------------------------------------------------------------------
-Total (excluding duplicates)    0.002289    0.001075   4.452e-05    0.003409       14.55 
------------------------------------------------------------------------------------------
-Clock: clk
-Clock Period: 0.001000 usec 
-Clock Toggle Rate:  2000.0000 Mhz 
-Clock Static Probability:  0.5000
-
+VDD                      0.72    0.01198    0.008628   0.0008154     0.02142         100 
 
 
 -----------------------------------------------------------------------------------------
 *	Power Distribution Summary: 
-*                Highest Average Power:  clk_gate_shift_reg/latch (HDBLVT20_CKGTPLT_V5_0P5):         0.003409 
-*                Highest Leakage Power:  clk_gate_shift_reg/latch (HDBLVT20_CKGTPLT_V5_0P5):        4.452e-05 
-*          Total Cap:      1.23503e-13 F
-*          Total instances in design:    92
+*                Highest Average Power:              shift_reg_1_ (HDBLVT20_FDPHQ_1):         0.002704 
+*                Highest Leakage Power:              shift_reg_2_ (HDBLVT20_FDPHQ_1):        5.374e-05 
+*          Total Cap:      1.26025e-13 F
+*          Total instances in design:   113
 *          Total instances in design with no power:     0
 *          Total instances in design with no activity:     0
-*          Total Fillers and Decap:    21
+*          Total Fillers and Decap:    43
 -----------------------------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
 # DRC
-verifyGeometry
+verifyGeometry -report ${design}.drc.rpt
 verifyConnectivity
 
 # Timing report

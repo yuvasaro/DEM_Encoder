@@ -1,0 +1,19 @@
+// LVS BOX statements for dwa_encoder   (classification: library gf22nsdllogl20hdl116a.lvs)
+// Include this from the runset ALONGSIDE the hcell list.
+//
+// Abutted decaps: diffusion shared across cell boundaries, so they
+// cannot balance as hcells and get expanded into the parent.
+LVS BOX HDBLVT20_DCAP_V4_16
+LVS BOX HDBLVT20_DCAP_V4_32
+LVS BOX HDBLVT20_DCAP_V4_5
+LVS BOX HDBLVT20_DCAP_V4_8
+//
+// Contentless cells: no device, no subckt, no *.CONNECT, so layout
+// extraction keeps no instance for the source instances to match.
+LVS BOX HDBLVT20_CAPBM1_1
+LVS BOX HDBLVT20_CAPTM1_1
+LVS BOX HDBLVT20_CAPTOUCL9M1_8
+LVS BOX HDBLVT20_CAPTOUCR9M1_1
+LVS BOX HDBLVT20_FILL1
+LVS BOX HDBLVT20_FILL2
+LVS BOX HDBLVT20_FILL4

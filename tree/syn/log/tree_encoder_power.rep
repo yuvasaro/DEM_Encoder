@@ -6,7 +6,7 @@ Report : power
         -analysis_effort low
 Design : tree_encoder
 Version: V-2023.12-SP5
-Date   : Fri May 15 11:37:55 2026
+Date   : Tue Jun 16 10:56:56 2026
 ****************************************
 
 
@@ -37,12 +37,12 @@ Attributes
 i - Including register clock pin internal power
 
 
-  Cell Internal Power  =  27.3418 uW   (81%)
-  Net Switching Power  =   6.2185 uW   (19%)
+  Cell Internal Power  =  26.2940 uW   (88%)
+  Net Switching Power  =   3.7261 uW   (12%)
                          ---------
-Total Dynamic Power    =  33.5603 uW  (100%)
+Total Dynamic Power    =  30.0201 uW  (100%)
 
-Cell Leakage Power     =  65.3794 nW
+Cell Leakage Power     =  67.1264 nW
 
 
                  Internal         Switching           Leakage            Total
@@ -51,10 +51,10 @@ Power Group      Power            Power               Power              Power  
 io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
-clock_network  1.4878e-02            0.0000            0.0000        1.4878e-02  (  44.25%)  i
-register       8.0803e-03        9.5115e-04           32.6389        9.0641e-03  (  26.96%)
+clock_network  1.7560e-02            0.0000            0.0000        1.7560e-02  (  58.36%)  i
+register       2.9258e-03        1.0386e-03           26.7950        3.9912e-03  (  13.27%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational  4.3837e-03        5.2673e-03           32.7405        9.6838e-03  (  28.80%)
+combinational  5.8084e-03        2.6875e-03           40.3313        8.5363e-03  (  28.37%)
 --------------------------------------------------------------------------------------------------
-Total          2.7342e-02 mW     6.2185e-03 mW        65.3794 nW     3.3626e-02 mW
+Total          2.6294e-02 mW     3.7261e-03 mW        67.1264 nW     3.0087e-02 mW
 1

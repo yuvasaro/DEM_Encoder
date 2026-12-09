@@ -6,7 +6,31 @@ module gate_tb;
 
   localparam int WIDTH = 8;
   localparam int MAX_LEVEL = 8;
-  localparam time CLK_PERIOD = 10ns;
+  // Clock period, from +clk_period_ps (default 1000 = 1 ns). This is a
+  // function rather than a variable because SystemVerilog defines no order
+  // between variable initialisers and initial blocks, and both the clock
+  // generator and the stimulus need the value at time 0.
+  //
+  // 1 ns is the rate the design is constrained at in
+  // ../pnr/constraints/dwa_encoder.sdc, so the default runs it at the rate it was
+  // actually built for. +clk_period_ps=10000 is a relaxed 10 ns run.
+  function automatic realtime clk_period();
+    int ps;
+    begin
+      if (!$value$plusargs("clk_period_ps=%d", ps)) begin
+        ps = 1000;
+      end
+      return ps * 1ps;
+    end
+  endfunction
+
+  // Sample this FRACTION of a period before the falling edge that ends the
+  // sample: the same logic state that edge would show, with settling margin.
+  // A fraction and not an absolute time, so it follows the clock down to
+  // 1 ns. dwa/spectre/sample_outputs.py uses the same number
+  // (SAMPLE_MARGIN_FRAC there), so the two output files line up sample for
+  // sample at either clock and either cycles_per_vector.
+  localparam real SAMPLE_MARGIN_FRAC = 0.05;
 
   logic clk;
   logic reset;
@@ -17,6 +41,8 @@ module gate_tb;
   string vector_file;
   string output_file;
   int max_cycles;
+  int cycles_per_vector;
+  int max_errors;
   int vector_fd;
   int output_fd;
   int errors;
@@ -36,7 +62,7 @@ module gate_tb;
 
   initial begin
     clk = 1'b0;
-    forever #(CLK_PERIOD/2) clk = ~clk;
+    forever #(clk_period()/2) clk = ~clk;
   end
 
   function automatic logic [WIDTH-1:0] level_to_therm(input int level);
@@ -129,6 +155,25 @@ module gate_tb;
     end
   endtask
 
+  // A mismatch at sample 3 and a mismatch at sample 900000 are usually the
+  // same bug. On a 1 M-sample stream, printing every one of them costs hours
+  // of wall clock and buries the first failure, which is the one worth
+  // reading. Stop at the cap instead. +max_errors=0 removes it.
+  task automatic check_error_budget();
+    begin
+      if (max_errors != 0 && errors >= max_errors) begin
+        $display("Reached +max_errors=%0d at cycle %0d; stopping here.",
+                 max_errors, cycle);
+        if (have_vectors) begin
+          $fclose(vector_fd);
+        end
+        $fclose(output_fd);
+        $fatal(1, "FAIL: DWA post-PnR gate simulation found %0d error(s) in the first %0d cycle(s)",
+               errors, cycle);
+      end
+    end
+  endtask
+
   task automatic apply_and_sample(input int input_level);
     logic [WIDTH-1:0] expected;
     begin
@@ -136,13 +181,14 @@ module gate_tb;
         $display("ERROR: input level %0d is outside supported range 0..%0d",
                  input_level, MAX_LEVEL);
         errors++;
+        check_error_budget();
         return;
       end
 
       @(negedge clk);
       therm_in = level_to_therm(input_level);
 
-      @(negedge clk);
+      #(clk_period() * (1.0 - SAMPLE_MARGIN_FRAC));
       expected = rotate_left(therm_in, ref_shift);
       $fdisplay(output_fd, "%0d %0d %08b %08b", cycle, input_level, therm_in, therm_out);
 
@@ -150,9 +196,25 @@ module gate_tb;
         $display("ERROR cycle=%0d input=%0d therm_in=%08b shift=%0d expected=%08b actual=%08b",
                  cycle, input_level, therm_in, ref_shift, expected, therm_out);
         errors++;
+        check_error_budget();
       end
 
       cycle++;
+
+      // cycles_per_vector == 1 is the DWA algorithm's real rate: one modulator
+      // sample per clock, the pointer advancing by inc and staying there. The
+      // loop's own @(negedge clk) is then the next sample's apply edge.
+      //
+      // cycles_per_vector == 2 holds the input across a SECOND posedge, which
+      // is what this testbench did before the plusarg existed. The pointer then
+      // moves 2*inc per sample, and any level where that is 0 mod 8 lands back
+      // where it started -- levels 4 and 8 on an 8-wide DWA. Self-consistent
+      // (ref_shift advances twice too) but not the real rate, and it flattens
+      // the energy-vs-level curve. Pass +cycles_per_vector=2 only to reproduce
+      // an old run.
+      if (cycles_per_vector == 2) begin
+        @(negedge clk);
+      end
     end
   endtask
 
@@ -194,6 +256,30 @@ module gate_tb;
 
     if (!$value$plusargs("cycles=%d", max_cycles)) begin
       max_cycles = 128;
+    end
+
+    if (!$value$plusargs("cycles_per_vector=%d", cycles_per_vector)) begin
+      cycles_per_vector = 1;
+    end
+    if (cycles_per_vector != 1 && cycles_per_vector != 2) begin
+      $fatal(1, "+cycles_per_vector must be 1 or 2, got %0d", cycles_per_vector);
+    end
+
+    if (!$value$plusargs("max_errors=%d", max_errors)) begin
+      max_errors = 20;
+    end
+    if (max_errors < 0) begin
+      $fatal(1, "+max_errors must be >= 0, got %0d", max_errors);
+    end
+    $display("clock period = %0t  (sampled %0t before the closing edge)",
+             clk_period(), clk_period() * SAMPLE_MARGIN_FRAC);
+    $display("cycles_per_vector = %0d clock period(s) per sample",
+             cycles_per_vector);
+    if (max_errors == 0) begin
+      $display("max_errors = 0: every mismatch will be reported");
+    end else begin
+      $display("max_errors = %0d: the run stops after that many mismatches",
+               max_errors);
     end
 
     if (!$value$plusargs("out=%s", output_file)) begin

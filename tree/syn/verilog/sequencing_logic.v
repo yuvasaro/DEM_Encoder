@@ -1,8 +1,9 @@
 // First-Order Low-Pass Sequencing Logic
 
-module sequencing_logic(clk, odd, q, q_b);
+module sequencing_logic(clk, reset, odd, q, q_b);
 
   input clk;
+  input reset;
   input odd;
   output q;
   output q_b;
@@ -13,7 +14,8 @@ module sequencing_logic(clk, odd, q, q_b);
   assign q_b = !seq_q;
 
   always @(posedge clk) begin
-    if (odd) seq_q <= !seq_q;
+    if (reset) seq_q <= 0;
+    else seq_q <= seq_q ^ odd;
   end
 
 endmodule

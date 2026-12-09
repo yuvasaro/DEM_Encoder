@@ -70,11 +70,6 @@ set compile_effort "high"
 set_register_merging [get_designs $top_module] false
 set compile_seqmap_propagate_constants false
 set compile_seqmap_propagate_high_effort false
-set_clock_gating_style \
-  -minimum_bitwidth 1 \
-  -positive_edge_logic integrated \
-  -negative_edge_logic integrated \
-  -control_point before
 
 foreach_in_collection design [get_designs "*"] {
   current_design $design
@@ -85,7 +80,7 @@ current_design $top_module
 # Compile
 # Source user compile options
 # ungroup -flatten -all
-compile_ultra -no_autoungroup -timing_high_effort_script -exact_map -gate_clock
+compile_ultra -no_autoungroup -timing_high_effort_script -exact_map
 
 # Write out design - hierarchical
 current_design $top_module

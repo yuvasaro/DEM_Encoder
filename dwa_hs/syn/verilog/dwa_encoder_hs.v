@@ -6,7 +6,7 @@
 // levels (scripts/check_dwa_hs.py) and by dwa_encoder_hs_tb.v, which runs both
 // encoders side by side on the same stimulus.
 //
-// WHAT CAME FROM Lee/Li/Kuo ISCAS 2002, AND WHAT DID NOT
+// WHAT CAME FROM Lee/Li/Kuo APASIC 2002, AND WHAT DID NOT
 //
 //   Applied:   the transmission-gate rotator as the data path, with its selects
 //              preset from a register so the gates are already open when data

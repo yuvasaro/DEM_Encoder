@@ -5,7 +5,8 @@ medium-speed design in `dwa/` stays untouched; this is the comparison target,
 not a replacement.
 
 Reference: Lee, Li & Kuo, *High-speed Low-Complexity Implementation for Data
-Weighted Averaging Algorithm*, ISCAS 2002, pp. 283-286 (254 transistors,
+Weighted Averaging Algorithm*, 2002 IEEE Asia-Pacific Conference on ASIC
+(APASIC), pp. 283-286, doi:10.1109/APASIC.2002.1031587 (254 transistors,
 800 MHz post-layout in 0.25 um). **Only part of that paper applies here** --
 see "What the paper assumes" below, which was worked out after the first draft
 of this file and reverses its conclusion.

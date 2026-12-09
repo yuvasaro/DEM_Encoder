@@ -111,11 +111,21 @@ tgColPitch = 4.0        ; multiples of symbol width
 tgRowPitch = 1.6        ; multiples of symbol height
 
 ;; Centre of an instance's terminal, in cellview coordinates.
-procedure( tgPinLoc( inst termName )
-  let( (it fig)
-    it = car(setof(x inst~>instTerms x~>name == termName))
-    unless( it error("TMUX2 symbol has no terminal named %s" termName) )
-    fig = car(it~>term~>pins)~>fig
+;;
+;; Read from the MASTER's terminals, not from inst~>instTerms. A freshly
+;; created instance has no instTerms until the connectivity engine runs, so
+;; the lookup would find nothing at the moment we need it. And use equal(),
+;; not ==: SKILL's == is identity/numeric comparison and cannot be trusted on
+;; strings. Either mistake gives "symbol has no terminal named A" on a symbol
+;; whose terminals are perfectly fine.
+procedure( tgPinLoc( sym inst termName )
+  let( (term fig)
+    term = car(setof(x sym~>terminals equal(x~>name termName)))
+    unless( term
+      error(strcat("TMUX2 symbol has no terminal named %s -- it has: %L")
+            termName sym~>terminals~>name) )
+    fig = car(term~>pins)~>fig
+    unless( fig error("terminal %s has no pin figure" termName) )
     dbTransformPoint(centerBox(fig~>bBox) inst~>transform)
   )
 )
@@ -125,10 +135,12 @@ procedure( tgSnap( v ) tgGrid * round(v / tgGrid) )
 ;; Draw a stub outward from a pin and label it. Direction is taken from which
 ;; side of the symbol the pin sits on, so this works whatever the symbol looks
 ;; like.
-procedure( tgStubLabel( cv inst termName netName )
+procedure( tgStubLabel( cv sym inst termName netName )
   let( (p c dx dy end w)
-    p  = tgPinLoc(inst termName)
-    c  = centerBox(inst~>bBox)
+    p  = tgPinLoc(sym inst termName)
+    ;; Centre taken through the same transform as the pin, so the two are
+    ;; always in the same frame.
+    c  = dbTransformPoint(centerBox(sym~>bBox) inst~>transform)
     dx = xCoord(p) - xCoord(c)
     dy = yCoord(p) - yCoord(c)
     end = if( abs(dx) >= abs(dy)
@@ -177,23 +189,23 @@ procedure( tgBuildBlock( libName cellName table ports tmuxLib force )
       x = tgSnap( nth(1 row) * tgColPitch * sw )
       y = tgSnap( nth(2 row) * tgRowPitch * sh )
       inst = dbCreateInst(cv sym car(row) list(x y) "R0" 1)
-      tgStubLabel(cv inst "A"      nth(3 row))
-      tgStubLabel(cv inst "B"      nth(4 row))
-      tgStubLabel(cv inst "S"      nth(5 row))
-      tgStubLabel(cv inst "SN"     nth(6 row))
-      tgStubLabel(cv inst "Q"      nth(7 row))
-      tgStubLabel(cv inst "VDD"    "VDD")
+      tgStubLabel(cv sym inst "A"      nth(3 row))
+      tgStubLabel(cv sym inst "B"      nth(4 row))
+      tgStubLabel(cv sym inst "S"      nth(5 row))
+      tgStubLabel(cv sym inst "SN"     nth(6 row))
+      tgStubLabel(cv sym inst "Q"      nth(7 row))
+      tgStubLabel(cv sym inst "VDD"    "VDD")
       ;; Both back-gates to VSS -- HDBLVT20_TAPSS ties VNW_N and VPW_P there.
-      tgStubLabel(cv inst "VNW_N"  "VSS")
-      tgStubLabel(cv inst "VPW_P"  "VSS")
-      tgStubLabel(cv inst "VSS"    "VSS")
+      tgStubLabel(cv sym inst "VNW_N"  "VSS")
+      tgStubLabel(cv sym inst "VPW_P"  "VSS")
+      tgStubLabel(cv sym inst "VSS"    "VSS")
     )
 
     ;; Schematic pins, in a column well clear of the instances.
     i = 0
     foreach( p ports
       dir = cadr(p)
-      n   = if( dir == "input" "ipin" if( dir == "output" "opin" "iopin" ))
+      n   = if( equal(dir "input") "ipin" if( equal(dir "output") "opin" "iopin" ))
       pinMast = dbOpenCellViewByType("basic" n "symbol" nil "r")
       schCreatePin(cv pinMast car(p) dir nil
                    list( tgSnap(-6.0 * sw) tgSnap(i * 2.0 * sh) ) "R0")

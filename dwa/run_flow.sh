@@ -301,10 +301,10 @@ print_post_route_summary() {
 }
 
 main() {
-  # init_results_file
-  # trap record_failure EXIT
-  # run_synthesis
-  # run_pnr
+  init_results_file
+  trap record_failure EXIT
+  run_synthesis
+  run_pnr
   strip_empty_standard_cell_defs
   tie_well_pins_to_vss
   # expose_power_ports

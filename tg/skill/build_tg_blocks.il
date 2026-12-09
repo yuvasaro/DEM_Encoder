@@ -143,8 +143,19 @@ procedure( tgStubLabel( cv inst termName netName )
 procedure( tgBuildBlock( libName cellName table ports tmuxLib force )
   let( (cv sym sw sh inst x y pinMast dir n i)
 
+    unless( ddGetObj(tmuxLib)
+      error(strcat("no library named '%s' in this cds.lib. Library Manager "
+                   "shows the ones Virtuoso can see; pass the right name, or "
+                   "create it with File -> New -> Library.") tmuxLib) )
+    unless( ddGetObj(libName)
+      error(strcat("no library named '%s' to write into. Create it with "
+                   "File -> New -> Library, attached to the same techfile as "
+                   "your standard cells.") libName) )
     sym = dbOpenCellViewByType(tmuxLib "TMUX2" "symbol" nil "r")
-    unless( sym error("cannot open %s/TMUX2/symbol -- draw the cell first" tmuxLib) )
+    unless( sym
+      error(strcat("%s has no TMUX2/symbol. Draw the cell and its symbol "
+                   "first, or pass the library that holds it as the second "
+                   "argument to tgBuildAll.") tmuxLib) )
     sw = xCoord(upperRight(sym~>bBox)) - xCoord(lowerLeft(sym~>bBox))
     sh = yCoord(upperRight(sym~>bBox)) - yCoord(lowerLeft(sym~>bBox))
 
@@ -198,7 +209,12 @@ procedure( tgBuildBlock( libName cellName table ports tmuxLib force )
   )
 )
 
-procedure( tgBuildAll( libName @optional (tmuxLib libName) (force nil) )
+procedure( tgBuildAll( libName @optional tmuxLib force )
+  ;; Do NOT write this as @optional (tmuxLib libName). SKILL evaluates an
+  ;; optional default in the GLOBAL scope, where libName is unbound, so the
+  ;; default comes out as the symbol `unbound` and dbOpenCellViewByType then
+  ;; fails with "Invalid Library Id - unbound".
+  unless( tmuxLib tmuxLib = libName )
   printf("Building TG blocks in library %s (TMUX2 from %s)\n" libName tmuxLib)
   tgBuildBlock(libName "rotator_hs"  rotator_hsTable  rotator_hsPorts  tmuxLib force)
   tgBuildBlock(libName "splitter_hs" splitter_hsTable splitter_hsPorts tmuxLib force)

@@ -10,6 +10,123 @@ This directory runs the checked-in post-route DWA netlist with Xcelium.
 PDK path and annotates `../pnr/dwa_encoder_WC.sdf`. `--sdf <file>` picks a
 different one and `--no-sdf` gives a zero-delay post-PnR smoke test.
 
+## Files
+
+| file | role |
+|---|---|
+| `run_xcelium.sh` | one simulation: derive the netlist, run Xcelium, check the result |
+| `run_all_vectors.sh` | the same thing once per vector file, shell-agnostic |
+| `gate_tb.sv` | the testbench, with the reference model and the output checker inside it |
+| `make_sim_netlist.py` | derives a simulatable netlist from the LVS netlist P&R wrote |
+| `vectors_smoke.txt` | a short hand-written vector file, the default |
+| `filelist.f` | source list, for driving Xcelium by hand |
+| `py` | runs the Python tools with the Cadence library path out of the way |
+| `sim_netlist/`, `outputs/`, `waves/`, `logs/` | generated — all git-ignored |
+
+## `run_xcelium.sh` options
+
+Defaults: `vectors_smoke.txt`, **128 cycles**, 1 ns clock, 1 cycle per vector,
+`../pnr/dwa_encoder_WC.sdf` annotated `MAXIMUM`, 20-error cap, GUI and waves on.
+
+| flag | default | meaning |
+|---|---|---|
+| `--vectors PATH` | `./vectors_smoke.txt` | vector file, one DAC level 0–8 per line |
+| `--out PATH` | `outputs/dwa_encoder_gate_outputs.txt` | sampled outputs; the log name is derived from it |
+| `--cycles N` | **128** | samples to simulate — see the warning below |
+| `--cycles-per-vector N` | 1 | clock periods each sample is held; 1 or 2 |
+| `--max-errors N` | 20 | stop after N mismatches; `0` disables the cap |
+| `--clock-ns NS` | 1 | clock period, passed as `+clk_period_ps` |
+| `--netlist PATH` | derived | skip the derivation and elaborate this netlist |
+| `--log PATH` | derived from `--out` | override the Xcelium log name |
+| `--sdf PATH` | `../pnr/dwa_encoder_WC.sdf` | annotate a different SDF |
+| `--no-sdf` | off | zero delay: a functional check, not a timing one |
+| `--batch` | GUI on | no GUI |
+| `--no-waves` | waves on | no waveform database |
+| `-h`, `--help` | | print this script's header |
+
+> **`--cycles` is effectively required.** `gate_tb.sv` caps `max_cycles` at 128
+> even when a vector file is given, so a million-line file without `--cycles`
+> simulates its first 128 samples and reports PASS.
+
+## Common runs
+
+Interactive, in the GUI, on the short hand-written vectors:
+
+```sh
+./run_xcelium.sh
+```
+
+The slice that matches a Spectre run — `../spectre/run_spectre.sh` prints this
+command when it finishes, with the clock already filled in:
+
+```sh
+./run_xcelium.sh --batch --no-waves --vectors ../spectre/outputs/slice.txt --cycles 2000 --out ./outputs/slice_gate.txt
+```
+
+Then the cross-check, which should print nothing:
+
+```sh
+diff outputs/slice_gate.txt ../spectre/outputs/dwa_encoder_spectre_outputs.txt
+```
+
+One full vector file:
+
+```sh
+./run_xcelium.sh --batch --no-waves --vectors ../../testvectors/dsm_outvec_test_250_1.txt --cycles 1000000
+```
+
+Zero-delay functional run — much faster, and it separates a functional bug from
+a timing one:
+
+```sh
+./run_xcelium.sh --batch --no-waves --no-sdf --vectors ../../testvectors/dsm_outvec_test_250_1.txt --cycles 100000
+```
+
+Relaxed 10 ns clock:
+
+```sh
+./run_xcelium.sh --batch --no-waves --clock-ns 10 --vectors ../spectre/outputs/slice.txt --cycles 2000
+```
+
+Stop at the first mismatch and keep the waves:
+
+```sh
+./run_xcelium.sh --batch --max-errors 1 --vectors ../../testvectors/dsm_outvec_test_250_1.txt --cycles 1000000
+```
+
+## Check the SDF actually annotated
+
+A missing or unreadable SDF leaves `$sdf_annotate` warning and continuing at
+**zero delay**, which quietly turns a timing run into a functional one:
+
+```sh
+grep -iE "Annotating SDF|sdf" logs/*_xrun.log
+```
+
+You want the `Annotating SDF:` line and no annotation errors after it. Pass
+`--no-sdf` when you mean to drop it.
+
+A `diff` against `../spectre` is only meaningful if both ran at the same
+`--clock-ns` **and** the same `--cycles-per-vector`. Both default to 1 ns and
+1, so leaving them alone is the safe choice.
+
+## `run_all_vectors.sh` options
+
+Vector files are **positional**; everything meant for `run_xcelium.sh` goes
+after `--`. With no files it takes all of `../../testvectors/dsm_outvec_test_*.txt`
+at `--cycles 1000000 --batch --no-waves`.
+
+| form | meaning |
+|---|---|
+| `./run_all_vectors.sh` | every vector file, full length |
+| `./run_all_vectors.sh FILE...` | only the named files |
+| `./run_all_vectors.sh -- OPTS` | pass `OPTS` to every `run_xcelium.sh` call |
+| `-h`, `--help` | print the script's header |
+
+A later `--cycles` after `--` overrides the built-in 1000000. `--vectors` and
+`--out` are set per file and cannot be overridden. One failing file does not
+stop the others, and the exit status is the number of files that failed.
+
 ## The netlist it simulates is not the one P&R wrote
 
 `../pnr/dwa_encoder.pnr.v` cannot be elaborated, for two reasons that both

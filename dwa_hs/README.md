@@ -101,6 +101,6 @@ samples, no equivalence or conservation errors, usage spread 1 count in 10,015.
    Xcelium agree.
 2. Schematic: 24 `TMUX2`. The popcount, pointer adder and flops are off the
    output path and identical to `dwa/`, so they stay out of the comparison --
-   see `docs/TG_LAYOUT.md`.
+   see the layout notes in `docs/` (local, not committed) and `../tg/`.
 3. Spectre on the rotator alone, against the same path extracted from
    `dwa/extraction`.

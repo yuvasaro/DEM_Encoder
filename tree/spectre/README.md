@@ -5,15 +5,17 @@ gate-level flow uses, samples `therm_out` on the same clock edges, and checks
 all eight bits against the tree-encoder reference model.
 
 This is `dwa/spectre` ported to `tree_encoder`. The flow, the corner handling,
-the cell-netlist preparation and the DSPF patching are the same code, which has
-been through a full LVS-clean, 0-mismatch run on `dwa_encoder`. **What has not
-been done here is the run.** Nothing in this directory has yet been executed
-against a real `tree_encoder` DSPF, because there isn't one: see *Before the
-first run* below.
+the cell-netlist preparation and the DSPF patching are the same code.
 
-## Before the first run
+It has now been run: see *Power* below. **Treat the first 1 ns results with
+care** — they predate the fix to `gen_stimulus.py`, which was placing the
+lead-in at a fixed 50 ns instead of scaling it with the clock, so the stimulus
+and the sampling window were 45 samples apart. Any 1 ns run from before that
+fix needs repeating.
 
-Three things have to happen upstream, in order.
+## Upstream prerequisites
+
+Three things have to happen upstream, in order, before a run here.
 
 **1. Re-run P&R.** `tree/pnr` was last run on 16 June, before the DWA flow was
 made LVS-clean, and that run placed **no `HDBLVT20_TAPSS` and no endcaps**.
@@ -63,6 +65,7 @@ clk reset bin_in<3:0> therm_out<7:0> VDD VSS
 ./run_spectre.sh --vectors ../../testvectors/dsm_outvec_test_2500_1.txt
 ./run_spectre.sh --start 250000 --count 500           # a window further in
 ./run_spectre.sh --vdd 0.72 --section ssg_post        # SSG corner
+./run_spectre.sh --extracted --count 2000             # the measurement run
 ./run_spectre.sh --extracted                          # cell interiors with
                                                       # parasitics too
 ./run_spectre.sh --sample-only                        # re-read the last raw
@@ -73,6 +76,37 @@ clk reset bin_in<3:0> therm_out<7:0> VDD VSS
 stimulus, keeps the transient stop time in step with it, runs Spectre, samples
 the result and measures the power. Nothing in here needs to be edited by hand
 for an ordinary run.
+
+## `run_spectre.sh` options
+
+Defaults: `../../testvectors/dsm_outvec_test_250_1.txt`, samples 0–199, 0.8 V,
+**1 ns clock**, `tt_post`, ideal cell interiors, DSPF from `../extraction/`.
+
+| flag | default | meaning |
+|---|---|---|
+| `--vectors PATH` | `dsm_outvec_test_250_1.txt` | source vector file, one level 0–8 per line |
+| `--start N` | 0 | skip this many samples |
+| `--count M` | 200 | simulate this many |
+| `--vdd V` | 0.8 | supply voltage; also sets the stimulus levels |
+| `--clock-ns NS` | 1 | stimulus clock; the stop time, sampling instant and power window all follow it |
+| `--target-clock-ns NS` | 1.0 | rate to project power to; `0` skips the projection |
+| `--cycles-per-vector N` | 1 | clock periods each sample is held; 1 or 2 |
+| `--section NAME` | `tt_post` | device corner in the model library |
+| `--extracted` | off | foundry StarRC cell interiors instead of ideal cells |
+| `--extracted-dir DIR` | from `--section` | a specific extracted-cell directory |
+| `--extracted-root DIR` | PDK path | the root the corner directory is chosen from |
+| `--dspf PATH` | `../extraction/tree_encoder.dspf` | a different extracted netlist |
+| `--lib PATH` | PDK `.lvs` | library used to reorder the DSPF's cell pins |
+| `--models-dir DIR` | PDK models | Spectre device models |
+| `--sample-only` | off | re-read the last raw file; no re-simulation, so it is free |
+| `-h`, `--help` | | print this script's header |
+
+`--extracted` picks its RC corner from `--section`, so the device and
+interconnect corners cannot be mixed by accident: `tt*` → `fdsoitt`,
+`ss*` → `fdsoiss`, `ff*` → `fdsoiff`.
+
+A 2000-sample run takes roughly an hour and overwrites the previous run's
+`outputs/`. Copy them aside first if you want to keep both.
 
 ## Running the Python tools directly
 
@@ -199,13 +233,16 @@ re-running the measurement costs nothing.
 `--clock-ns` sets the stimulus clock, and everything downstream follows it:
 the stimulus, the `tran stop`, the sampling instant and the power window.
 
+It **defaults to 1**, so an ordinary run already measures at 1 GHz rather than
+projecting to it:
+
 ```sh
-./run_spectre.sh --extracted --count 2000 --clock-ns 1
+./run_spectre.sh --extracted --count 2000
 ```
 
-That is the only way to **measure** at 1 GHz rather than project to it, and
-it is the *cheaper* run — 2000 samples is 2040 ns of transient instead of
-20040, so roughly an hour against nine.
+That is also the *cheaper* run — 2000 samples is 2060 ns of transient instead
+of 20060, so roughly an hour against nine. `--clock-ns 10` gives the old
+relaxed rate.
 
 Two things move with the clock and one does not:
 
@@ -227,6 +264,34 @@ A 1 ns run is a different claim from a 10 ns one. At 10 ns everything settles
 long before it is sampled, so a pass says the logic is right. At 1 ns, a pass says the logic is right *and* the
 extracted layout meets timing at the rate it was synthesised for — which STA
 asserts from library models but no transistor-level run has yet confirmed.
+
+### Measured at 1 GHz
+
+2000 samples of `dsm_outvec_test_250_1`, extracted cells, `tt_post`, 25 °C,
+0.8 V, 1 ns clock, one clock per sample.
+
+| | |
+|---|---|
+| **energy per sample** | **64.994 fJ** |
+| dynamic energy per sample | 64.798 fJ |
+| **average power at 1 GHz** | **64.99 µW** |
+| leakage | 0.1957 µW, 0.30 % |
+
+Against `dwa_encoder`'s 44.86 µW on the identical slice: the tree is **45 %
+more expensive** while being 17 % smaller in logic area. The cost is seven
+sequencing flops against the DWA's three — `report_power` puts 67.6 % of this
+design's power in the sequential group, against 37.2 % for the DWA, and almost
+all of it is flop internal power, which is spent on every clock edge whatever
+the data does.
+
+**These particular numbers need re-measuring.** The run that produced them
+predates the fix to `gen_stimulus.py`, which was placing the lead-in at a fixed
+50 ns rather than scaling it with the clock. At 1 ns that put the first vector
+at 51 ns while the sampler and the power window looked at 6 ns — a 45-sample
+offset. The average is diluted by about 2 % of dead time and the per-level
+energy attribution is shifted by 45 rows, so the headline figure is close but
+the breakdown is not usable. The `mean out dH` and `mean flops moved` columns
+come from the model rather than the waveform and were never affected.
 
 ### Reporting rate
 

@@ -31,8 +31,9 @@
 # --count takes a window; the gate-level run covers the full stream.
 #
 # This is dwa/spectre/run_spectre.sh with the tree_encoder names, the
-# tree_encoder timing contract (reset released at 30 ns, two idle clocks, first
-# vector at 60 ns) and one extra step: check_tb_ports.py, which compares the
+# tree_encoder timing contract (reset released on the 3rd falling edge, two
+# idle clocks, first vector at 6T) and one extra step: check_tb_ports.py, which
+# compares the
 # DSPF's .SUBCKT port order against the testbench's positional XDUT line. The
 # dwa flow verified that order by hand; here it has never been seen, so it is
 # checked on every run.

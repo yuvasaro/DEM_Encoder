@@ -11,12 +11,46 @@ against the DWA reference model.
                                                       # 1 clock per sample
 ./run_spectre.sh --vectors ../../testvectors/dsm_outvec_test_2500_1.txt
 ./run_spectre.sh --start 250000 --count 500           # a window further in
-./run_spectre.sh --vdd 0.72                           # SSG corner voltage
+./run_spectre.sh --vdd 0.72 --section ssg_post        # SSG corner
+./run_spectre.sh --extracted --count 2000             # the measurement run
+./run_spectre.sh --sample-only                        # re-read the last raw
+                                                      # file: checks AND power
 ```
 
 `run_spectre.sh` patches the DSPF, generates the stimulus, keeps the transient
 stop time in step with it, runs Spectre, and samples the result. Nothing in here
 needs to be edited by hand for an ordinary run.
+
+## `run_spectre.sh` options
+
+Defaults: `../../testvectors/dsm_outvec_test_250_1.txt`, samples 0–199, 0.8 V,
+**1 ns clock**, `tt_post`, ideal cell interiors, DSPF from `../extraction/`.
+
+| flag | default | meaning |
+|---|---|---|
+| `--vectors PATH` | `dsm_outvec_test_250_1.txt` | source vector file, one level 0–8 per line |
+| `--start N` | 0 | skip this many samples |
+| `--count M` | 200 | simulate this many |
+| `--vdd V` | 0.8 | supply voltage; also sets the stimulus levels |
+| `--clock-ns NS` | 1 | stimulus clock; the stop time, sampling instant and power window all follow it |
+| `--target-clock-ns NS` | 1.0 | rate to project power to; `0` skips the projection |
+| `--cycles-per-vector N` | 1 | clock periods each sample is held; 1 or 2 |
+| `--section NAME` | `tt_post` | device corner in the model library |
+| `--extracted` | off | foundry StarRC cell interiors instead of ideal cells |
+| `--extracted-dir DIR` | from `--section` | a specific extracted-cell directory |
+| `--extracted-root DIR` | PDK path | the root the corner directory is chosen from |
+| `--dspf PATH` | `../extraction/dwa_encoder.dspf` | a different extracted netlist |
+| `--lib PATH` | PDK `.lvs` | library used to reorder the DSPF's cell pins |
+| `--models-dir DIR` | PDK models | Spectre device models |
+| `--sample-only` | off | re-read the last raw file; no re-simulation, so it is free |
+| `-h`, `--help` | | print this script's header |
+
+`--extracted` picks its RC corner from `--section`, so the device and
+interconnect corners cannot be mixed by accident: `tt*` → `fdsoitt`,
+`ss*` → `fdsoiss`, `ff*` → `fdsoiff`.
+
+A 2000-sample run takes roughly an hour and overwrites the previous run's
+`outputs/`. Copy them aside first if you want to keep both.
 
 ## Running the Python tools directly
 
@@ -239,11 +273,10 @@ Multiplying the total by ten instead would inflate the leakage term tenfold.
 `--target-clock-ns` changes the target, `0` skips the projection.
 
 The projection assumes dynamic energy per sample does not depend on the rate.
-That is exact for charging and discharging capacitance and approximate for
-short-circuit and glitch energy, which grow once edges arrive before the
-previous ones have settled. A measured 1 GHz figure needs a run with
-`CLK_PERIOD_NS = 1`, which also shortens the transient tenfold — 2000 samples
-would be about an hour rather than nine.
+That is exact for charging and discharging capacitance. Short-circuit energy is
+set by input slew and glitch energy by path-delay imbalance, so neither depends
+much on the period either — but a measured number still beats a projected one,
+which is why 1 ns is the default now.
 
 **Quote fJ per sample.** It is the rate-free figure; µW is meaningless without
 saying at what clock.
@@ -251,15 +284,17 @@ saying at what clock.
 ### Running at the design clock
 
 `--clock-ns` sets the stimulus clock, and everything downstream follows it:
-the stimulus, the `tran stop`, the sampling instant and the power window.
+the stimulus, the `tran stop`, the sampling instant and the power window. It
+**defaults to 1**, so an ordinary run already measures at 1 GHz rather than
+projecting to it:
 
 ```sh
-./run_spectre.sh --extracted --count 2000 --clock-ns 1
+./run_spectre.sh --extracted --count 2000
 ```
 
-That is the only way to **measure** at 1 GHz rather than project to it, and
-it is the *cheaper* run — 2000 samples is 2040 ns of transient instead of
-20040, so roughly an hour against nine.
+That is also the *cheaper* run — 2000 samples is 2040 ns of transient instead
+of 20040, so roughly an hour against nine. `--clock-ns 10` gives the old
+relaxed rate.
 
 Two things move with the clock and one does not:
 
@@ -273,9 +308,9 @@ Two things move with the clock and one does not:
   depend on the period, so this is deliberate — but at 1 ns it is 2% of the
   period rather than 0.2%, and at much shorter periods it would need thought.
 
-Pass the same value to the gate-level run or the two files will not line up;
-`run_spectre.sh` prints the matching `run_xcelium.sh --clock-ns` command at
-the end of every run.
+If you move off the default, pass the same value to the gate-level run or the
+two files will not line up; `run_spectre.sh` prints the matching
+`run_xcelium.sh --clock-ns` command at the end of every run.
 
 A 1 ns run is a different claim from a 10 ns one. At 10 ns everything settles
 long before it is sampled, so a pass says the logic is right. At 1 ns, with
@@ -283,42 +318,46 @@ long before it is sampled, so a pass says the logic is right. At 1 ns, with
 extracted layout meets timing at the rate it was synthesised for — which STA
 asserts from library models but no transistor-level run has yet confirmed.
 
-### Measured, 2 Dec
+### Measured at 1 GHz
 
 2000 samples of `dsm_outvec_test_250_1`, extracted cells, `tt_post`, 25 °C,
-0.8 V, 10 ns clock, one clock per sample. 0 mismatches against the reference
-model, and the gate-level run on the identical slice diffs clean.
+0.8 V, **1 ns clock**, one clock per sample — so this is measured at the design
+rate, not projected to it.
 
-| | at the 10 ns stimulus clock | projected to the 1 ns design clock |
-|---|---|---|
-| **average power** | 4.582 µW | **45.25 µW** |
-| **energy per sample** | **45.816 fJ** | 45.816 fJ |
-| dynamic energy per sample | 45.190 fJ | 45.190 fJ |
-| leakage | 0.0626 µW, 1.4 % | 0.0626 µW, 0.14 % |
-| mean supply current | 5.727 µA | — |
-| peak supply current | 900.6 µA | — |
+| | |
+|---|---|
+| **energy per sample** | **44.860 fJ** |
+| dynamic energy per sample | 44.645 fJ |
+| **average power at 1 GHz** | **44.86 µW** |
+| leakage | 0.2149 µW, 0.48 % |
 
-Energy per sample is the number that carries across; 45.816 fJ over 70 logic
-cells is 0.65 fJ per cell per clock.
+The leakage figure is `quiescent()`'s per-period current minimum, and at a 1 ns
+period the current never decays to the leakage floor inside one cycle, so it is
+a much looser upper bound here than at 10 ns. At under half a percent of the
+total it changes nothing.
+
+44.860 fJ over 70 logic cells is 0.64 fJ per cell per clock.
 
 #### Energy depends on the pointer increment, not the level
 
 | level | `inc` | n | mean energy (fJ) | `shift` flops toggling |
 |---|---|---|---|---|
-| 1 | 1 | 60 | 58.011 | 1.75 |
-| 2 | 2 | 248 | 45.199 | 1.50 |
-| 3 | 3 | 421 | 54.083 | 1.75 |
-| 4 | 4 | 529 | **29.097** | **1.00** |
-| 5 | 5 | 448 | 52.149 | 1.75 |
-| 6 | 6 | 234 | 50.664 | 1.50 |
-| 7 | 7 | 58 | 59.934 | 1.75 |
-| 8 | 0 | 2 | 43.037 | 0 (n=2, meaningless) |
+| 1 | 1 | 60 | 56.803 | 1.75 |
+| 2 | 2 | 248 | 44.205 | 1.50 |
+| 3 | 3 | 421 | 52.984 | 1.75 |
+| 4 | 4 | 529 | **28.374** | **1.00** |
+| 5 | 5 | 448 | 51.129 | 1.75 |
+| 6 | 6 | 234 | 49.688 | 1.50 |
+| 7 | 7 | 58 | 58.875 | 1.75 |
+| 8 | 0 | 2 | 42.259 | 0 (n=2, meaningless) |
 
 Level 4 costs half what level 7 does while turning on four elements instead of
 seven. `shift` is 3 bits and `inc` is the level, so `inc = 4` sets bit 2 and
 can never disturb bits 0–1: one flop toggles, no carry propagates into the
-adder's low bits. Every odd `inc` averages 1.75 toggling flops. The measured
-energies line up with that column and not with the element count.
+adder's low bits. Every odd `inc` averages 1.75 toggling flops. The three
+cheapest increments are exactly the even ones and the four dearest exactly the
+odd ones, with no crossover — the measured energies track that column and not
+the element count.
 
 This holds *because the outputs are unloaded*. With no load on `therm_out`,
 flipping output bits is nearly free and the pointer arithmetic dominates. Add
@@ -326,11 +365,11 @@ the DAC load and a term proportional to output Hamming distance appears on
 top, which would push level 4 back up — consecutive level-4 samples rotate
 `00001111` by four and invert all eight outputs.
 
-Against `report_power`'s 21.4 µW at 1 GHz, 0.72 V, SSG, with an assumed 0.2
-activity factor: scaling the projection to 0.72 V by V² gives about 37 µW. The
-two agree within 2×, which is as close as a statistical estimator with a
-guessed toggle rate gets to a run on real modulator output. The Spectre figure
-is the better one.
+Against `report_power`'s 21.4 µW at 0.72 V SSG 125 °C with an assumed 0.2
+activity: scaling by V² gives 26.4 µW, and the remaining 1.7× is activity. The
+DWA's shift register toggles about 0.5 per flop per clock on this stream,
+roughly 2.5× what the tool assumed, and the vectorless model sees no glitching
+at all. The directions agree, which is as much as that comparison can give.
 
 ### Cost of `--extracted`
 
@@ -437,8 +476,8 @@ To replace the assumption with measurement, dump a VCD from the gate-level run
 and feed it back:
 
 ```bash
-../gate_sim/run_xcelium.sh --vectors ../../testvectors/dsm_outvec_test_250_1.txt \
-    --cycles 100000 --waves
+../gate_sim/run_xcelium.sh --batch --vectors ../../testvectors/dsm_outvec_test_250_1.txt \
+    --cycles 100000
 ```
 
 then in Innovus, against the post-route database:
@@ -461,33 +500,31 @@ come from Innovus `summaryReport`, already in the repo:
 |---|---|---|
 | logic cells | 70 | 38 |
 | **standard-cell area, logic only** | **30.568 µm²** | **25.307 µm²** |
-| standard-cell area, incl. physical | 102.061 µm² | 44.516 µm² |
-| core area | 102.061 µm² | 51.866 µm² |
-| chip area | 231.796 µm² | 127.646 µm² |
-| core density, physical cells excluded | 29.95 % | 48.79 % |
-| cell rows | 13 | 9 |
+| standard-cell area, incl. physical | 102.061 µm² | 86.193 µm² |
+| core area | 102.061 µm² | 86.193 µm² |
+| chip area | 231.796 µm² | 207.501 µm² |
+| core density, physical cells excluded | 29.95 % | 29.36 % |
+| cell rows | 13 | 12 |
+| physical instances | 273 | 231 |
 
 From `dwa/pnr/dwa_encoder.post_route.summary.rpt` and
 `tree/pnr/tree_encoder.post_route.summary.rpt`.
 
-**Quote the logic-only row.** The rest is not comparable between these two
-runs, because the two floorplans were not built the same way. `dwa_encoder`
-carries a full physical infrastructure — 7 `TAPSS`, an endcap ring
-(`CAPL9`/`CAPR9`/`CAPBM1`/`CAPTM1`, 156 instances), 67 fillers and 43 decaps,
-filling the core to 100 % effective utilisation. `tree_encoder` has 31 decaps
-and *nothing else*: no taps, no endcaps, no fillers. So its core looks dense
-(48.8 %) and its chip looks small largely because the overhead that
-`dwa_encoder` pays is absent rather than cheaper.
+**Quote the logic-only row.** Both floorplans now carry the same physical
+infrastructure — taps, endcaps, fillers and decaps, each filled to 100 %
+effective utilisation — so the other rows are comparable too, but they are
+dominated by that overhead rather than by the logic.
 
-Worth settling before either number goes in a report: the missing `TAPSS` in
-`tree_encoder` is what straps both wells to VSS in this flip-well LVT library.
-Either that layout is relying on taps from outside its own boundary, or the
-tree P&R script is missing the tap-insertion step that `dwa/pnr` has.
+The tree is the *smaller* design on logic area, 17 % below the DWA, because
+each switching block passes its upper bits through as bare wire and only ever
+computes the LSB. It is nonetheless the more expensive one to run: see
+*Power* above. Seven sequencing flops against the DWA's three is where that
+goes.
 
 ## Vector length
 
-`testvectors/*.txt` hold 1,000,000 samples each. At 20 ns per sample that is
-20 ms of transient on a netlist with ~2900 parasitic elements — weeks of CPU,
+`testvectors/*.txt` hold 1,000,000 samples each. At 20 ns per sample — the
+old `--cycles-per-vector 2` rate — that is 20 ms of transient on a netlist with ~2900 parasitic elements — weeks of CPU,
 not hours. So:
 
 - **Spectre** runs a window (`--start` / `--count`). Its job is confirming the
@@ -540,12 +577,12 @@ flags the affected levels when you do.
 ## Timing contract
 
 ```
-10 ns clock, starting low   rising  edges at 5, 15, 25 ... ns
-                            falling edges at 10, 20, 30 ... ns
-reset high from t=0, released on the 3rd falling edge (30 ns)
-sample k drives therm_in from 40 + 10k ns, held 10 ns  (--cycles-per-vector 1)
-therm_out sampled at 49.5 + 10k ns  (0.5 ns before the next falling edge)
-  at --cycles-per-vector 2 the stride is 20 ns, the sampling offset unchanged
+clock period T (--clk-period-ns, default 1 ns), starting low:
+  rising edges at T/2, 3T/2 ...      falling edges at T, 2T, 3T ...
+reset high from t=0, released on the 3rd falling edge (3T)
+sample k drives therm_in from (4 + k)T, held T      (--cycles-per-vector 1)
+therm_out sampled 0.05T before the next falling edge, i.e. at (4.95 + k)T
+  at --cycles-per-vector 2 the stride is 2T, the sampling offset unchanged
 therm_in[i] = (level > i)
 ```
 

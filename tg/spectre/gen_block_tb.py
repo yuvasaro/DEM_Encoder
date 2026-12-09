@@ -34,12 +34,11 @@ import sys
 LOADS = [1, 2, 4, 8, 16]            # fF
 ENERGY_LOAD = 4                     # fF
 _HERE = pathlib.Path(__file__).resolve().parent
-_REPO = _HERE.parent.parent
 
 
 def load_block(cell):
     spec = importlib.util.spec_from_file_location(
-        "gen", _REPO / "scripts" / "gen_tg_schematics.py")
+        "gen", _HERE.parent / "gen_tg_schematics.py")
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
     blocks = {b.cell: b for b in (gen.build_rotator(), gen.build_splitter())}

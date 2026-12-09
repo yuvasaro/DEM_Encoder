@@ -46,6 +46,49 @@ rotator_hsPorts = list(
   list("VSS" "inputOutput")
 )
 
+rotator_hsNets = list(
+  "VDD"
+  "VSS"
+  "data_in<0>"
+  "data_in<1>"
+  "data_in<2>"
+  "data_in<3>"
+  "data_in<4>"
+  "data_in<5>"
+  "data_in<6>"
+  "data_in<7>"
+  "data_out<0>"
+  "data_out<1>"
+  "data_out<2>"
+  "data_out<3>"
+  "data_out<4>"
+  "data_out<5>"
+  "data_out<6>"
+  "data_out<7>"
+  "s0<0>"
+  "s0<1>"
+  "s0<2>"
+  "s0<3>"
+  "s0<4>"
+  "s0<5>"
+  "s0<6>"
+  "s0<7>"
+  "s1<0>"
+  "s1<1>"
+  "s1<2>"
+  "s1<3>"
+  "s1<4>"
+  "s1<5>"
+  "s1<6>"
+  "s1<7>"
+  "shift<0>"
+  "shift<1>"
+  "shift<2>"
+  "shift_n<0>"
+  "shift_n<1>"
+  "shift_n<2>"
+)
+
 splitter_hsTable = list(
   list("I_s3_1_t0" 0 0 "therm_in<0>" "therm_in<1>" "sel_s3_1" "sel_s3_1_n" "s3_1_top<0>")
   list("I_s3_1_b0" 0 4 "therm_in<1>" "therm_in<0>" "sel_s3_1" "sel_s3_1_n" "s3_1_bot<0>")
@@ -94,6 +137,57 @@ splitter_hsPorts = list(
   list("VSS" "inputOutput")
 )
 
+splitter_hsNets = list(
+  "VDD"
+  "VSS"
+  "s2_1_bot<0>"
+  "s2_1_bot<1>"
+  "s2_1_top<0>"
+  "s2_1_top<1>"
+  "s2_2_bot<0>"
+  "s2_2_bot<1>"
+  "s2_2_top<0>"
+  "s2_2_top<1>"
+  "s3_1_bot<0>"
+  "s3_1_bot<1>"
+  "s3_1_bot<2>"
+  "s3_1_bot<3>"
+  "s3_1_top<0>"
+  "s3_1_top<1>"
+  "s3_1_top<2>"
+  "s3_1_top<3>"
+  "sel_s1_1"
+  "sel_s1_1_n"
+  "sel_s1_2"
+  "sel_s1_2_n"
+  "sel_s1_3"
+  "sel_s1_3_n"
+  "sel_s1_4"
+  "sel_s1_4_n"
+  "sel_s2_1"
+  "sel_s2_1_n"
+  "sel_s2_2"
+  "sel_s2_2_n"
+  "sel_s3_1"
+  "sel_s3_1_n"
+  "therm_in<0>"
+  "therm_in<1>"
+  "therm_in<2>"
+  "therm_in<3>"
+  "therm_in<4>"
+  "therm_in<5>"
+  "therm_in<6>"
+  "therm_in<7>"
+  "therm_out<0>"
+  "therm_out<1>"
+  "therm_out<2>"
+  "therm_out<3>"
+  "therm_out<4>"
+  "therm_out<5>"
+  "therm_out<6>"
+  "therm_out<7>"
+)
+
 ;; ===========================================================================
 ;; Driver: places the instances, stubs and labels every pin, creates the
 ;; schematic pins, then checks and saves.
@@ -106,7 +200,8 @@ splitter_hsPorts = list(
 ;; ===========================================================================
 
 tgGrid     = 0.0625     ; schematic snap grid
-tgStubLen  = 0.5        ; set per-symbol in tgBuildBlock; this is the fallback
+tgStubLen  = 0.5        ; set per-symbol in tgBuildBlock; these are fallbacks
+tgLabelH   = 0.0625     ; 0.0625 is invisible against a symbol of any size
 tgColPitch = 4.0        ; multiples of symbol width
 tgRowPitch = 1.6        ; multiples of symbol height
 
@@ -147,13 +242,13 @@ procedure( tgStubLabel( cv sym inst termName netName )
             list( tgSnap(xCoord(p) + if(dx >= 0 tgStubLen -tgStubLen)) tgSnap(yCoord(p)) )
             list( tgSnap(xCoord(p)) tgSnap(yCoord(p) + if(dy >= 0 tgStubLen -tgStubLen)) ))
     w = car(schCreateWire(cv "draw" "full" list(p end) tgGrid tgGrid 0.0))
-    schCreateWireLabel(cv w end netName "lowerCenter" "R0" "stick" 0.0625 nil)
+    schCreateWireLabel(cv w end netName "lowerCenter" "R0" "stick" tgLabelH nil)
     w
   )
 )
 
-procedure( tgBuildBlock( libName cellName table ports tmuxLib force )
-  let( (cv sym sw sh inst x y pinMast dir n i)
+procedure( tgBuildBlock( libName cellName table ports nets tmuxLib force )
+  let( (cv sym sw sh inst x y pinMast dir n i rows pinPitch y0 found missing nm)
 
     unless( ddGetObj(tmuxLib)
       error(strcat("no library named '%s' in this cds.lib. Library Manager "
@@ -174,6 +269,7 @@ procedure( tgBuildBlock( libName cellName table ports tmuxLib force )
     ;; Stub length scaled to the symbol, so this works whatever size you drew
     ;; it. Snapped, or schCreateWire will refuse the off-grid endpoint.
     tgStubLen = max( tgGrid * 4 tgSnap( 0.25 * min(sw sh) ) )
+    tgLabelH  = max( tgGrid     tgSnap( 0.18 * sh ) )
 
     ;; Never clobber a cellview silently -- you may have hand-edited it.
     when( ddGetObj(libName cellName "schematic") && !force
@@ -201,23 +297,44 @@ procedure( tgBuildBlock( libName cellName table ports tmuxLib force )
       tgStubLabel(cv sym inst "VSS"    "VSS")
     )
 
-    ;; Schematic pins, in a column well clear of the instances.
+    ;; Schematic pins, in a column to the left of the array and centred on
+    ;; it, so the drawing stays roughly square however many ports there are.
+    rows = 0
+    foreach( row table when( nth(2 row) > rows rows = nth(2 row) ))
+    rows = rows + 1
+    pinPitch = max( tgRowPitch * sh  2.0 * tgLabelH )
+    y0 = tgSnap( 0.5 * (rows - 1) * tgRowPitch * sh
+                 - 0.5 * (length(ports) - 1) * pinPitch )
     i = 0
     foreach( p ports
       dir = cadr(p)
       n   = if( equal(dir "input") "ipin" if( equal(dir "output") "opin" "iopin" ))
       pinMast = dbOpenCellViewByType("basic" n "symbol" nil "r")
+      unless( pinMast error("cannot open basic/%s/symbol" n) )
       schCreatePin(cv pinMast car(p) dir nil
-                   list( tgSnap(-6.0 * sw) tgSnap(i * 2.0 * sh) ) "R0")
+                   list( tgSnap(-3.0 * sw) tgSnap(y0 + i * pinPitch) ) "R0")
       i = i + 1
     )
 
     schCheck(cv)
     dbSave(cv)
+
+    ;; Read connectivity back. Labels are the only thing joining these
+    ;; instances, so a label that failed to land is a missing net, not a
+    ;; cosmetic problem -- and it would not show up until LVS.
+    ;; A table, not member(): member's comparison semantics are the same
+    ;; trap as == on strings. Table keys compare by value.
+    found = makeTable("found" nil)
+    foreach( nm cv~>nets~>name found[nm] = t )
+    missing = setof(n nets !found[n])
+    printf("  %s/%s: %d instances, %d pins, %d/%d expected nets\n"
+           libName cellName length(table) length(ports)
+           length(nets) - length(missing) length(nets))
+    when( missing
+      printf("  *** MISSING NETS: %L\n" missing)
+      printf("  *** labels did not land -- do not netlist this\n") )
     dbClose(cv)
-    printf("  %s/%s/schematic: %d instances, %d pins\n"
-           libName cellName length(table) length(ports))
-    t
+    !missing
   )
 )
 
@@ -228,8 +345,10 @@ procedure( tgBuildAll( libName @optional tmuxLib force )
   ;; fails with "Invalid Library Id - unbound".
   unless( tmuxLib tmuxLib = libName )
   printf("Building TG blocks in library %s (TMUX2 from %s)\n" libName tmuxLib)
-  tgBuildBlock(libName "rotator_hs"  rotator_hsTable  rotator_hsPorts  tmuxLib force)
-  tgBuildBlock(libName "splitter_hs" splitter_hsTable splitter_hsPorts tmuxLib force)
+  tgBuildBlock(libName "rotator_hs"  rotator_hsTable  rotator_hsPorts
+               rotator_hsNets  tmuxLib force)
+  tgBuildBlock(libName "splitter_hs" splitter_hsTable splitter_hsPorts
+               splitter_hsNets tmuxLib force)
   printf("Done. Open each, run Check and Save, then export auCdl.\n")
   t
 )

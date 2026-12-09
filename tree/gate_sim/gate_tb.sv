@@ -6,19 +6,19 @@ module gate_tb;
 
   localparam int WIDTH = 8;
   localparam int MAX_LEVEL = 8;
-  // Clock period, from +clk_period_ps (default 10000 = 10 ns). This is a
+  // Clock period, from +clk_period_ps (default 1000 = 1 ns). This is a
   // function rather than a variable because SystemVerilog defines no order
   // between variable initialisers and initial blocks, and both the clock
   // generator and the stimulus need the value at time 0.
   //
-  // 10 ns is a relaxed rate that leaves plenty of settling time. The design
-  // is constrained at 1 ns in ../pnr/constraints/tree_encoder.sdc, so
-  // +clk_period_ps=1000 runs it at the rate it was actually built for.
+  // 1 ns is the rate the design is constrained at in
+  // ../pnr/constraints/tree_encoder.sdc, so the default runs it at the rate it was
+  // actually built for. +clk_period_ps=10000 is a relaxed 10 ns run.
   function automatic realtime clk_period();
     int ps;
     begin
       if (!$value$plusargs("clk_period_ps=%d", ps)) begin
-        ps = 10000;
+        ps = 1000;
       end
       return ps * 1ps;
     end

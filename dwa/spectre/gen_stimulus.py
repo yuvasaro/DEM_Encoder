@@ -6,9 +6,9 @@ decimal DAC level 0..8 per line, '#' comments and blank lines ignored.
 therm_in[i] = (level > i), matching level_to_therm() in gate_tb.sv.
 
 TIMING
-  10 ns clock, starting low -> rising edges at 5, 15, 25 ... ns
-                               falling edges at 10, 20, 30 ... ns
-  reset high from t=0, released on the 3rd falling edge (t = 30 ns)
+  --clk-period-ns clock T (default 1, the SDC rate), starting low:
+    rising edges at T/2, 3T/2, 5T/2 ...   falling edges at T, 2T, 3T ...
+  reset high from t=0, released on the 3rd falling edge (t = 3T)
   therm_in changes on a falling edge, held --cycles-per-vector clock periods
 
   --cycles-per-vector 1 (default) is the DWA algorithm's real rate: one
@@ -46,7 +46,7 @@ import sys
 
 WIDTH = 8
 MAX_LEVEL = 8
-CLK_PERIOD_NS = 10.0
+CLK_PERIOD_NS = 1.0       # the SDC rate; --clk-period-ns overrides
 RESET_NEGEDGES = 3        # gate_tb: repeat (3) @(negedge clk)
 TRANS_NS = 0.02           # 20 ps edges
 WARN_SAMPLES = 5000       # beyond this, say so
@@ -116,9 +116,10 @@ def main():
     ap.add_argument("--clk-period-ns", type=float, default=CLK_PERIOD_NS,
                     metavar="NS",
                     help="clock period to generate (default "
-                         f"{CLK_PERIOD_NS:g}). The design is constrained at "
-                         "1 ns in ../pnr/constraints/dwa_encoder.sdc; 10 is a "
-                         "relaxed rate that leaves plenty of settling time. "
+                         f"{CLK_PERIOD_NS:g}), which is the rate the design "
+                         "is constrained at -- `set clock_cycle 1` in "
+                         "../pnr/constraints/dwa_encoder.sdc. 10 is a relaxed "
+                         "rate that leaves plenty of settling time. "
                          "sample_outputs.py and measure_power.py must be "
                          "given the same value -- run_spectre.sh does that.")
     ap.add_argument("--cycles-per-vector", type=int, default=1, choices=(1, 2),
@@ -139,7 +140,7 @@ def main():
 
     cpv = a.cycles_per_vector
     clk = a.clk_period_ns
-    reset_drop = RESET_NEGEDGES * clk   # falling edges at 10,20,30
+    reset_drop = RESET_NEGEDGES * clk   # 3rd falling edge
     vec_start = lambda k: reset_drop + clk * (1 + k * cpv)
     stop_ns = vec_start(len(levels))
 

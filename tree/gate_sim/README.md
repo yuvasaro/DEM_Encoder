@@ -114,7 +114,8 @@ Two things exist for runs this long:
 ## Running at the design clock
 
 `--clock-ns` sets the testbench clock, passed through as `+clk_period_ps`.
-The default is 10 ns; the design is constrained at 1 ns. The sampling margin
+The default is **1 ns**, the rate the design is constrained at; pass
+`--clock-ns 10` for a relaxed run. The sampling margin
 is a fraction of the period (`SAMPLE_MARGIN_FRAC`, 5%), the same constant
 `../spectre/sample_outputs.py` uses, so the two output files line up at any
 clock — but only if both are given the same `--clock-ns`.

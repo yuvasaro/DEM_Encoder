@@ -220,15 +220,16 @@ come out markedly cheaper than the `_1` ones.
 
 ### Reporting rate
 
-The stimulus clock is 10 ns, which is `CLK_PERIOD_NS` in `gen_stimulus.py` and
-nothing more — not a spec, not read from anywhere. The design is constrained
-at **1 ns** (`set clock_cycle 1` in `../pnr/constraints/dwa_encoder.sdc`) and
-closes post-route with 0.230 ns of slack, so it is built for 1 GHz and the
-testbench exercises it at a tenth of that.
+The stimulus clock defaults to **1 ns** — `CLK_PERIOD_NS` in
+`gen_stimulus.py`, matching `set clock_cycle 1` in
+`../pnr/constraints/dwa_encoder.sdc`, which the design closes post-route with
+0.230 ns of slack. At the default the measurement is already at the design
+clock, so no projection is involved.
 
-`measure_power.py` therefore reports twice: as measured, and projected to the
-design clock. The projection separates the two terms first, because only one
-of them scales:
+`--clock-ns 10` is still a useful relaxed run. There the testbench exercises
+the part at a tenth of its rate, and `measure_power.py` reports twice: as
+measured, and projected to the design clock. The projection separates the two
+terms first, because only one of them scales:
 
 ```
 P(f) = (E_sample - P_leak x T_sample) x f_sample + P_leak

@@ -230,7 +230,8 @@ asserts from library models but no transistor-level run has yet confirmed.
 
 ### Reporting rate
 
-The stimulus clock is 10 ns, which is `CLK_PERIOD_NS` in `gen_stimulus.py` —
+The stimulus clock defaults to **1 ns**, the SDC rate; it is `CLK_PERIOD_NS`
+in `gen_stimulus.py` —
 a choice, not a spec. The design is constrained at **1 ns**
 (`set clock_cycle 1` in `../pnr/constraints/tree_encoder.sdc`), so the
 testbench runs it at a tenth of the rate it was built for.
@@ -349,13 +350,13 @@ order first, then the `XDUT` port order.
 ## Timing contract
 
 ```
-10 ns clock, starting low   rising  edges at 5, 15, 25 ... ns
-                            falling edges at 10, 20, 30 ... ns
-reset high from t=0, released on the 3rd falling edge (30 ns)
+clock period T (--clk-period-ns, default 1 ns), starting low:
+  rising edges at T/2, 3T/2 ...      falling edges at T, 2T, 3T ...
+reset high from t=0, released on the 3rd falling edge (3T)
 two idle clock periods follow, matching gate_tb.sv's repeat (2) @(negedge clk)
-sample k drives bin_in from 60 + 10k ns, held 10 ns  (--cycles-per-vector 1)
-therm_out sampled at 69.5 + 10k ns  (0.5 ns before the next falling edge)
-  at --cycles-per-vector 2 the stride is 20 ns, the sampling offset unchanged
+sample k drives bin_in from (6 + k)T, held T       (--cycles-per-vector 1)
+therm_out sampled 0.05T before the next falling edge, i.e. at (6.95 + k)T
+  at --cycles-per-vector 2 the stride is 2T, the sampling offset unchanged
 bin_in = extra-LSB code of the level: a0 + a1 + 2*a2 + 4*a3
 ```
 

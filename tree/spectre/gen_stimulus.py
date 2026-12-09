@@ -10,12 +10,12 @@ every lower level is {level[2:0], 1'b0}. That spare LSB is what lets the top
 switching block split an odd count evenly.
 
 TIMING
-  10 ns clock, starting low -> rising edges at 5, 15, 25 ... ns
-                               falling edges at 10, 20, 30 ... ns
-  reset high from t=0, released on the 3rd falling edge (t = 30 ns)
+  --clk-period-ns clock T (default 1, the SDC rate), starting low:
+    rising edges at T/2, 3T/2, 5T/2 ...   falling edges at T, 2T, 3T ...
+  reset high from t=0, released on the 3rd falling edge (t = 3T)
   two idle clock periods after that, matching gate_tb.sv's
     repeat (3) @(negedge clk); reset = 0; repeat (2) @(negedge clk);
-  so vector 0 is applied at 60 ns
+  so vector 0 is applied at 6T
   bin_in changes on a falling edge, held --cycles-per-vector clock periods
 
   --cycles-per-vector 1 (default) is one modulator sample per clock, which is
@@ -53,7 +53,7 @@ import sys
 WIDTH = 8                 # therm_out bits
 BIN_WIDTH = 4             # bin_in bits
 MAX_LEVEL = 8
-CLK_PERIOD_NS = 10.0
+CLK_PERIOD_NS = 1.0       # the SDC rate; --clk-period-ns overrides
 RESET_NEGEDGES = 3        # gate_tb: repeat (3) @(negedge clk); reset = 0
 IDLE_NEGEDGES = 2         # gate_tb: repeat (2) @(negedge clk) before vector 0
 TRANS_NS = 0.02           # 20 ps edges
@@ -128,9 +128,10 @@ def main():
     ap.add_argument("--clk-period-ns", type=float, default=CLK_PERIOD_NS,
                     metavar="NS",
                     help="clock period to generate (default "
-                         f"{CLK_PERIOD_NS:g}). The design is constrained at "
-                         "1 ns in ../pnr/constraints/tree_encoder.sdc; 10 is a "
-                         "relaxed rate that leaves plenty of settling time. "
+                         f"{CLK_PERIOD_NS:g}), which is the rate the design "
+                         "is constrained at -- `set clock_cycle 1` in "
+                         "../pnr/constraints/tree_encoder.sdc. 10 is a relaxed "
+                         "rate that leaves plenty of settling time. "
                          "sample_outputs.py and measure_power.py must be "
                          "given the same value -- run_spectre.sh does that.")
     ap.add_argument("--cycles-per-vector", type=int, default=1, choices=(1, 2),
@@ -152,8 +153,9 @@ def main():
 
     cpv = a.cycles_per_vector
     clk = a.clk_period_ns
-    reset_drop = RESET_NEGEDGES * clk   # falling edges at 10,20,30
-    vec_start = lambda k: PRE_NS + clk * (1 + k * cpv)
+    reset_drop = RESET_NEGEDGES * clk   # 3rd falling edge
+    pre = (RESET_NEGEDGES + IDLE_NEGEDGES) * clk
+    vec_start = lambda k: pre + clk * (1 + k * cpv)
     stop_ns = vec_start(len(levels))
 
     if len(levels) > WARN_SAMPLES:

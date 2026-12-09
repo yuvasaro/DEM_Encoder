@@ -32,13 +32,12 @@ import sys
 WIDTH = 8                 # therm_out bits
 BIN_WIDTH = 4             # bin_in bits
 MAX_LEVEL = 8
-CLK_PERIOD_NS = 10.0
+CLK_PERIOD_NS = 1.0       # the SDC rate; --clk-period-ns overrides
 RESET_NEGEDGES = 3        # gate_tb: repeat (3) @(negedge clk); reset = 0
 IDLE_NEGEDGES = 2         # gate_tb: repeat (2) @(negedge clk) before vector 0
-# Sampling margin as a FRACTION of the clock period, not an absolute time:
-# at the 10 ns stimulus clock this is the 0.5 ns it has always been, and it
-# stays sane when --clk-period-ns moves to the 1 ns the design is constrained
-# at. gate_tb.sv derives its SAMPLE_MARGIN the same way.
+# Sampling margin as a FRACTION of the clock period, not an absolute time,
+# so it follows --clk-period-ns: 50 ps at the 1 ns default, 0.5 ns at the
+# 10 ns relaxed clock. gate_tb.sv derives its SAMPLE_MARGIN the same way.
 SAMPLE_MARGIN_FRAC = 0.05
 SAMPLE_MARGIN_NS = CLK_PERIOD_NS * SAMPLE_MARGIN_FRAC
 

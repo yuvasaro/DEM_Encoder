@@ -8,19 +8,19 @@
 #   ./run_spectre.sh --vdd 0.72 --section ssg_post       # SSG corner
 #   ./run_spectre.sh --cycles-per-vector 2               # gate_tb's old
 #                                                        # 2-clock rate
-#   ./run_spectre.sh --clock-ns 1                        # the 1 ns clock the
-#                                                        # design is built for
+#   ./run_spectre.sh --clock-ns 10                       # relaxed 10 ns run
+#                                                        # (the default is 1)
 #   ./run_spectre.sh --extracted                         # cell interiors with
 #                                                        # parasitics too
 #   ./run_spectre.sh --sample-only                       # re-read the last
 #                                                        # raw file, no re-sim:
 #                                                        # checks AND power, free
 #
-# --clock-ns sets the stimulus clock (default 10). The design is constrained
-# at 1 ns in ../pnr/constraints/tree_encoder.sdc, so --clock-ns 1 is the only way
-# to MEASURE it at its real rate rather than project to it -- and the
-# transient is ten times shorter, so it is also the cheaper run. Everything
-# downstream follows: the stimulus, the sampling instant and the power window.
+# --clock-ns sets the stimulus clock (default 1, the SDC rate). The design is
+# constrained at 1 ns in ../pnr/constraints/tree_encoder.sdc, so the default
+# MEASURES power at the real rate instead of projecting to it -- and the
+# transient is ten times shorter than a 10 ns run. Everything downstream
+# follows: the stimulus, the sampling instant and the power window.
 #
 # Power is reported twice: as measured at the stimulus clock, and projected
 # to the 1 ns clock the design is constrained at in
@@ -48,7 +48,7 @@ dspf="../extraction/tree_encoder.dspf"
 start=0
 count=200
 cpv=1
-clockns=10
+clockns=1
 targetclk=1.0   # the SDC period; measure_power.py projects to it
 sample_only=0
 section="tt_post"

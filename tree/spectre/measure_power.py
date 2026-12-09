@@ -30,11 +30,14 @@ WHAT IS NOT MEASURED, and which way each one biases the number
     report_power uses. The two numbers are not directly comparable.
 
 REPORTING RATE
-  The stimulus runs a 10 ns clock, which is a choice in gen_stimulus.py, not a
-  spec. The design is constrained at 1 ns -- `set clock_cycle 1` in
-  ../pnr/constraints/tree_encoder.sdc -- and closes with slack to spare. So the
-  measured average power is at a tenth of the rate the part was built for, and
-  this script also projects to the design clock (--target-clock-ns, 0 to skip).
+  The stimulus runs the --clk-period-ns clock, 1 ns by default -- `set
+  clock_cycle 1` in ../pnr/constraints/tree_encoder.sdc, the rate the part was
+  built for, which it closes with slack to spare. At that default the
+  measurement IS at the design clock and --target-clock-ns restates it.
+
+  --clock-ns 10 is still useful as a relaxed run with plenty of settling
+  time. There the measured average is at a tenth of the real rate, so this
+  script also projects to the design clock (--target-clock-ns, 0 to skip).
 
   The projection is not a multiplication of the total. Leakage does not scale
   with frequency and dynamic energy does, so the two are separated first:
@@ -42,10 +45,10 @@ REPORTING RATE
       P(f) = (E_sample - P_leak * T_sample) * f_sample  +  P_leak
 
   It assumes dynamic energy per sample is rate independent. That is right for
-  charging and discharging capacitance, and only approximately right for
-  short-circuit and glitch energy, which grow when edges arrive before the
-  previous ones have settled. A true number at the design clock needs a run
-  with CLK_PERIOD_NS set to 1.
+  charging and discharging capacitance; short-circuit energy is set by input
+  slew and glitch energy by path-delay imbalance, so neither depends much on
+  the period either. Even so, a measured number beats a projected one, which
+  is why 1 ns is now the default.
 
 QUIESCENT CURRENT is a proxy, not a leakage measurement: the mean over clock
 periods of the minimum |I| within each period. Between edges the only draw is

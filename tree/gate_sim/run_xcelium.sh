@@ -19,10 +19,10 @@
 # The Xcelium log is named after --out, so a loop over several vector files
 # leaves one log per run instead of overwriting a single one. --log overrides.
 #
-# --clock-ns sets the clock period (default 10). The design is constrained at
-# 1 ns in ../pnr/constraints/tree_encoder.sdc, so --clock-ns 1 runs it at the rate
-# it was built for; pass the same value to ../spectre/run_spectre.sh if you
-# mean to diff the two output files.
+# --clock-ns sets the clock period (default 1, the SDC rate). The design is
+# constrained at 1 ns in ../pnr/constraints/tree_encoder.sdc, so the default
+# runs it at the rate it was built for; pass the same value to
+# ../spectre/run_spectre.sh if you mean to diff the two output files.
 #
 # --cycles-per-vector is how many clock periods each sample is held. 1 (the
 # default) is the rate the encoder is designed for and matches tree/spectre's
